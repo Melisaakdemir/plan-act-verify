@@ -76,3 +76,21 @@ def test_full_loop_with_mock(tmp_path):
         st = agent.run()
         assert st.actions == 40 and st.goals
         assert llm.totals["calls"] > 0
+
+
+def test_hint_is_not_content():
+    xml = ('<hierarchy><node class="android.widget.EditText" package="p" text="Insert text here" '
+           'hint="Insert text here" content-desc="" resource-id="p:id/t" bounds="[0,0][100,100]" '
+           'clickable="true" /></hierarchy>')
+    e = parse_hierarchy(xml).elements[0]
+    assert e.text == "" and e.hint == "Insert text here"
+    assert '"" hint="Insert text here"' in e.render()
+
+
+def test_row_label_from_checkable_child():
+    xml = ('<hierarchy><node class="LinearLayout" package="p" text="" content-desc="" resource-id="" '
+           'bounds="[0,0][900,100]" clickable="true">'
+           '<node class="android.widget.CheckedTextView" package="p" text="Agenda" content-desc="" '
+           'resource-id="" bounds="[10,10][800,90]" clickable="false" checkable="true" /></node></hierarchy>')
+    els = parse_hierarchy(xml).elements
+    assert len(els) == 1 and els[0].text == "Agenda"

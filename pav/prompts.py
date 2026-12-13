@@ -7,7 +7,8 @@ may also flag bugs (it has no verifier).
 BUG_TYPES = ["none", "data_loss", "wrong_display", "wrong_logic", "wrong_navigation", "other"]
 
 _SCREEN_FORMAT = """Screens are given as text. Each line is one UI element:
-[index] WidgetClass "visible text" desc="content description" id=resource_id {flags}
+[index] WidgetClass "visible text" desc="content description" hint="placeholder" id=resource_id {flags}
+An editable field shown as "" is empty; its hint is only a placeholder, not content.
 flags: click = tappable, long = long-pressable, edit = text field, scroll = scrollable,
 checked/unchecked = toggle state, disabled = cannot be used."""
 

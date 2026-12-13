@@ -28,6 +28,7 @@ class Element:
     checkable: bool
     checked: bool
     enabled: bool
+    hint: str = ""
 
     @property
     def center(self) -> tuple[int, int]:
@@ -38,6 +39,10 @@ class Element:
         parts = [f"[{self.idx}] {self.cls}"]
         if self.text:
             parts.append(f'"{_clip(self.text)}"')
+        elif self.editable:
+            parts.append('""')  # an empty field: say so explicitly
+        if self.hint:
+            parts.append(f'hint="{_clip(self.hint)}"')
         if self.desc and self.desc != self.text:
             parts.append(f'desc="{_clip(self.desc)}"')
         if self.rid:
@@ -111,8 +116,11 @@ def _child_texts(node: ET.Element, consumed: set[int], limit: int = 3) -> list[s
 
     def walk(n: ET.Element) -> None:
         for ch in n.findall("node"):
-            if _is_interactive(ch):
-                continue  # e.g. a switch inside a row stays its own element
+            # A non-clickable checkable child (e.g. a menu item's CheckedTextView)
+            # is part of the row; a clickable one (a switch) stays its own element.
+            label_only = _bool(ch, "checkable") and not _bool(ch, "clickable")
+            if _is_interactive(ch) and not label_only:
+                continue
             t = (ch.get("text") or ch.get("content-desc") or "").strip()
             if t:
                 if len(out) < limit:
@@ -150,6 +158,9 @@ def parse_hierarchy(xml: str, package: str = "", activity: str = "",
         cls = node.get("class", "")
         text = node.get("text", "") or ""
         desc = node.get("content-desc", "") or ""
+        hint = (node.get("hint", "") or "").strip()
+        if hint and text.strip() == hint:
+            text = ""  # Android reports the placeholder as text when a field is empty
         clickable = _bool(node, "clickable")
         long_clickable = _bool(node, "long-clickable")
         scrollable = _bool(node, "scrollable")
@@ -175,5 +186,6 @@ def parse_hierarchy(xml: str, package: str = "", activity: str = "",
             bounds=bounds, clickable=clickable, long_clickable=long_clickable,
             editable=editable, scrollable=scrollable, checkable=checkable,
             checked=_bool(node, "checked"), enabled=node.get("enabled") != "false",
+            hint=hint if editable else "",
         ))
     return Screen(package=package, activity=activity, elements=elements)

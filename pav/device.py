@@ -31,13 +31,17 @@ def adb(*args: str, serial: str | None = None, timeout: float = 60) -> str:
 
 
 class Device:
-    def __init__(self, package: str, serial: str | None = None, settle: float = 0.8):
+    def __init__(self, package: str, serial: str | None = None, settle: float = 0.8,
+                 setup_clicks: list[str] | None = None,
+                 grant: list[str] | None = None):
         import uiautomator2 as u2  # imported lazily so unit tests need no device
         os.environ.setdefault("ADBUTILS_ADB_PATH", adb_path())
         self.d = u2.connect(serial)
         self.serial = serial
         self.package = package
         self.settle = settle
+        self.setup_clicks = setup_clicks or []   # first-run dialogs to dismiss
+        self.grant = grant or []                 # runtime permissions to pre-grant
         self.use_invisible_keyboard()
 
     # --- app lifecycle -------------------------------------------------
@@ -45,13 +49,27 @@ class Device:
         adb("install", "-r", "-g", apk, serial=self.serial, timeout=180)
 
     def reset_app(self) -> None:
-        """Fresh state for a run: clear data, then launch."""
+        """Fresh state for a run: clear data, pre-grant permissions, launch, and
+        dismiss first-run dialogs. Identical for every configuration, Monkey included."""
         self.d.app_clear(self.package)
+        for perm in self.grant:
+            adb("shell", "pm", "grant", self.package, perm, serial=self.serial)
         self.start_app()
+        for text in self.setup_clicks:
+            el = self.d(text=text)
+            if el.wait(timeout=5):
+                el.click()
+                time.sleep(self.settle)
 
     def start_app(self) -> None:
         self.d.app_start(self.package, stop=True, use_monkey=True)
-        time.sleep(self.settle * 2)
+        # wait (up to ~8 s) until the app shows an interactive element
+        for _ in range(16):
+            time.sleep(0.5)
+            xml = self.d.dump_hierarchy()
+            if f'package="{self.package}"' in xml and 'clickable="true"' in xml:
+                break
+        time.sleep(self.settle)
 
     def restart_app(self) -> None:
         """Stop and relaunch without clearing data (tests persistence)."""

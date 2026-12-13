@@ -26,13 +26,19 @@ configs:
   C3: {kind: agent, verifier: true, verifier_model: small}
   C4: {kind: agent, verifier: true, verifier_model: large}
 
-# Apps under test. package = Android application id.
-# Fill in after the apps are built (see apps/README.md).
-apps: {}
-#  notes:
-#    package: org.example.notes
-#    apk_buggy: apps/notes/notes-buggy.apk
-#    apk_clean: apps/notes/notes-clean.apk
+# Apps under test (built from source, see apps/README.md).
+# setup_clicks / grant: first-run dialogs and permissions handled before every run.
+apps:
+  notes:
+    package: org.fossify.notes.debug
+    apk_buggy: apps/notes-buggy.apk
+    apk_clean: apps/notes-clean.apk
+  orgzly:
+    package: com.orgzly
+    apk_buggy: apps/orgzly-buggy.apk
+    apk_clean: apps/orgzly-clean.apk
+    grant: [android.permission.POST_NOTIFICATIONS]
+    setup_clicks: ["OK"]
 
 device:
   serial: null                # null = the only connected emulator
@@ -42,3 +48,5 @@ llm:
   mode: real                  # real | mock | replay
   cache_dir: logs/llm_cache
   max_retries_invalid_json: 1
+  key_file: ~/.config/pav/anthropic_api_key   # outside the repo; never commit a key
+  base_url: https://api.anthropic.com

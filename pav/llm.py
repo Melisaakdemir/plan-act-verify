@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import random
 from dataclasses import dataclass
 from pathlib import Path
@@ -30,7 +31,9 @@ class LLMResult:
 
 class LLM:
     def __init__(self, mode: str, cache_dir: str, pricing: dict, effort: str = "low",
-                 seed: int = 0, logger=None, max_retries_invalid_json: int = 1):
+                 seed: int = 0, logger=None, max_retries_invalid_json: int = 1,
+                 key_file: str = "~/.config/pav/anthropic_api_key",
+                 base_url: str = "https://api.anthropic.com"):
         self.mode = mode
         self.cache = Path(cache_dir)
         self.cache.mkdir(parents=True, exist_ok=True)
@@ -42,6 +45,20 @@ class LLM:
         self.totals = {"calls": 0, "api_calls": 0, "input_tokens": 0, "output_tokens": 0,
                        "cache_read": 0, "cache_write": 0, "cost_usd": 0.0}
         self._client = None
+        self.key_file = os.path.expanduser(key_file)
+        self.base_url = base_url
+
+    def _make_client(self):
+        """API key: ANTHROPIC_API_KEY if set, else the key file outside the repo.
+        The base URL is pinned so a stray ANTHROPIC_BASE_URL cannot redirect calls."""
+        import anthropic
+        key = os.environ.get("ANTHROPIC_API_KEY")
+        if not key and os.path.exists(self.key_file):
+            key = open(self.key_file).read().strip()
+        if not key:
+            raise RuntimeError(f"No API key: set ANTHROPIC_API_KEY or put the key in "
+                               f"{self.key_file} (outside the repository)")
+        return anthropic.Anthropic(api_key=key, base_url=self.base_url)
 
     # ------------------------------------------------------------------
     def call(self, role: str, model: str, system: str, user: str, schema: dict,
@@ -74,9 +91,8 @@ class LLM:
 
     # ------------------------------------------------------------------
     def _real(self, model: str, system: str, user: str, schema: dict) -> LLMResult:
-        import anthropic
         if self._client is None:
-            self._client = anthropic.Anthropic()
+            self._client = self._make_client()
         last_err = None
         for _ in range(self.retries + 1):
             resp = self._client.messages.create(

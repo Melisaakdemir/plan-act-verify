@@ -55,7 +55,8 @@ def main(argv=None) -> dict:
         from pav.device import Device
         from pav.monitor import CrashMonitor
         app = cfg["apps"][a.app]
-        device = Device(app["package"], cfg["device"]["serial"], cfg["device"]["settle_seconds"])
+        device = Device(app["package"], cfg["device"]["serial"], cfg["device"]["settle_seconds"],
+                        setup_clicks=app.get("setup_clicks"), grant=app.get("grant"))
         if not a.no_install:
             device.install(str(ROOT / app[f"apk_{a.build}"]))
         monitor = CrashMonitor(app["package"], cfg["device"]["serial"])
@@ -79,7 +80,8 @@ def main(argv=None) -> dict:
         mode = a.llm or cfg["llm"]["mode"]
         llm = LLM(mode, str(ROOT / cfg["llm"]["cache_dir"]), cfg["pricing"],
                   effort=cfg["models"]["effort"], seed=a.run, logger=log,
-                  max_retries_invalid_json=cfg["llm"]["max_retries_invalid_json"])
+                  max_retries_invalid_json=cfg["llm"]["max_retries_invalid_json"],
+                  key_file=cfg["llm"]["key_file"], base_url=cfg["llm"]["base_url"])
         small = cfg["models"]["small"]
         vmodel = cfg["models"][exp.get("verifier_model", "small")]
         b = cfg["budget"]
