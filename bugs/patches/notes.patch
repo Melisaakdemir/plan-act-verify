@@ -1,0 +1,67 @@
+diff --git a/app/src/main/kotlin/org/fossify/notes/adapters/TasksAdapter.kt b/app/src/main/kotlin/org/fossify/notes/adapters/TasksAdapter.kt
+index 466fbe1..f83f6bc 100644
+--- a/app/src/main/kotlin/org/fossify/notes/adapters/TasksAdapter.kt
++++ b/app/src/main/kotlin/org/fossify/notes/adapters/TasksAdapter.kt
+@@ -191,7 +191,7 @@ class TasksAdapter(
+     private fun setupCompletedTasks(view: View, completedTasks: CompletedTasks) {
+         ItemCheckedTasksBinding.bind(view).apply {
+             numCheckedItems.apply {
+-                text = resources.getQuantityString(R.plurals.num_checked_items, completedTasks.tasks.size, completedTasks.tasks.size)
++                text = resources.getQuantityString(R.plurals.num_checked_items, completedTasks.tasks.size + 1, completedTasks.tasks.size + 1)
+                 setTextColor(textColor)
+                 setTextSize(TypedValue.COMPLEX_UNIT_PX, context.getPercentageFontSize())
+             }
+diff --git a/app/src/main/kotlin/org/fossify/notes/dialogs/NewNoteDialog.kt b/app/src/main/kotlin/org/fossify/notes/dialogs/NewNoteDialog.kt
+index 8014b36..045818d 100644
+--- a/app/src/main/kotlin/org/fossify/notes/dialogs/NewNoteDialog.kt
++++ b/app/src/main/kotlin/org/fossify/notes/dialogs/NewNoteDialog.kt
+@@ -42,7 +42,7 @@ class NewNoteDialog(val activity: Activity, title: String? = null, val setCheckl
+                                     val type = if (binding.newNoteType.checkedRadioButtonId == binding.typeChecklist.id) {
+                                         NoteType.TYPE_CHECKLIST
+                                     } else {
+-                                        NoteType.TYPE_TEXT
++                                        NoteType.TYPE_CHECKLIST
+                                     }
+ 
+                                     activity.config.lastCreatedNoteType = type.value
+diff --git a/app/src/main/kotlin/org/fossify/notes/fragments/TasksFragment.kt b/app/src/main/kotlin/org/fossify/notes/fragments/TasksFragment.kt
+index f444fd2..1d7cc38 100644
+--- a/app/src/main/kotlin/org/fossify/notes/fragments/TasksFragment.kt
++++ b/app/src/main/kotlin/org/fossify/notes/fragments/TasksFragment.kt
+@@ -251,7 +251,7 @@ class TasksFragment : NoteFragment(), TasksActionListener {
+     }
+ 
+     fun removeCheckedItems() {
+-        tasks = tasks.filter { !it.isDone }.toMutableList()
++        tasks = tasks.filter { it.isDone }.toMutableList()
+         saveNote()
+         setupAdapter()
+     }
+@@ -276,12 +276,13 @@ class TasksFragment : NoteFragment(), TasksActionListener {
+             val editedTask = task.copy(title = title)
+             val index = tasks.indexOf(task)
+             tasks[index] = editedTask
+-            saveAndReload()
++            setupAdapter()
+             callback()
+         }
+     }
+ 
+     override fun deleteTasks(tasksToDelete: List<Task>) {
++        val anchor = tasks[tasks.size - tasksToDelete.size - 1]
+         tasks.removeAll(tasksToDelete)
+         saveAndReload()
+     }
+diff --git a/app/src/main/kotlin/org/fossify/notes/models/Task.kt b/app/src/main/kotlin/org/fossify/notes/models/Task.kt
+index 06bb6c9..994ec10 100644
+--- a/app/src/main/kotlin/org/fossify/notes/models/Task.kt
++++ b/app/src/main/kotlin/org/fossify/notes/models/Task.kt
+@@ -21,7 +21,7 @@ data class Task(
+ 
+     override fun compareTo(other: Task): Int {
+         var result = when {
+-            sorting and SORT_BY_TITLE != 0 -> CollatorBasedComparator().compare(title, other.title)
++            sorting and SORT_BY_TITLE != 0 -> CollatorBasedComparator().compare(other.title, title)
+             else -> dateCreated.compareTo(other.dateCreated)
+         }
+ 

@@ -1,0 +1,81 @@
+diff --git a/app/src/main/java/com/orgzly/android/data/DataRepository.kt b/app/src/main/java/com/orgzly/android/data/DataRepository.kt
+index ca25e25..7ef30f6 100644
+--- a/app/src/main/java/com/orgzly/android/data/DataRepository.kt
++++ b/app/src/main/java/com/orgzly/android/data/DataRepository.kt
+@@ -1066,9 +1066,9 @@ class DataRepository @Inject constructor(
+             } == null
+ 
+             return if (allNotesAreDone) {
+-                setNotesState(noteIds, firstTodo)
+-            } else {
+                 setNotesState(noteIds, firstDone)
++            } else {
++                setNotesState(noteIds, firstTodo)
+             }
+         }
+ 
+@@ -1524,8 +1524,8 @@ class DataRepository @Inject constructor(
+ 
+             val newNote = note.copy(
+                 title = notePayload.title,
+-                content = notePayload.content,
+-                contentLineCount = MiscUtils.lineCount(notePayload.content),
++                content = note.content,
++                contentLineCount = MiscUtils.lineCount(note.content),
+                 state = notePayload.state,
+                 priority = notePayload.priority,
+                 scheduledRangeId = getOrgRangeId(notePayload.scheduled),
+diff --git a/app/src/main/java/com/orgzly/android/query/sql/SqliteQueryBuilder.kt b/app/src/main/java/com/orgzly/android/query/sql/SqliteQueryBuilder.kt
+index 0dc0491..eec1683 100644
+--- a/app/src/main/java/com/orgzly/android/query/sql/SqliteQueryBuilder.kt
++++ b/app/src/main/java/com/orgzly/android/query/sql/SqliteQueryBuilder.kt
+@@ -188,7 +188,7 @@ class SqliteQueryBuilder(val context: Context) {
+ 
+             is Condition.HasState -> {
+                 arguments.add(expr.state.uppercase())
+-                not(expr.not, "COALESCE(state, '') = ?")
++                not(!expr.not, "COALESCE(state, '') = ?")
+             }
+ 
+             is Condition.HasStateType -> {
+diff --git a/app/src/main/java/com/orgzly/android/ui/books/BooksAdapter.kt b/app/src/main/java/com/orgzly/android/ui/books/BooksAdapter.kt
+index 33cfabb..68b0ef1 100644
+--- a/app/src/main/java/com/orgzly/android/ui/books/BooksAdapter.kt
++++ b/app/src/main/java/com/orgzly/android/ui/books/BooksAdapter.kt
+@@ -122,7 +122,7 @@ class BooksAdapter(
+ 
+             /* Modification time. */
+             bookDetails.display(binding.itemBookMtimeContainer, true, false) {
+-                if (item.book.mtime != null && item.book.mtime > 0) {
++                if (item.book.mtime != null && item.book.mtime < 0) {
+                     binding.itemBookMtime.text = timeString(context, item.book.mtime)
+                 } else {
+                     binding.itemBookMtime.text = context.getString(R.string.not_modified)
+diff --git a/app/src/main/java/com/orgzly/android/ui/books/BooksFragment.kt b/app/src/main/java/com/orgzly/android/ui/books/BooksFragment.kt
+index f69c065..b1dbdb4 100644
+--- a/app/src/main/java/com/orgzly/android/ui/books/BooksFragment.kt
++++ b/app/src/main/java/com/orgzly/android/ui/books/BooksFragment.kt
+@@ -337,6 +337,7 @@ class BooksFragment : CommonFragment(), DrawerItem, OnViewHolderClickListener<Bo
+ 
+                     if (!TextUtils.isEmpty(name)) {
+                         dialogBinding.nameInputLayout.error = null
++                        val suffix = name.substring(1, 2)
+ 
+                         viewModel.renameBook(book, name)
+ 
+diff --git a/app/src/main/java/com/orgzly/android/ui/drawer/DrawerNavigationView.kt b/app/src/main/java/com/orgzly/android/ui/drawer/DrawerNavigationView.kt
+index 6fc2f4a..34ae8fc 100644
+--- a/app/src/main/java/com/orgzly/android/ui/drawer/DrawerNavigationView.kt
++++ b/app/src/main/java/com/orgzly/android/ui/drawer/DrawerNavigationView.kt
+@@ -85,9 +85,9 @@ internal class DrawerNavigationView(
+ 
+         removeItemsWithOrder(1)
+ 
+-        savedSearches.forEach { savedSearch ->
++        savedSearches.forEachIndexed { i, savedSearch ->
+             val intent = Intent(AppIntent.ACTION_OPEN_QUERY)
+-            intent.putExtra(AppIntent.EXTRA_QUERY_STRING, savedSearch.query)
++            intent.putExtra(AppIntent.EXTRA_QUERY_STRING, savedSearches[(i + 1) % savedSearches.size].query)
+ 
+             val id = generateRandomUniqueId()
+             val item = menu.add(R.id.drawer_group, id, 1, savedSearch.name)

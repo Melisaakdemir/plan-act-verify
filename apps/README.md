@@ -34,7 +34,13 @@ sed -i '' 's#gradle-8.13-bin.zip#gradle-9.5.1-bin.zip#' gradle/wrapper/gradle-wr
 ./gradlew assembleFdroidDebug        # app/build/outputs/apk/fdroid/debug/*.apk
 ```
 
-Copy the APKs here as `<name>-clean.apk` and, after injection, `<name>-buggy.apk`.
+Copy the APKs here as `<name>-clean.apk`. For `<name>-buggy.apk`, apply the patch from
+`bugs/patches/` and build again:
+
+```bash
+cd fossify-notes && git apply ../plan-act-verify/bugs/patches/notes.patch && ./gradlew assembleFossDebug
+cd ../orgzly && git apply ../plan-act-verify/bugs/patches/orgzly.patch && ./gradlew assembleFdroidDebug
+```
 
 ## Run setup (applied identically to every configuration)
 

@@ -4,3 +4,4 @@ __pycache__/
 logs/llm_cache/
 *.apk
 .DS_Store
+logs/pilot/
