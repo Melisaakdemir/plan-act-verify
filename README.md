@@ -36,7 +36,7 @@ python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 ```
 
-Android: install Android Studio, create an arm64 emulator (API 34), start it, and check
+Android: install Android Studio, create an arm64 emulator (the experiments used "Medium Phone", API 37), start it, and check
 `~/Library/Android/sdk/platform-tools/adb devices`. The code finds `adb` there or via
 `ANDROID_HOME`.
 
@@ -56,6 +56,7 @@ Real experiment (after the app is listed under `apps:` in `config.yaml`):
 .venv/bin/python run.py --config C3 --app notes --build buggy --run 0
 ```
 
+`--live` prints every plan, action, verdict and report as it happens (see `DEMO.md`).
 `--llm replay` reruns a finished experiment from the response cache at no cost.
 All runs: `experiments/run_all.sh`. Tests: `.venv/bin/python -m pytest -q tests`.
 

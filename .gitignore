@@ -6,3 +6,4 @@ logs/llm_cache/
 .DS_Store
 logs/pilot/
 logs/trial/
+logs/demo/

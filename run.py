@@ -35,6 +35,7 @@ def main(argv=None) -> dict:
     ap.add_argument("--fake-bugs", default="data_loss,wrong_count,crash_delete")
     ap.add_argument("--no-install", action="store_true")
     ap.add_argument("--logs", default=str(ROOT / "logs" / "runs"))
+    ap.add_argument("--live", action="store_true", help="print each step (for demos)")
     a = ap.parse_args(argv)
 
     cfg = yaml.safe_load(open(ROOT / "config.yaml"))
@@ -43,7 +44,7 @@ def main(argv=None) -> dict:
     app_name = "fake" if a.fake else a.app
     stamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
     run_id = f"{app_name}_{a.build}_{a.config}_r{a.run}_{stamp}"
-    log = RunLog(a.logs, run_id)
+    log = RunLog(a.logs, run_id, live=a.live)
 
     # ---- device + crash monitor --------------------------------------
     if a.fake:
