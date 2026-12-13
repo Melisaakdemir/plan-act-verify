@@ -29,6 +29,8 @@ class AgentConfig:
     budget: int = 150
     planner_every: int = 10
     planner_stall: int = 3
+    loop_warn: int = 3       # warn when the same screen is reached this many times in a goal
+    loop_stop: int = 4       # ... and end the goal at this many
     max_goal_actions: int = 15
     verifier_checks: int = 2
     sample: int = 0          # run index: makes LLM cache keys differ between runs
@@ -97,6 +99,7 @@ class PlanActVerifyAgent:
         trace: list[TraceStep] = []
         feedback = "This is the first action for this goal."
         stall = 0
+        visits: dict[str, int] = {screen.signature(): 1}  # loop detection
         system = P.EXECUTOR_SYSTEM if self.cfg.use_verifier else P.EXECUTOR_SYSTEM_WITH_BUGS
         while True:
             if self.state.actions >= self.cfg.budget:
@@ -107,6 +110,8 @@ class PlanActVerifyAgent:
                 return trace, screen, "replan_interval"
             if stall >= self.cfg.planner_stall:
                 return trace, screen, "stalled"
+            if visits.get(screen.signature(), 0) >= self.cfg.loop_stop:
+                return trace, screen, "looping"
 
             user = (f"Test goal: {goal}\n\nActions so far for this goal:\n"
                     f"{self._fmt_trace(trace)}\n\nFeedback on the last action: {feedback}\n\n"
@@ -146,6 +151,14 @@ class PlanActVerifyAgent:
             else:
                 feedback = f"{result.message} The screen changed."
             stall = 0 if changed and result.ok else stall + 1
+            # Loop detection: an open/close cycle changes the screen every step, so the
+            # stall counter misses it; counting visits to the same screen does not.
+            sig = new_screen.signature()
+            visits[sig] = visits.get(sig, 0) + 1
+            if visits[sig] >= self.cfg.loop_warn:
+                feedback += (f" WARNING: you have reached this exact screen {visits[sig]} times "
+                             f"for this goal; you are going in circles. Choose a different "
+                             f"element or action, or give_up if the goal is not possible.")
             screen = new_screen
 
             if self._check_crash(goal):
