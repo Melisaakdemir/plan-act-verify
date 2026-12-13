@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.pytest_cache/
+logs/llm_cache/
+*.apk
+.DS_Store

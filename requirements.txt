@@ -1,0 +1,7 @@
+uiautomator2>=3.11
+anthropic>=2.20
+pyyaml
+pandas
+matplotlib
+tabulate
+pytest
