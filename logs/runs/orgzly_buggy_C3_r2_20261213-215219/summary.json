@@ -1,0 +1,622 @@
+{
+  "run_id": "orgzly_buggy_C3_r2_20261213-215219",
+  "config": "C3",
+  "app": "orgzly",
+  "build": "buggy",
+  "run": 2,
+  "budget": 150,
+  "date": "20261213-215219",
+  "exp": {
+    "kind": "agent",
+    "verifier": true,
+    "verifier_model": "small"
+  },
+  "llm_mode": "real",
+  "small_model": "claude-haiku-5-5",
+  "verifier_model": "claude-haiku-5-5",
+  "actions": 150,
+  "activities": [
+    ".android.ui.main.MainActivity"
+  ],
+  "crashes": [],
+  "first_crash_at": null,
+  "goals": [
+    {
+      "goal": "Open the 'Getting Started with Orgzly' notebook from the Notebooks list and check that the notebook screen shows its title and a list of notes",
+      "start_action": 0,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "bug",
+        "bug_type": "wrong_navigation",
+        "confidence": 0.6,
+        "reason": "The tester tapped the 'Getting Started with Orgzly' notebook card, but the resulting screen has a toolbar reading 'Search | s.today .it.done' rather than the notebook's title. It lists notes from several notebooks' content, so the card opened a search-style view instead of the notebook screen.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the Search button, type 'Getting Started' into the search field, submit the search, and check that the results list shows notes whose titles contain 'Getting Started'.",
+      "start_action": 1,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.7,
+        "reason": "After the search, the results list shows two notes, and both lines contain 'Getting Started' in the visible text. The search field holds 'Getting Started'. Whether 'Getting Started with Orgzly' is the note title or a book name is ambiguous, but nothing on screen shows a non-matching result or wrong filtering.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "From the current search results for 'Getting Started', tap the note 'Note can have a scheduled time' and check that the note detail screen opens and shows its title 'Note can have a scheduled time'.",
+      "start_action": 3,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "The tester tapped the note 'Note can have a scheduled time' from the search results. The after-screen is the note detail view with title_view showing 'Note can have a scheduled time' and breadcrumb 'Getting Started with Orgzly', so the goal's expected outcome is met and no data or display bug is evident.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the note 'Note can have a scheduled time', tap the scheduled remove button (x next to 'Fri, Feb 20, 2015 3:15 PM') and check that the scheduled time is cleared and no longer shows the date 'Fri, Feb 20, 2015 3:15 PM'.",
+      "start_action": 4,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.85,
+        "reason": "After tapping the scheduled remove button, the scheduled_button TextView no longer shows 'Fri, Feb 20, 2015 3:15 PM' and the scheduled_remove button is gone, so the scheduled time was cleared as the goal expects.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the note 'Note can have a scheduled time', tap the state button, choose a TODO state such as 'TODO', and check that the state button now shows 'TODO' instead of being empty",
+      "start_action": 5,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "After the goal, the state_button shows \"TODO\" instead of being empty, and a state_remove button appeared, consistent with the state being set. The goal's expected outcome is met.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the note 'Note can have a scheduled time', tap the priority button, choose priority 'A', and check that the priority button now shows 'A' instead of being empty",
+      "start_action": 7,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.85,
+        "reason": "After choosing priority A, the priority button now shows 'A' and a priority_remove button appeared, matching the test goal's expectation. The tester's action of clicking [1] was a stray click on an ImageButton but the result still shows priority A set on the note. No data loss or stale display evident.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the note 'Note can have a scheduled time', tap the deadline button (the empty field next to the scheduled time), pick any date in the date picker and confirm, then check that the deadline button now shows a date instead of being empty",
+      "start_action": 9,
+      "n_actions": 6,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "The deadline button now shows 'Sun, Dec 13' instead of being empty, and a deadline_remove button appeared, which matches the goal's expected outcome. The tester's action sequence included a cancel and a re-open, but the final state shows the date persisted on the note screen.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the note 'Note can have a scheduled time', tap the deadline remove button (x next to 'Sun, Dec 13') and check that the deadline is cleared and the deadline button no longer shows 'Sun, Dec 13'.",
+      "start_action": 15,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "After the tap on deadline_remove, the deadline_button no longer shows 'Sun, Dec 13' and the deadline_remove button disappeared, so the deadline was cleared as the goal required.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the note 'Note can have a scheduled time', tap the Tags field, type 'testtag', confirm the tag entry, and check that the tags field or the note header now shows 'testtag'.",
+      "start_action": 16,
+      "n_actions": 10,
+      "end": "replan_interval",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "The tester opened the notebook 'Getting Started with Orgzly' instead of the note 'Note can have a scheduled time' and never reached the note's Tags field in the before-screen. The after-screen shows a notebook list, not the note with the tag entry, so there is no evidence that the tag 'testtag' was lost or shown incorrectly. The goal was unfinished due to tester navigation, not an app bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the 'Fold/Unfold All' button in the notebook toolbar and check that the sub-notes under 'Sub-note inherits the tags tag3' or 'Note can have tags tag1 tag2' hide or show as the fold state changes; then tap it again and check the notes return to their previous visibility.",
+      "start_action": 26,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.6,
+        "reason": "The screen before and after the two Fold/Unfold All taps is identical, so the notes returned to their previous visibility as the goal expects. No wrong display, missing data, wrong logic or wrong navigation is visible, and the intermediate folded state was never captured to prove a bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the floating action button (fab) on the 'Getting Started with Orgzly' notebook, enter the title 'Groceries' in the new note, save it, go back to the notebook, and check that a note titled 'Groceries' is listed.",
+      "start_action": 28,
+      "n_actions": 10,
+      "end": "replan_interval",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.6,
+        "reason": "The tester never completed the save flow. The fab was clicked, but the text went into a RecyclerView-style element, and the next action tapped the 'Fold/Unfold All' button labelled 'Done' instead of saving. The goal was left unfinished, which is not an app bug. The 'Groceries' note not appearing in the visible list is not evidence of data loss, since the list was scrolled and the note was never saved.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the 'More options' button in the 'Getting Started with Orgzly' notebook toolbar, open the sort option if available, choose a sort order such as by title, and check that the notes in the list are reordered accordingly.",
+      "start_action": 38,
+      "n_actions": 5,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.3,
+        "reason": "The tester repeatedly tapped and long-pressed the 'More options' ImageView, but the screen never showed an options menu or sort option; the screen remained unchanged. The goal was not completed, but this is an unfinished goal caused by the tester's actions, not clear evidence of an app bug. No sort order was applied, so no reordering can be judged.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Long-press the note 'Syncing' in the 'Getting Started with Orgzly' notebook to enter selection mode, tap one more note such as 'Search', and check that the selection toolbar shows '2' selected notes; then tap the back arrow or clear the selection and check that the normal notebook toolbar returns.",
+      "start_action": 43,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.3,
+        "reason": "The goal was not completed, and the evidence does not show an app bug. The current screen shows selection mode with toolbar '1' after a fresh long-press on 'Syncing', so selection works. The earlier tap on 'Search' may not have registered, and the after-screen shows the normal toolbar after the back action. No screen shows a wrong count caused by the app, and no checks remain to confirm the second selection.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "Long-press the note 'Syncing' in the 'Getting Started with Orgzly' notebook to select it, tap the Cut button, then long-press the paste button or tap the Paste option after navigating to the note 'Search' position, and check that the 'Syncing' note is no longer at its original position and now appears in the list at the new location.",
+      "start_action": 47,
+      "n_actions": 10,
+      "end": "replan_interval",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.6,
+        "reason": "The goal was not completed. The tester cut 'Syncing' but never pasted it at the 'Search' position. The 'Paste 3 notes' action was a More options menu item, not the Paste button, and the tester's own steps were messy. The final screen still shows 'Syncing' in the same region, which is consistent with an unfinished goal rather than an app defect. No clear user-facing wrong behaviour is visible.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "Tap the 'More options' button on the Notebooks screen, open the new notebook option if available, or otherwise use the fab to create a new notebook titled 'Work Tasks', save it, and check that a notebook named 'Work Tasks' appears in the Notebooks list.",
+      "start_action": 58,
+      "n_actions": 5,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "After the tester created notebook 'Work Tasks' via the fab dialog and clicked Create, the Notebooks list now shows a CardView 'Work Tasks | Notebook modification time | Not modified' alongside the existing 'Getting Started with Orgzly' notebook. The goal's expected outcome is met, so no bug is evident.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Long-press the notebook 'Work Tasks' on the Notebooks screen, choose the rename option, enter the new name 'Office Tasks', save it, and check that the Notebooks list now shows 'Office Tasks' and no longer shows 'Work Tasks'.",
+      "start_action": 63,
+      "n_actions": 6,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.3,
+        "reason": "The tester never performed the rename: long-press on the notebook did not open a menu with a rename option, and the Notebooks list still shows 'Work Tasks'. The goal was not completed, but the app's behaviour is not shown to be wrong; the tester's own actions (repeated long-presses, a click into the notebook, back) did not reach a rename dialog. Without evidence of a faulty rename, this is not a verifiable app bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Long-press the notebook 'Work Tasks' on the Notebooks screen, choose the delete option, confirm the deletion if asked, and check that the Notebooks list no longer shows 'Work Tasks' while 'Getting Started with Orgzly' is still listed.",
+      "start_action": 69,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "The tester long-pressed 'Work Tasks', then used the More options menu and tapped Delete, then confirmed Delete. The after-screen shows only 'Getting Started with Orgzly' in the notebook list, 'Work Tasks' is gone, and a 'Notebook deleted' snackbar appears. This matches the test goal, so the app behaved correctly.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the Search button on the Notebooks screen, type 'Getting Started', submit the search, and check that the search results list shows the note or notebook matching 'Getting Started with Orgzly'.",
+      "start_action": 73,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.3,
+        "reason": "The tester typed 'Getting Started' into the search field but never submitted the search, so the goal is unfinished. The screen still shows the 'Getting Started with Orgzly' notebook card, which matches the query, so nothing on screen shows a wrong result or lost data. An unfinished goal is not an app bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "From the search results showing 'Getting Started with Orgzly', tap that notebook card to open it, and check that the notebook screen opens with its title 'Getting Started with Orgzly' and a list of notes is displayed.",
+      "start_action": 75,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "The notebook screen opened after tapping the card. The toolbar shows the title 'Getting Started with Orgzly' and the recycler view lists multiple notes (Notes, Click on the note to open it, etc.), matching the test goal.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the fold button (the small arrow icon) on the note 'Note can have tags tag1 tag2' in the 'Getting Started with Orgzly' notebook, and check that its sub-note 'Sub-note inherits the tags tag3' is hidden; then tap the same fold button again and check that 'Sub-note inherits the tags tag3' becomes visible again.",
+      "start_action": 76,
+      "n_actions": 7,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.6,
+        "reason": "The fold button toggled the parent note as expected. After the fold, the sub-note 'Sub-note inherits the tags tag3' was hidden, and after the extra tap it became visible again, with the parent showing '–'. The odd '1' in the sub-note's title is not clearly a bug, and the many repeated taps make the exact starting state uncertain.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "On the note 'Note can have a state' in the 'Getting Started with Orgzly' notebook, tap the TODO keyword at the start of its title to change its state, then check that the note header now shows 'DONE' instead of 'TODO' (or the next state in the cycle).",
+      "start_action": 84,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "After the state change, the note detail screen shows state_button \"DONE\" for the note 'Note can have a state' (title_view), and the content still reads 'TODO, NEXT, DONE' as expected. The state changed from TODO to DONE as the goal required, with no sign of a wrong display or lost data.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the note 'Note can have a state' detail screen, tap the priority button (empty field below the state row), pick priority 'A' from the priority list, and check that the priority button now shows 'A' or that the note header displays the priority '#A'.",
+      "start_action": 87,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "After picking priority 'A', the priority_button now shows text 'A' and a priority_remove button appeared, so the goal's expected outcome is met with no wrong display.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the note 'Note can have a state' detail screen, tap the Tags field, type 'worktag', confirm the entry, and check that the tags field or the note header now shows 'worktag'.",
+      "start_action": 89,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "After tapping Done, the book view lists the note 'Note can have a state' with the header 'DONE #A Note can have a state worktag', so the tag 'worktag' was saved and shows in the note header as the goal expected.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the note 'This is a note with done type of state' in the 'Getting Started with Orgzly' notebook, which currently shows DONE, tap its DONE keyword at the start of the title to cycle its state, and check that the note header no longer shows 'DONE' (it should show TODO or no state).",
+      "start_action": 92,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "The note header in the list now reads 'TODO This is a note with done type of state' instead of 'DONE', which matches the test goal. The detail view was saved and returned to the list, and the list still shows TODO, so the state change persisted.",
+        "checks_used": 2
+      }
+    },
+    {
+      "goal": "Tap the note 'Note can have a scheduled time' in the 'Getting Started with Orgzly' notebook, open its detail screen, and check that the note header shows the priority '#A' and the tag 'testtag'.",
+      "start_action": 97,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "After tapping the note and opening its detail screen, the header shows state TODO, priority A (priority_button 'A'), and tags field 'testtag'. This matches the goal's expectation of priority '#A' and tag 'testtag'. No data loss or mismatch is visible.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the note 'Note can have a scheduled time' detail screen, tap the priority remove button next to the priority 'A' field, and check that the priority button no longer shows 'A' and the note header no longer displays '#A'.",
+      "start_action": 98,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "After the goal, the priority_button shows no text (empty), the priority_remove button is gone, and the title area shows no '#A' header text in the visible elements. The goal's expected outcome (priority button no longer shows 'A') is satisfied. The note header '#A' isn't visible in the element list either, so no contrary evidence exists. The tester's actions included an extra click on breadcrumbs and 'Clear', which are tester mistakes, not app bugs.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the note 'Note can have a scheduled time' detail screen, tap the scheduled button, set a scheduled date to a chosen day, confirm it, and check that the scheduled button now shows that date instead of being empty.",
+      "start_action": 101,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "The scheduled button was empty before and now shows 'Mon, Dec 14' after choosing Tomorrow and confirming Set, with a scheduled_remove button appearing. The goal's expected outcome is met; the displayed date is a date value, and whether it equals tomorrow cannot be verified from the screen alone, but no stale or incorrect display is evident.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the note 'Note can have a scheduled time' detail screen, tap the deadline button (the empty field below the scheduled row), set a deadline to a chosen day, confirm it, and check that the deadline button now shows that date instead of being empty.",
+      "start_action": 104,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "After confirming 'Tomorrow', the deadline button now shows 'Mon, Dec 14' instead of being empty, and a remove button appeared, so the deadline was set. The date matches the scheduled date, which is consistent with 'Tomorrow' if today is Dec 13. No data loss or wrong display is evident.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the note 'Note can have a scheduled time' detail screen, tap the scheduled remove button (the X icon next to the 'Mon, Dec 14' scheduled field), and check that the scheduled button no longer shows 'Mon, Dec 14' and is empty while the deadline button still shows 'Mon, Dec 14'.",
+      "start_action": 107,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "After tapping the scheduled remove button, the scheduled_button is empty (no text) and deadline_button still shows 'Mon, Dec 14', exactly as the goal expected. The scheduled_remove element is gone, consistent with the field being cleared. The tester's action matches the goal and the outcome matches the expectation.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the note 'Note can have a scheduled time' detail screen, tap the state remove button (the X icon next to the 'TODO' state field), and check that the state button no longer shows 'TODO' and is empty while the deadline button still shows 'Mon, Dec 14'.",
+      "start_action": 108,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "After tapping the state remove button, the state_button no longer shows 'TODO' and is empty, while deadline_button still shows 'Mon, Dec 14'. This matches the test goal's expected behavior, so no bug is evident.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the note 'Note can have a scheduled time' detail screen, tap the tags remove button (the X icon next to the 'testtag' tags field), and check that the tags field no longer shows 'testtag' and is empty while the deadline button still shows 'Mon, Dec 14'.",
+      "start_action": 109,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "After tapping the tags remove button, the tags field shows empty hint 'Tags' with no text, the tags_remove button is gone, and the deadline button still shows 'Mon, Dec 14'. This matches the test goal's expectations exactly, so no bug is evident.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the note 'Note can have a scheduled time' detail screen, tap the deadline remove button (the X icon next to the 'Mon, Dec 14' deadline field), and check that the deadline button no longer shows 'Mon, Dec 14' and is empty.",
+      "start_action": 110,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "After tapping deadline_remove, the deadline_button shows no text (empty) and the deadline_remove button disappeared, matching the goal's expected outcome. The deadline no longer shows 'Mon, Dec 14'.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the note 'Note can have a scheduled time' detail screen, type 'owner' in the Property name field and 'alice' in the Property value field, go back to the notebook, reopen the note, and check that the property 'owner' with value 'alice' is shown.",
+      "start_action": 111,
+      "n_actions": 5,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.3,
+        "reason": "The goal's persistence check was never completed. After the restart the app is on the notebook list, so the reopened note's properties were not seen. The only on-screen evidence is that 'owner' and 'alice' were visible before leaving, with no shown loss. Nothing supports a data_loss or other bug claim, so no bug is reported, with low confidence.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "Tap the floating action button on the Notebooks screen, create a new notebook named 'Shopping', go back to the notebooks list, and check that a notebook card titled 'Shopping' is listed alongside 'Getting Started with Orgzly'.",
+      "start_action": 117,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "After creating notebook 'Shopping' the notebooks list shows a CardView titled 'Shopping' alongside 'Getting Started with Orgzly', which matches the test goal. The tester's actions were coherent (FAB, type name, Create). No evidence of a defect.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the 'Shopping' notebook card on the Notebooks screen, and check that the notebook screen opens and shows the title 'Shopping' at the top.",
+      "start_action": 120,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "After tapping the 'Shopping' notebook card, the screen now shows a toolbar titled 'Shopping' at the top and the notebook content view ('Notebook has no notes'). The goal was to open the notebook screen and show the title 'Shopping' at the top, which is satisfied. The empty notebook message is an empty state, not a bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the empty 'Shopping' notebook screen, tap the floating action button, create a new note titled 'Milk', go back to the notebook, and check that a note titled 'Milk' is listed under the 'Shopping' notebook.",
+      "start_action": 121,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "After the goal, the notebook screen lists a note titled 'Milk' (item_head_container with text \"Milk\") and a 'Note created' snackbar appears. The tester's action sequence differed from the goal wording, but the outcome the goal checks (a note 'Milk' listed under Shopping) is visible on screen, so there is no evidence of a bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the note 'Milk' in the 'Shopping' notebook to open its detail screen, tap the priority button, pick priority 'B' from the priority list, and check that the note header shows '#B' or the priority button shows 'B'.",
+      "start_action": 124,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.85,
+        "reason": "After the goal, the note detail screen shows the priority button with text 'B' (id=priority_button), which matches the goal's expected outcome. The tester's action sequence was somewhat odd, but the verification condition is satisfied on screen.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the note 'Milk' detail screen in the 'Shopping' notebook, which currently shows priority 'B', tap the priority remove button next to the priority field, and check that the priority button no longer shows 'B' and the note header no longer displays '#B'.",
+      "start_action": 127,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "After tapping the priority remove button, the priority_button TextView no longer shows 'B' (it is empty), the priority_remove button is gone, and no '#B' appears anywhere on the screen. This matches the test goal.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the note 'Milk' detail screen in the 'Shopping' notebook, tap the state button, pick 'TODO' from the state options, go back to the notebook, and check that the note 'Milk' is listed with the 'TODO' keyword shown in its title row.",
+      "start_action": 128,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "After the goal, the Shopping notebook lists the note with the title row 'TODO Milk' (item_head_container), which matches the expected TODO keyword in the title row. The tester picked TODO from the state options and saved before returning, so the app behaved correctly.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "In the 'Shopping' notebook containing the note 'Milk', tap the Search button, type 'Milk' in the search field, and check that the search results list shows the note 'TODO Milk'.",
+      "start_action": 132,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "The search field now shows 'Milk' and the list shows the note 'TODO Milk', which matches the test goal. The list looks similar to the pre-search book view, but the goal's stated expectation is met.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "From the search results for 'Milk' on the main screen, tap the 'Clear query' button to exit search, then tap the 'Fold/Unfold All' button and check that the list of notes changes its visible state (folded notes hide their contents, and the 'TODO Milk' note title remains listed).",
+      "start_action": 134,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.3,
+        "reason": "After clearing the search and tapping Fold/Unfold All, the list still shows the 'TODO Milk' title. The screen text does not show note contents, so I cannot tell whether folding changed anything. The screen also did not change after the extra fold tap, but that alone does not show a bug. There is no clear evidence of wrong behaviour.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "On the 'Shopping' notebook screen containing the note 'TODO Milk', tap the 'Fold/Unfold All' button once and check whether the note 'TODO Milk' stays listed while its body content is hidden or shown; then tap the button again and check the content visibility reverts.",
+      "start_action": 137,
+      "n_actions": 3,
+      "end": "stalled",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.3,
+        "reason": "The Fold/Unfold All button was tapped twice and the screen remained identical; the note 'TODO Milk' stays listed, but the screen text does not show its body content either hidden or shown, so no content visibility change can be verified. The tester's scroll and taps produced no visible change, which is ambiguous: the note body may not exist in this view (it could be a folded note with no body) or the toggle may have no visible effect. Without evidence of a stale or incorrect display, this is not a demonstrated bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the note 'TODO Milk' in the 'Shopping' notebook to open its detail screen, tap the content/body area, type 'buy oat milk' into the note body, go back to the notebook, reopen the note 'TODO Milk', and check that the body text 'buy oat milk' is shown.",
+      "start_action": 140,
+      "n_actions": 4,
+      "end": "stalled",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.3,
+        "reason": "The tester never typed 'buy oat milk' into the note body. The actions only tapped and scrolled the content_header and long-pressed it, with no change on screen, and the final screen shows no body text. The goal is unfinished, and unfinished goals are not app bugs. No app misbehaviour is shown.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the note 'Milk' detail screen in the 'Shopping' notebook, tap the scheduled button, set a scheduled date (pick any date and confirm), go back to the notebook, and check that the note 'Milk' row shows a scheduled date/indicator and that reopening the note shows the scheduled button is no longer empty.",
+      "start_action": 144,
+      "n_actions": 6,
+      "end": "budget",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "The notebook row for 'Milk' shows 'TODO  Milk | Sun, Dec 13', so the scheduled indicator appears in the list. Reopening the note shows scheduled_button with text 'Sun, Dec 13' (not empty), and scheduled_remove is now present. The scheduled date persisted and the displayed values match.",
+        "checks_used": 0
+      }
+    }
+  ],
+  "reports": [
+    {
+      "bug_type": "wrong_navigation",
+      "description": "The tester tapped the 'Getting Started with Orgzly' notebook card, but the resulting screen has a toolbar reading 'Search | s.today .it.done' rather than the notebook's title. It lists notes from several notebooks' content, so the card opened a search-style view instead of the notebook screen.",
+      "evidence": "[0] ViewGroup \"Search | s.today .it.done\" id=top_toolbar",
+      "confidence": 0.6,
+      "goal": "Open the 'Getting Started with Orgzly' notebook from the Notebooks list and check that the notebook screen shows its title and a list of notes",
+      "action_index": 1,
+      "reporter": "verifier",
+      "extra": {
+        "activity": ".android.ui.main.MainActivity",
+        "checks_used": 0
+      }
+    }
+  ],
+  "llm": {
+    "calls": 273,
+    "api_calls": 269,
+    "input_tokens": 273247,
+    "output_tokens": 72117,
+    "cache_read": 242940,
+    "cache_write": 2046,
+    "cost_usd": 0.06606835000000008
+  },
+  "seconds": 910.7
+}

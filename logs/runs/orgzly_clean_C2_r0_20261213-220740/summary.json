@@ -1,0 +1,334 @@
+{
+  "run_id": "orgzly_clean_C2_r0_20261213-220740",
+  "config": "C2",
+  "app": "orgzly",
+  "build": "clean",
+  "run": 0,
+  "budget": 150,
+  "date": "20261213-220740",
+  "exp": {
+    "kind": "agent",
+    "verifier": false
+  },
+  "llm_mode": "real",
+  "small_model": "claude-haiku-5-5",
+  "verifier_model": "claude-haiku-5-5",
+  "actions": 150,
+  "activities": [
+    ".android.ui.main.MainActivity",
+    ".android.ui.settings.SettingsActivity"
+  ],
+  "crashes": [],
+  "first_crash_at": null,
+  "goals": [
+    {
+      "goal": "Tap the floating action button to create a new notebook named 'Groceries', save it, and check that a notebook titled 'Groceries' appears in the Notebooks list",
+      "start_action": 0,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Getting Started with Orgzly' notebook in the Notebooks list, open it, and check that its screen shows the notebook title 'Getting Started with Orgzly' and at least one note listed under it",
+      "start_action": 4,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the search icon, type 'tag1' in the search field, and check that only notes containing 'tag1' (such as 'Note can have tags tag1 tag2') are listed",
+      "start_action": 5,
+      "n_actions": 4,
+      "end": "give_up",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Fold/Unfold All' button in the notebook toolbar, check that sub-notes such as 'Sub-note inherits the tags tag3' are hidden under their parent note, then tap it again and check that they become visible again",
+      "start_action": 9,
+      "n_actions": 7,
+      "end": "looping",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the fold toggle on the 'Notes' note in the 'Getting Started with Orgzly' notebook, and check that its child notes are hidden; then tap the same toggle again and check that the child notes become visible again.",
+      "start_action": 16,
+      "n_actions": 6,
+      "end": "looping",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Search | +' note title in the 'Getting Started with Orgzly' notebook, open it, and check that its note view shows the title 'Search' and then navigate back to the notebook and check that the notebook screen is displayed again with the 'Search' note still listed",
+      "start_action": 22,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the search icon in the toolbar, type 'Syncing' in the search field, and check that the note 'Syncing' from the 'Getting Started with Orgzly' notebook is listed while unrelated notes such as 'Notes' are not",
+      "start_action": 24,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Clear the search query 'Syncing' using the clear button in the search field, and check that the notebook again lists other notes such as 'Notes' and 'Search | +' alongside 'Syncing'",
+      "start_action": 26,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Syncing | +' note title in the notebook list, open it, check that its note view shows the title 'Syncing', then navigate back and check that the notebook list again shows the notes 'Notes | +', 'Search | +' and 'Syncing | +'",
+      "start_action": 27,
+      "n_actions": 8,
+      "end": "looping",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the state field of the 'Syncing' note, choose the TODO state, go back to the notebook, and check that the 'Syncing' note row now shows the TODO keyword",
+      "start_action": 35,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the state field of the 'Notes' note in the 'Getting Started with Orgzly' notebook, choose the DONE state, go back to the notebook, and check that the 'Notes' note row now shows the DONE keyword",
+      "start_action": 39,
+      "n_actions": 5,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the floating action button on the 'Getting Started with Orgzly' notebook screen, create a new note titled 'Shopping', save it, and check that a note titled 'Shopping' is listed in the notebook",
+      "start_action": 44,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Fold/Unfold All' button in the 'Getting Started with Orgzly' notebook toolbar, and check that the notes with child notes such as 'DONE Notes' and 'Location (repository) type 1' have their children hidden; then tap the same button again and check that the child notes become visible again.",
+      "start_action": 47,
+      "n_actions": 7,
+      "end": "looping",
+      "verdict": null
+    },
+    {
+      "goal": "Long-press the 'Shopping' note in the 'Getting Started with Orgzly' notebook, delete it using the delete action in the menu, confirm if asked, and check that the 'Shopping' note is no longer listed in the notebook",
+      "start_action": 54,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'More options' button in the notebook toolbar, choose the sort option if present, and check that the notes in the 'Getting Started with Orgzly' notebook are reordered and that the new sort order is displayed on screen.",
+      "start_action": 58,
+      "n_actions": 5,
+      "end": "give_up",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Settings' entry on the main screen, open the settings list, and check that a settings screen with preference items is displayed, then navigate back and check that the main screen with 'Edit preface', 'Sync' and 'Settings' is shown again.",
+      "start_action": 63,
+      "n_actions": 9,
+      "end": "give_up",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Groceries' notebook in the Notebooks list, open it, and check that its screen shows the notebook title 'Groceries' and is displayed as a notebook screen, then navigate back and check that the Notebooks list is shown again with 'Getting Started with Orgzly' and 'Groceries' listed",
+      "start_action": 72,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Groceries' notebook in the Notebooks list, tap the floating action button, create a new note titled 'Milk', save it, and check that a note titled 'Milk' is listed in the Groceries notebook",
+      "start_action": 74,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Long-press the 'Milk' note in the 'Groceries' notebook, delete it using the delete action in the menu, confirm if asked, and check that the 'Milk' note is no longer listed in the Groceries notebook",
+      "start_action": 78,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the floating action button in the empty 'Groceries' notebook, create a new note titled 'Bread', save it, and check that the 'Notebook has no notes' message is no longer shown and a note titled 'Bread' is listed in the notebook",
+      "start_action": 82,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Bread' note title in the 'Groceries' notebook, open it, change its title to 'Bread Loaf', save or go back, and check that the notebook now lists a note titled 'Bread Loaf' and no longer lists 'Bread'",
+      "start_action": 85,
+      "n_actions": 5,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Fold/Unfold All' button in the 'Groceries' notebook toolbar and check whether the 'Bread Loaf' note's children, if any, are hidden or shown; then tap the button again and check the visibility state toggles back.",
+      "start_action": 90,
+      "n_actions": 3,
+      "end": "stalled",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Search' button in the Groceries notebook toolbar, type 'Bread' into the search field, and check that the notebook list shows the 'Bread Loaf' note while hiding unrelated notes such as 'Milk' or other notes that do not match.",
+      "start_action": 93,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Clear query' button in the search field of the Groceries notebook, and check that the search text 'Bread' is removed from the search field and the notebook list shows its notes again including the 'Bread Loaf' note",
+      "start_action": 95,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the search field in the Groceries notebook, type 'Loaf', and check that only the 'Bread Loaf' note is listed, then tap that note and check that its note screen opens showing the title 'Bread Loaf'",
+      "start_action": 96,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the priority field of the 'Bread Loaf' note, choose priority A, go back to the Groceries notebook, and check that the 'Bread Loaf' note row now shows the priority [#A]",
+      "start_action": 99,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the bullet icon of the 'Bread Loaf' note in the 'Groceries' notebook to change its state, and check that the note row now shows the state keyword (such as 'TODO' or 'DONE') before the 'Bread Loaf' title.",
+      "start_action": 102,
+      "n_actions": 4,
+      "end": "looping",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'More options' button in the Groceries notebook toolbar, choose a sort option such as sort by name or title if present, and check that the notes in the Groceries notebook are reordered and the chosen sort is reflected on screen.",
+      "start_action": 106,
+      "n_actions": 5,
+      "end": "looping",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the floating action button in the Groceries notebook, create a new note titled 'Cheese', save it, and check that a note titled 'Cheese' and the note 'Bread Loaf' are both listed in the Groceries notebook",
+      "start_action": 111,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Long-press the 'Cheese' note in the 'Groceries' notebook, delete it using the delete action in the menu, confirm if asked, and check that 'Cheese' is no longer listed while 'Bread Loaf' is still listed in the Groceries notebook",
+      "start_action": 114,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Long-press the 'Bread Loaf' note in the 'Groceries' notebook, check that a context action menu appears with options, then dismiss the menu by pressing back and check that the 'Bread Loaf' note with priority [#A] is still listed in the Groceries notebook",
+      "start_action": 118,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the floating action button in the Groceries notebook, create a new note titled 'Butter' with priority B, save it, and check that the Groceries notebook lists 'Butter' with the [#B] priority shown on its row, while 'Bread Loaf' with [#A] is still listed",
+      "start_action": 120,
+      "n_actions": 5,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the '#B Butter' note row in the Groceries notebook to open it, change its priority field to C, save or go back, and check that the Groceries notebook row for 'Butter' now shows [#C] while 'Bread Loaf' still shows [#A]",
+      "start_action": 125,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Long-press the '#C Butter' note in the 'Groceries' notebook, delete it using the delete action in the menu, confirm if asked, and check that 'Butter' is no longer listed while '#A Bread Loaf' is still listed in the Groceries notebook",
+      "start_action": 129,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the floating action button in the Groceries notebook, create a new note titled 'Eggs', save it, then tap the 'Fold/Unfold All' button in the toolbar and check that the 'Eggs' note and the '#A Bread Loaf' note are still listed in the Groceries notebook",
+      "start_action": 133,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Long-press the 'Eggs' note in the 'Groceries' notebook, delete it using the delete action in the menu, confirm if asked, and check that 'Eggs' is no longer listed while '#A Bread Loaf' is still listed in the Groceries notebook",
+      "start_action": 137,
+      "n_actions": 6,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'More options' button in the Groceries notebook toolbar, choose a sort option such as sort by title if present, and check whether the notes in the Groceries notebook are listed in the chosen order, with the '#A Bread Loaf' note still shown",
+      "start_action": 143,
+      "n_actions": 5,
+      "end": "looping",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the navigation drawer button at the top left of the Groceries notebook toolbar, and check that the side drawer opens and lists the 'Groceries' notebook among the available notebooks.",
+      "start_action": 148,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Getting Started with Orgzly' notebook in the side drawer, and check that its notebook screen opens with its title 'Getting Started with Orgzly' shown in the toolbar and at least one note listed.",
+      "start_action": 149,
+      "n_actions": 1,
+      "end": "budget",
+      "verdict": null
+    }
+  ],
+  "reports": [
+    {
+      "bug_type": "wrong_logic",
+      "description": "After typing 'tag1' in the Search notes field, the list is not filtered. Notes without 'tag1' remain visible, such as 'Click on the note to open it', 'There is no limit to the number of levels you can have', and 'DONE This is a note with done type of state'. Only notes containing 'tag1' (e.g. 'Note can have tags tag1 tag2') should be listed.",
+      "evidence": "After typing 'tag1' in the Search notes field, the list is not filtered. Notes without 'tag1' remain visible, such as 'Click on the note to open it', 'There is no limit to the number of levels you can have', and 'DONE This is a note with done type of state'. Only notes containing 'tag1' (e.g. 'Note can have tags tag1 tag2') should be listed.",
+      "confidence": 1.0,
+      "goal": "Tap the search icon, type 'tag1' in the search field, and check that only notes containing 'tag1' (such as 'Note can have tags tag1 tag2') are listed",
+      "action_index": 9,
+      "reporter": "executor",
+      "extra": {
+        "activity": ".android.ui.main.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_logic",
+      "description": "Searching for 'Syncing' still lists the unrelated notes 'Notes' and 'Search' (items [7] and [10]) alongside 'Syncing' [13]. The goal expects unrelated notes such as 'Notes' not to be listed. The results also show no notebook name, so the 'Getting Started with Orgzly' origin of 'Syncing' could not be confirmed.",
+      "evidence": "Searching for 'Syncing' still lists the unrelated notes 'Notes' and 'Search' (items [7] and [10]) alongside 'Syncing' [13]. The goal expects unrelated notes such as 'Notes' not to be listed. The results also show no notebook name, so the 'Getting Started with Orgzly' origin of 'Syncing' could not be confirmed.",
+      "confidence": 1.0,
+      "goal": "Tap the search icon in the toolbar, type 'Syncing' in the search field, and check that the note 'Syncing' from the 'Getting Started with Orgzly' notebook is listed while unrelated notes such as 'Notes' are not",
+      "action_index": 26,
+      "reporter": "executor",
+      "extra": {
+        "activity": ".android.ui.main.MainActivity"
+      }
+    }
+  ],
+  "llm": {
+    "calls": 219,
+    "api_calls": 214,
+    "input_tokens": 163537,
+    "output_tokens": 48846,
+    "cache_read": 199106,
+    "cache_write": 1990,
+    "cost_usd": 0.04301651000000001
+  },
+  "seconds": 742.0
+}

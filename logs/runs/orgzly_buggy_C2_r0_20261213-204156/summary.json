@@ -1,0 +1,487 @@
+{
+  "run_id": "orgzly_buggy_C2_r0_20261213-204156",
+  "config": "C2",
+  "app": "orgzly",
+  "build": "buggy",
+  "run": 0,
+  "budget": 150,
+  "date": "20261213-204156",
+  "exp": {
+    "kind": "agent",
+    "verifier": false
+  },
+  "llm_mode": "real",
+  "small_model": "claude-haiku-5-5",
+  "verifier_model": "claude-haiku-5-5",
+  "actions": 150,
+  "activities": [
+    ".android.ui.main.MainActivity",
+    ".android.ui.settings.SettingsActivity"
+  ],
+  "crashes": [],
+  "first_crash_at": null,
+  "goals": [
+    {
+      "goal": "Tap the floating action button to create a new notebook named 'Groceries', save it, and check that a notebook titled 'Groceries' appears in the Notebooks list",
+      "start_action": 0,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the Search button in the Notebooks screen, type 'Groceries' into the search field, and check that the results list shows the 'Groceries' notebook and no longer shows 'Getting Started with Orgzly'",
+      "start_action": 4,
+      "n_actions": 4,
+      "end": "give_up",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Groceries' notebook in the list to open it, create a new note titled 'Milk', go back to the notebook, and check that a note titled 'Milk' is listed",
+      "start_action": 8,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the floating action button to create a new note titled 'Bread' in the open 'Groceries' notebook, save it, go back to the notebook, and check that both 'Milk' and 'Bread' are listed",
+      "start_action": 12,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Fold/Unfold All' button in the open 'Groceries' notebook toolbar, and check whether the notes 'Milk' and 'Bread' are hidden or shown as folded, then tap it again and check they become visible again",
+      "start_action": 15,
+      "n_actions": 3,
+      "end": "give_up",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the Search button in the open 'Groceries' notebook, type 'Milk' into the search field, and check that the results list shows the 'Milk' note and no longer shows the 'Bread' note",
+      "start_action": 18,
+      "n_actions": 4,
+      "end": "give_up",
+      "verdict": null
+    },
+    {
+      "goal": "In the open 'Groceries' notebook search results for 'Milk', tap the 'Clear query' button, and check that both the 'Milk' and 'Bread' notes are listed again.",
+      "start_action": 22,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'More options' button in the open 'Groceries' notebook toolbar, choose the option to sort the notes by name if available, and check that 'Bread' is listed before 'Milk' in the notebook list",
+      "start_action": 23,
+      "n_actions": 5,
+      "end": "looping",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'More options' button in the open 'Groceries' notebook toolbar, choose the option to sort the notes by name if available, and check that 'Bread' is listed before 'Milk' in the notebook list",
+      "start_action": 28,
+      "n_actions": 5,
+      "end": "looping",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Bread' note in the open 'Groceries' notebook to open it, check that the note view shows the title 'Bread', go back to the notebook, and check that 'Milk' and 'Bread' are both still listed",
+      "start_action": 33,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Long-press the 'Milk' note in the open 'Groceries' notebook, choose the option to mark it as done or set its state if available, and check that the 'Milk' note shows the changed state in the notebook list",
+      "start_action": 35,
+      "n_actions": 9,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Select the 'Bread' note in the open 'Groceries' notebook by tapping its bullet, tap the 'Copy' button in the toolbar, then tap 'More options' or the paste option to paste it into the same notebook, and check that a second 'Bread' note is now listed in the Groceries notebook",
+      "start_action": 44,
+      "n_actions": 9,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Long-press one of the two 'Bread' notes in the open 'Groceries' notebook, choose the delete option and confirm if asked, then check that only one 'Bread' note remains listed alongside 'DONE Milk'.",
+      "start_action": 53,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Long-press the 'DONE Milk' note in the open 'Groceries' notebook, choose the option to clear its done state or set it back to a plain note if available, and check that the 'Milk' note no longer shows the 'DONE' prefix in the notebook list",
+      "start_action": 57,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Select the 'Bread' note in the open 'Groceries' notebook by tapping its bullet, tap the 'Cut' button in the selection toolbar, then tap the 'Paste' button, and check that exactly one 'Bread' note and the 'Milk' note are listed in the Groceries notebook.",
+      "start_action": 61,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the Search button in the open 'Groceries' notebook, type 'Xyzzy' into the search field, and check that the results list shows no notes and no 'Bread' or 'Milk' entries are listed",
+      "start_action": 65,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Milk' note in the open 'Groceries' notebook to open it, change its title to 'Milk Oat', go back to the notebook, and check that 'Milk Oat' is listed and 'Milk' is no longer listed as a separate note",
+      "start_action": 67,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Long-press the 'Milk Oat' note in the open 'Groceries' notebook, choose the delete option and confirm if asked, then check that 'Milk Oat' is no longer listed and only 'Bread' remains in the notebook list.",
+      "start_action": 71,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the bullet of the 'Bread' note in the open 'Groceries' notebook to select it, press the Back button to clear the selection, and check that the toolbar shows the notebook title 'Groceries' again and 'Bread' is still listed",
+      "start_action": 75,
+      "n_actions": 4,
+      "end": "looping",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the floating add button (fab) in the open 'Groceries' notebook, type 'Eggs' as the new note title, go back to the notebook, and check that 'Eggs' is listed alongside 'Bread'.",
+      "start_action": 79,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Long-press the 'Eggs' note in the open 'Groceries' notebook, choose the option to move it down or up if available, and check that 'Eggs' and 'Bread' are listed in the swapped order in the notebook list",
+      "start_action": 83,
+      "n_actions": 10,
+      "end": "replan_interval",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the floating add button (fab) on the Notebooks screen, create a new notebook named 'Hardware', go back to the notebooks list, and check that 'Hardware' is listed alongside 'Groceries'",
+      "start_action": 93,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Long-press the 'Hardware' notebook in the Notebooks list, choose the delete option and confirm if asked, then check that 'Hardware' is no longer listed while 'Groceries' and 'Getting Started with Orgzly' are still listed.",
+      "start_action": 96,
+      "n_actions": 6,
+      "end": "looping",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the Search button on the Notebooks screen, type 'Groceries' into the search field, and check that the results list shows the 'Groceries' notebook and does not show 'Getting Started with Orgzly' or 'Hardware'",
+      "start_action": 102,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Clear query' button in the search field on the Notebooks screen, and check that the notebook list shows 'Getting Started with Orgzly', 'Groceries' and 'Hardware' again with no search text remaining in the search field",
+      "start_action": 104,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the search field on the Notebooks screen, type 'Xyzzy', and check that the results list shows no notebooks and none of 'Getting Started with Orgzly', 'Groceries' or 'Hardware' are listed",
+      "start_action": 105,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the search field on the Notebooks screen, clear any existing text, type 'Hardware', and check that the results list shows only the 'Hardware' notebook and does not show 'Getting Started with Orgzly' or 'Groceries'",
+      "start_action": 107,
+      "n_actions": 5,
+      "end": "looping",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'More options' button on the Notebooks screen, and check that an options menu opens and lists at least one menu item such as 'Settings' or 'Sort' or 'Help'.",
+      "start_action": 112,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Settings' item in the options menu opened from the Notebooks screen, and check that a Settings screen opens with a title or preference list visible, then press Back and check the Notebooks list with 'Groceries' is shown again",
+      "start_action": 113,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Groceries' notebook in the notebook list shown on the Notebooks screen, and check that the Groceries notebook opens and its title 'Groceries' appears in the toolbar with the 'Bread' and 'Milk' notes listed",
+      "start_action": 115,
+      "n_actions": 5,
+      "end": "looping",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Fold/Unfold All' button in the open 'Groceries' notebook and check that the notes 'Eggs' and 'Bread' are still listed and the list visibility changes (for example, note content is hidden or shown) without the notes disappearing.",
+      "start_action": 120,
+      "n_actions": 2,
+      "end": "give_up",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Fold/Unfold All' button in the open 'Groceries' notebook twice, then check that the 'Eggs' and 'Bread' notes are still listed and the toolbar still shows the title 'Groceries'",
+      "start_action": 122,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Bread' note in the open 'Groceries' notebook to open it, replace its title with 'Bread Wholegrain', go back to the notebook, and check that 'Bread Wholegrain' is listed and 'Bread' alone is no longer listed alongside 'Eggs'",
+      "start_action": 124,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Long-press the 'Eggs' note in the open 'Groceries' notebook, choose the delete option and confirm if asked, then check that 'Eggs' is no longer listed while 'Bread Wholegrain' is still listed",
+      "start_action": 128,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the Search button in the open 'Groceries' notebook, type 'Bread' into the search field, and check that the results list shows the 'Bread Wholegrain' note and does not show any unrelated notes",
+      "start_action": 132,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Bread Wholegrain' note in the search results, and check that the note opens in its edit view showing the title 'Bread Wholegrain'",
+      "start_action": 134,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "On the open 'Bread Wholegrain' note, tap the priority field, set the priority to 'A', go back to the 'Groceries' notebook, and check that 'Bread Wholegrain' is listed with the priority shown as [#A]",
+      "start_action": 135,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'More options' button in the open 'Groceries' notebook, and check that an options menu opens and lists at least one item such as 'Sort' or 'Settings'.",
+      "start_action": 138,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Sync' item on the current screen and check that a sync action starts, showing a progress indicator or a sync status or message such as 'Sync' feedback, and that the app remains usable afterwards.",
+      "start_action": 139,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the floating action button (FAB) in the open 'Groceries' notebook, enter the title 'Olive Oil' in the new note, go back to the notebook, and check that 'Olive Oil' is listed alongside 'Bread Wholegrain'.",
+      "start_action": 140,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Olive Oil' note in the open 'Groceries' notebook, set its priority to 'B' using the priority field, go back to the notebook, and check that 'Olive Oil' is listed with [#B] shown while 'Bread Wholegrain' still shows [#A]",
+      "start_action": 143,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'More options' button in the open 'Groceries' notebook, choose the 'Sort' option, select sorting by title if offered, and check that the notes 'Bread Wholegrain' and 'Olive Oil' are listed in alphabetical order (Bread Wholegrain first, then Olive Oil).",
+      "start_action": 147,
+      "n_actions": 3,
+      "end": "budget",
+      "verdict": null
+    }
+  ],
+  "reports": [
+    {
+      "bug_type": "wrong_logic",
+      "description": "Searching for 'Groceries' in the Notebooks search field still lists 'Getting Started with Orgzly' alongside 'Groceries', so the results are not filtered to the matching notebook.",
+      "evidence": "Searching for 'Groceries' in the Notebooks search field still lists 'Getting Started with Orgzly' alongside 'Groceries', so the results are not filtered to the matching notebook.",
+      "confidence": 1.0,
+      "goal": "Tap the Search button in the Notebooks screen, type 'Groceries' into the search field, and check that the results list shows the 'Groceries' notebook and no longer shows 'Getting Started with Orgzly'",
+      "action_index": 8,
+      "reporter": "executor",
+      "extra": {
+        "activity": ".android.ui.main.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_logic",
+      "description": "Tapping 'Fold/Unfold All' in the Groceries notebook toolbar had no visible effect. After two taps and a long press, the notes 'Milk' and 'Bread' remained fully expanded instead of being hidden or folded.",
+      "evidence": "Tapping 'Fold/Unfold All' in the Groceries notebook toolbar had no visible effect. After two taps and a long press, the notes 'Milk' and 'Bread' remained fully expanded instead of being hidden or folded.",
+      "confidence": 1.0,
+      "goal": "Tap the 'Fold/Unfold All' button in the open 'Groceries' notebook toolbar, and check whether the notes 'Milk' and 'Bread' are hidden or shown as folded, then tap it again and check they become visible again",
+      "action_index": 18,
+      "reporter": "executor",
+      "extra": {
+        "activity": ".android.ui.main.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_logic",
+      "description": "After typing 'Milk' in the Search notes field of the Groceries notebook, the results list still shows the 'Bread' note (element 9) alongside the 'Milk' note (element 7), so the search filter does not appear to exclude non-matching notes.",
+      "evidence": "After typing 'Milk' in the Search notes field of the Groceries notebook, the results list still shows the 'Bread' note (element 9) alongside the 'Milk' note (element 7), so the search filter does not appear to exclude non-matching notes.",
+      "confidence": 1.0,
+      "goal": "Tap the Search button in the open 'Groceries' notebook, type 'Milk' into the search field, and check that the results list shows the 'Milk' note and no longer shows the 'Bread' note",
+      "action_index": 21,
+      "reporter": "executor",
+      "extra": {
+        "activity": ".android.ui.main.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_logic",
+      "description": "After searching 'Milk' in the Groceries notebook, the results list still shows the 'Bread' note alongside the 'Milk' note. The search filter did not exclude non-matching notes, and repeated re-entry of the query did not change the list.",
+      "evidence": "After searching 'Milk' in the Groceries notebook, the results list still shows the 'Bread' note alongside the 'Milk' note. The search filter did not exclude non-matching notes, and repeated re-entry of the query did not change the list.",
+      "confidence": 1.0,
+      "goal": "Tap the Search button in the open 'Groceries' notebook, type 'Milk' into the search field, and check that the results list shows the 'Milk' note and no longer shows the 'Bread' note",
+      "action_index": 22,
+      "reporter": "executor",
+      "extra": {
+        "activity": ".android.ui.main.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_logic",
+      "description": "In the 'Groceries' notebook, the 'Milk' note was long-pressed and 'Done' (element 16) was tapped. After going back, the list still shows 'TODO Milk' rather than a done state. Verifying persistence with a restart next.",
+      "evidence": "In the 'Groceries' notebook, the 'Milk' note was long-pressed and 'Done' (element 16) was tapped. After going back, the list still shows 'TODO Milk' rather than a done state. Verifying persistence with a restart next.",
+      "confidence": 1.0,
+      "goal": "Long-press the 'Milk' note in the open 'Groceries' notebook, choose the option to mark it as done or set its state if available, and check that the 'Milk' note shows the changed state in the notebook list",
+      "action_index": 38,
+      "reporter": "executor",
+      "extra": {
+        "activity": ".android.ui.main.MainActivity"
+      }
+    },
+    {
+      "bug_type": "data_loss",
+      "description": "After long-pressing the 'Milk' note in the 'Groceries' notebook and choosing 'Done', then pressing back and restarting the app, the notebook list still shows 'TODO Milk' instead of a done state.",
+      "evidence": "After long-pressing the 'Milk' note in the 'Groceries' notebook and choosing 'Done', then pressing back and restarting the app, the notebook list still shows 'TODO Milk' instead of a done state.",
+      "confidence": 1.0,
+      "goal": "Long-press the 'Milk' note in the open 'Groceries' notebook, choose the option to mark it as done or set its state if available, and check that the 'Milk' note shows the changed state in the notebook list",
+      "action_index": 40,
+      "reporter": "executor",
+      "extra": {
+        "activity": ".android.ui.main.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_logic",
+      "description": "After typing 'Xyzzy' into the search field in the 'Groceries' notebook, the results list still shows 'Bread' (element [7]) and 'Milk' (element [9]). A search for a non-matching term should show no notes and no Bread or Milk entries.",
+      "evidence": "After typing 'Xyzzy' into the search field in the 'Groceries' notebook, the results list still shows 'Bread' (element [7]) and 'Milk' (element [9]). A search for a non-matching term should show no notes and no Bread or Milk entries.",
+      "confidence": 1.0,
+      "goal": "Tap the Search button in the open 'Groceries' notebook, type 'Xyzzy' into the search field, and check that the results list shows no notes and no 'Bread' or 'Milk' entries are listed",
+      "action_index": 67,
+      "reporter": "executor",
+      "extra": {
+        "activity": ".android.ui.main.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_logic",
+      "description": "After typing 'Groceries' into the Notebooks search field, the results list still shows 'Getting Started with Orgzly' [5] and 'Hardware' [7] alongside 'Groceries' [6]. The search filter was not applied, so non-matching notebooks should not be displayed.",
+      "evidence": "After typing 'Groceries' into the Notebooks search field, the results list still shows 'Getting Started with Orgzly' [5] and 'Hardware' [7] alongside 'Groceries' [6]. The search filter was not applied, so non-matching notebooks should not be displayed.",
+      "confidence": 1.0,
+      "goal": "Tap the Search button on the Notebooks screen, type 'Groceries' into the search field, and check that the results list shows the 'Groceries' notebook and does not show 'Getting Started with Orgzly' or 'Hardware'",
+      "action_index": 104,
+      "reporter": "executor",
+      "extra": {
+        "activity": ".android.ui.main.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_logic",
+      "description": "After typing 'Xyzzy' in the Notebooks search field, the results list still shows 'Getting Started with Orgzly', 'Groceries' and 'Hardware'. No notebook matches 'Xyzzy', so the list should be empty.",
+      "evidence": "After typing 'Xyzzy' in the Notebooks search field, the results list still shows 'Getting Started with Orgzly', 'Groceries' and 'Hardware'. No notebook matches 'Xyzzy', so the list should be empty.",
+      "confidence": 1.0,
+      "goal": "Tap the search field on the Notebooks screen, type 'Xyzzy', and check that the results list shows no notebooks and none of 'Getting Started with Orgzly', 'Groceries' or 'Hardware' are listed",
+      "action_index": 107,
+      "reporter": "executor",
+      "extra": {
+        "activity": ".android.ui.main.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_logic",
+      "description": "After searching 'Hardware' in the Notebooks search field, the results list still shows 'Getting Started with Orgzly' and 'Groceries' along with 'Hardware'. Only the 'Hardware' notebook should be shown.",
+      "evidence": "After searching 'Hardware' in the Notebooks search field, the results list still shows 'Getting Started with Orgzly' and 'Groceries' along with 'Hardware'. Only the 'Hardware' notebook should be shown.",
+      "confidence": 1.0,
+      "goal": "Tap the search field on the Notebooks screen, clear any existing text, type 'Hardware', and check that the results list shows only the 'Hardware' notebook and does not show 'Getting Started with Orgzly' or 'Groceries'",
+      "action_index": 108,
+      "reporter": "executor",
+      "extra": {
+        "activity": ".android.ui.main.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_logic",
+      "description": "After typing 'Hardware' into the Notebooks search field, the results list still shows 'Getting Started with Orgzly', 'Groceries', and 'Hardware'. The list is not filtered to the matching notebook.",
+      "evidence": "After typing 'Hardware' into the Notebooks search field, the results list still shows 'Getting Started with Orgzly', 'Groceries', and 'Hardware'. The list is not filtered to the matching notebook.",
+      "confidence": 1.0,
+      "goal": "Tap the search field on the Notebooks screen, clear any existing text, type 'Hardware', and check that the results list shows only the 'Hardware' notebook and does not show 'Getting Started with Orgzly' or 'Groceries'",
+      "action_index": 110,
+      "reporter": "executor",
+      "extra": {
+        "activity": ".android.ui.main.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_logic",
+      "description": "After pressing Back from Settings, the Notebooks screen shows a search field containing 'Hardware', yet the list still displays 'Getting Started with Orgzly' and 'Groceries' alongside 'Hardware'. The search query does not appear to filter the notebook list.",
+      "evidence": "After pressing Back from Settings, the Notebooks screen shows a search field containing 'Hardware', yet the list still displays 'Getting Started with Orgzly' and 'Groceries' alongside 'Hardware'. The search query does not appear to filter the notebook list.",
+      "confidence": 1.0,
+      "goal": "Tap the 'Settings' item in the options menu opened from the Notebooks screen, and check that a Settings screen opens with a title or preference list visible, then press Back and check the Notebooks list with 'Groceries' is shown again",
+      "action_index": 115,
+      "reporter": "executor",
+      "extra": {
+        "activity": ".android.ui.main.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_logic",
+      "description": "Tapping the 'Fold/Unfold All' button in the 'Groceries' notebook twice produced no visible change. The notes 'Eggs' and 'Bread' stayed listed and their display did not change, so the fold/unfold visibility toggle appears not to work.",
+      "evidence": "Tapping the 'Fold/Unfold All' button in the 'Groceries' notebook twice produced no visible change. The notes 'Eggs' and 'Bread' stayed listed and their display did not change, so the fold/unfold visibility toggle appears not to work.",
+      "confidence": 1.0,
+      "goal": "Tap the 'Fold/Unfold All' button in the open 'Groceries' notebook and check that the notes 'Eggs' and 'Bread' are still listed and the list visibility changes (for example, note content is hidden or shown) without the notes disappearing.",
+      "action_index": 122,
+      "reporter": "executor",
+      "extra": {
+        "activity": ".android.ui.main.MainActivity"
+      }
+    }
+  ],
+  "llm": {
+    "calls": 226,
+    "api_calls": 221,
+    "input_tokens": 145270,
+    "output_tokens": 52845,
+    "cache_read": 205773,
+    "cache_write": 995,
+    "cost_usd": 0.04313160499999999
+  },
+  "seconds": 765.6
+}

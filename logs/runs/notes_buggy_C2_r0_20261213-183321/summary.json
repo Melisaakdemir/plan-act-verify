@@ -1,0 +1,438 @@
+{
+  "run_id": "notes_buggy_C2_r0_20261213-183321",
+  "config": "C2",
+  "app": "notes",
+  "build": "buggy",
+  "run": 0,
+  "budget": 150,
+  "date": "20261213-183321",
+  "exp": {
+    "kind": "agent",
+    "verifier": false
+  },
+  "llm_mode": "real",
+  "small_model": "claude-haiku-5-5",
+  "verifier_model": "claude-haiku-5-5",
+  "actions": 150,
+  "activities": [
+    "org.fossify.notes.activities.MainActivity"
+  ],
+  "crashes": [
+    {
+      "at_action": 29,
+      "goal": "Long-press the 'Buy butter' checklist item in the checklist tab, confirm deletion if asked, and check that 'Buy butter' is no longer listed in the checklist",
+      "exception": "java.lang.IndexOutOfBoundsException: Index -1 out of bounds for length 1",
+      "signature": "0776b4edc4",
+      "stack": [
+        "jdk.internal.util.Preconditions.outOfBounds",
+        "jdk.internal.util.Preconditions.outOfBoundsCheckIndex",
+        "jdk.internal.util.Preconditions.checkIndex",
+        "java.util.Objects.checkIndex",
+        "java.util.ArrayList.get",
+        "org.fossify.notes.fragments.TasksFragment.deleteTasks",
+        "org.fossify.notes.adapters.TasksAdapter.deleteSelection",
+        "org.fossify.notes.adapters.TasksAdapter.actionItemPressed",
+        "org.fossify.commons.adapters.MyRecyclerViewListAdapter$2.onActionItemClicked",
+        "com.android.internal.policy.ActionModeController$ActionModeCallback2Wrapper.onActionItemClicked",
+        "androidx.appcompat.view.SupportActionModeWrapper$CallbackWrapper.onActionItemClicked",
+        "androidx.appcompat.app.AppCompatDelegateImpl$ActionModeCallbackWrapperV9.onActionItemClicked",
+        "androidx.appcompat.view.StandaloneActionMode.onMenuItemSelected",
+        "androidx.appcompat.view.menu.MenuBuilder.dispatchMenuItemSelected",
+        "androidx.appcompat.view.menu.MenuItemImpl.invoke"
+      ]
+    },
+    {
+      "at_action": 75,
+      "goal": "Tap the floating action button on the checklist tab, type 'Test item' into the new item field, confirm it, then long-press 'Test item', delete it if asked, and check that the 'The checklist is empty' placeholder is shown again",
+      "exception": "java.lang.IndexOutOfBoundsException: Index -1 out of bounds for length 1",
+      "signature": "0776b4edc4",
+      "stack": [
+        "jdk.internal.util.Preconditions.outOfBounds",
+        "jdk.internal.util.Preconditions.outOfBoundsCheckIndex",
+        "jdk.internal.util.Preconditions.checkIndex",
+        "java.util.Objects.checkIndex",
+        "java.util.ArrayList.get",
+        "org.fossify.notes.fragments.TasksFragment.deleteTasks",
+        "org.fossify.notes.adapters.TasksAdapter.deleteSelection",
+        "org.fossify.notes.adapters.TasksAdapter.actionItemPressed",
+        "org.fossify.commons.adapters.MyRecyclerViewListAdapter$2.onActionItemClicked",
+        "com.android.internal.policy.ActionModeController$ActionModeCallback2Wrapper.onActionItemClicked",
+        "androidx.appcompat.view.SupportActionModeWrapper$CallbackWrapper.onActionItemClicked",
+        "androidx.appcompat.app.AppCompatDelegateImpl$ActionModeCallbackWrapperV9.onActionItemClicked",
+        "androidx.appcompat.view.StandaloneActionMode.onMenuItemSelected",
+        "androidx.appcompat.view.menu.MenuBuilder.dispatchMenuItemSelected",
+        "androidx.appcompat.view.menu.MenuItemImpl.invoke"
+      ]
+    }
+  ],
+  "first_crash_at": 29,
+  "goals": [
+    {
+      "goal": "Create a new note titled 'Groceries' with the text 'Milk and eggs', go back to the notes list, and check that a note named 'Groceries' is listed",
+      "start_action": 0,
+      "n_actions": 6,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the Search button, type 'Groceries' into the search field, and check that only the note titled 'Groceries' is shown in the results while unrelated notes such as 'General note' are hidden",
+      "start_action": 6,
+      "n_actions": 4,
+      "end": "give_up",
+      "verdict": null
+    },
+    {
+      "goal": "Create a new note titled 'Shopping' with the text 'Bread', go back to the notes list, and check that a note named 'Shopping' is listed alongside 'General note'",
+      "start_action": 10,
+      "n_actions": 5,
+      "end": "give_up",
+      "verdict": null
+    },
+    {
+      "goal": "Open the checklist tab, tap 'Add new checklist items', type 'Buy butter' into the new item field, confirm it, and check that 'Buy butter' appears in the checklist list",
+      "start_action": 15,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the checkbox next to 'Buy butter' in the checklist and check that the checkbox becomes checked and the item appears struck through or moved as completed",
+      "start_action": 18,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Open the checklist tab, tap the '2 checked items' row to expand it, and check that the completed checklist items are listed below it; then tap it again and check they are hidden",
+      "start_action": 19,
+      "n_actions": 3,
+      "end": "give_up",
+      "verdict": null
+    },
+    {
+      "goal": "Open the More options menu on the notes list, change the sorting to sort by title, and check that the notes 'Groceries' and 'Shopping' are listed in alphabetical order",
+      "start_action": 22,
+      "n_actions": 5,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Long-press the 'Buy butter' checklist item in the checklist tab, confirm deletion if asked, and check that 'Buy butter' is no longer listed in the checklist",
+      "start_action": 27,
+      "n_actions": 2,
+      "end": "crash",
+      "verdict": null
+    },
+    {
+      "goal": "Long-press the note 'Shopping' in the notes list, delete it (confirm if asked), and check that 'Shopping' is no longer listed while 'Groceries' remains",
+      "start_action": 29,
+      "n_actions": 6,
+      "end": "looping",
+      "verdict": null
+    },
+    {
+      "goal": "Open the note 'Shopping', replace its text with 'Bread and butter', go back to the notes list, reopen 'Shopping', and check that the text 'Bread and butter' is shown",
+      "start_action": 35,
+      "n_actions": 3,
+      "end": "give_up",
+      "verdict": null
+    },
+    {
+      "goal": "Open the checklist tab, tap the checkbox next to 'Buy butter' to check it, and check that the '2 checked items' counter header increases to '3 checked items'",
+      "start_action": 38,
+      "n_actions": 4,
+      "end": "looping",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the note 'Groceries' in the notes list, and check that the editor opens showing the text 'Milk and eggs'",
+      "start_action": 42,
+      "n_actions": 5,
+      "end": "looping",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the floating action button on the checklist tab, type 'Walk the dog' into the new item field, confirm it, and check that 'Walk the dog' appears in the checklist list and the 'The checklist is empty' placeholder is no longer shown",
+      "start_action": 47,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the checkbox next to 'Walk the dog' in the checklist tab, and check that the item is marked as completed and a '1 checked items' header appears",
+      "start_action": 50,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Open the note 'General note' from the notes list, append the text ' edited' to its end, go back to the notes list, reopen 'General note', and check that the text ending in ' edited' is shown",
+      "start_action": 51,
+      "n_actions": 7,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the Create a new note button, type 'Holiday' as the title and 'Beach trip' as the text, go back to the notes list, and check that a note named 'Holiday' is listed alongside 'General note'",
+      "start_action": 58,
+      "n_actions": 8,
+      "end": "looping",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the note 'Holiday' in the notes list, check that the editor opens showing the text 'Beach trip', go back to the notes list, and check that 'Holiday' is still listed",
+      "start_action": 66,
+      "n_actions": 4,
+      "end": "looping",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the floating action button on the checklist tab, type 'Test item' into the new item field, confirm it, then long-press 'Test item', delete it if asked, and check that the 'The checklist is empty' placeholder is shown again",
+      "start_action": 70,
+      "n_actions": 5,
+      "end": "crash",
+      "verdict": null
+    },
+    {
+      "goal": "Open the note 'Shopping', change its title to 'Market', go back to the notes list, and check that 'Market' is listed and 'Shopping' is no longer listed",
+      "start_action": 75,
+      "n_actions": 6,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the floating action button on the checklist tab, type 'Sign contract' into the new item field, confirm it, then tap its checkbox to check it, and check that 'Sign contract' is listed as checked and the '2 checked items' header increases to '3 checked items'",
+      "start_action": 81,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the checkbox next to 'Sign contract' in the checklist tab to uncheck it, and check that the '3 checked items' header decreases to '2 checked items'",
+      "start_action": 85,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the checkbox next to 'Sign contract' in the checklist tab to check it, switch to the notes tab and back to the checklist tab, and check that 'Sign contract' is still listed as checked and the '3 checked items' header is still shown",
+      "start_action": 86,
+      "n_actions": 10,
+      "end": "replan_interval",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the '3 checked items' header in the checklist tab and check whether the checked items 'Sign contract' and 'Buy butter' are hidden; then tap the header again and check that 'Sign contract' and 'Buy butter' are shown again",
+      "start_action": 96,
+      "n_actions": 3,
+      "end": "give_up",
+      "verdict": null
+    },
+    {
+      "goal": "Long-press the checked item 'Buy butter' in the checklist tab, delete it (confirm if asked), and check that 'Buy butter' is no longer listed and the '3 checked items' header decreases to '2 checked items'",
+      "start_action": 99,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Switch to the notes tab, open the note 'Market' and then return to the notes list, and check that 'Market' is still listed and 'Holiday' is still listed",
+      "start_action": 101,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Long-press the note 'Market' in the notes list, delete it if asked, and check that 'Market' is no longer listed while 'Holiday' is still listed",
+      "start_action": 105,
+      "n_actions": 3,
+      "end": "stalled",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'More options' icon on the notes list screen, open the sort or view options if shown, change the sorting order, and check that the notes list order changes accordingly, with 'Holiday' and 'Market' still listed",
+      "start_action": 108,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the floating action button on the checklist tab, type 'Review plan' into the new item field, confirm it, then tap its checkbox to check it, and check that 'Review plan' is listed as checked and the '2 checked items' header increases to '3 checked items'",
+      "start_action": 112,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the floating action button on the checklist tab, type 'Buy milk' into the new item field, confirm it, and check that 'Buy milk' is listed as unchecked above the '3 checked items' header and that the checked count stays at '3 checked items'",
+      "start_action": 116,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Long-press the unchecked item 'Buy milk' in the checklist tab, delete it (confirm if asked), and check that 'Buy milk' is no longer listed while the '3 checked items' header is still shown",
+      "start_action": 119,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Long-press the checklist item 'Review plan' in the checklist tab, edit its text to 'Review done', confirm, and check that 'Review done' is listed as checked and 'Review plan' is no longer listed while the '3 checked items' header is still shown",
+      "start_action": 121,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Create a new note' button on the notes list, type 'Groceries' as the note title and 'Milk and eggs' as the body text, go back to the notes list, and check that 'Groceries' is listed alongside 'Holiday' and 'Market'",
+      "start_action": 125,
+      "n_actions": 9,
+      "end": "looping",
+      "verdict": null
+    },
+    {
+      "goal": "Enter 'Errands' as the title in the Add a new note dialog, select the 'Checklist' note type, tap OK, go back to the notes list if needed, and check that 'Errands' is listed alongside 'Holiday' and 'Market'",
+      "start_action": 134,
+      "n_actions": 10,
+      "end": "replan_interval",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the floating action button on the checklist tab, type 'Buy bread' into the new item field, confirm it, and check that 'Buy bread' is listed as unchecked and the empty-checklist placeholder 'The checklist is empty' is no longer shown",
+      "start_action": 144,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the checkbox next to 'Buy bread' in the checklist tab to check it, and check that 'Buy bread' is shown as checked and a '1 checked items' header or checked count appears",
+      "start_action": 147,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the checkbox next to 'Buy bread' in the checklist tab to uncheck it, and check that 'Buy bread' is shown as unchecked and the header decreases from '2 checked items' to '1 checked items' or disappears if no checked items remain",
+      "start_action": 148,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Errands' note on the notes list, go back to the notes list, and check that 'Errands' is still listed alongside 'General note'",
+      "start_action": 149,
+      "n_actions": 1,
+      "end": "budget",
+      "verdict": null
+    }
+  ],
+  "reports": [
+    {
+      "bug_type": "wrong_logic",
+      "description": "After searching for 'Groceries', the results still show two 'General note' entries ([9] and [10]) in addition to the 'Groceries' note ([11]). Unrelated notes should be filtered out. Not yet confirmed as a bug, since the pager may contain stale or off-screen items.",
+      "evidence": "After searching for 'Groceries', the results still show two 'General note' entries ([9] and [10]) in addition to the 'Groceries' note ([11]). Unrelated notes should be filtered out. Not yet confirmed as a bug, since the pager may contain stale or off-screen items.",
+      "confidence": 1.0,
+      "goal": "Tap the Search button, type 'Groceries' into the search field, and check that only the note titled 'Groceries' is shown in the results while unrelated notes such as 'General note' are hidden",
+      "action_index": 9,
+      "reporter": "executor",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_logic",
+      "description": "Searching for 'Groceries' left 'General note' visible in the results (elements [9] and [10]) alongside 'Groceries' [11]. The expected behavior is that only the 'Groceries' note is shown and unrelated notes are hidden.",
+      "evidence": "Searching for 'Groceries' left 'General note' visible in the results (elements [9] and [10]) alongside 'Groceries' [11]. The expected behavior is that only the 'Groceries' note is shown and unrelated notes are hidden.",
+      "confidence": 1.0,
+      "goal": "Tap the Search button, type 'Groceries' into the search field, and check that only the note titled 'Groceries' is shown in the results while unrelated notes such as 'General note' are hidden",
+      "action_index": 10,
+      "reporter": "executor",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_logic",
+      "description": "After selecting the 'Text note' radio button and tapping OK to create note 'Shopping', the app created a checklist-type note instead. The main screen shows a 'Shopping' tab displaying 'The checklist is empty' and 'Add new checklist items' rather than a text editor.",
+      "evidence": "After selecting the 'Text note' radio button and tapping OK to create note 'Shopping', the app created a checklist-type note instead. The main screen shows a 'Shopping' tab displaying 'The checklist is empty' and 'Add new checklist items' rather than a text editor.",
+      "confidence": 1.0,
+      "goal": "Create a new note titled 'Shopping' with the text 'Bread', go back to the notes list, and check that a note named 'Shopping' is listed alongside 'General note'",
+      "action_index": 15,
+      "reporter": "executor",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_logic",
+      "description": "On the Shopping checklist, tapping the '2 checked items' row (element [6]) has no effect: the completed items are not revealed below it, and the row does not toggle. Repeated clicks and a long-click produced no change in the list.",
+      "evidence": "On the Shopping checklist, tapping the '2 checked items' row (element [6]) has no effect: the completed items are not revealed below it, and the row does not toggle. Repeated clicks and a long-click produced no change in the list.",
+      "confidence": 1.0,
+      "goal": "Open the checklist tab, tap the '2 checked items' row to expand it, and check that the completed checklist items are listed below it; then tap it again and check they are hidden",
+      "action_index": 22,
+      "reporter": "executor",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_display",
+      "description": "After tapping the 'Buy butter' checkbox, the checkbox shows checked, but the header still reads '2 checked items' rather than '3 checked items'. The counter did not update.",
+      "evidence": "After tapping the 'Buy butter' checkbox, the checkbox shows checked, but the header still reads '2 checked items' rather than '3 checked items'. The counter did not update.",
+      "confidence": 1.0,
+      "goal": "Open the checklist tab, tap the checkbox next to 'Buy butter' to check it, and check that the '2 checked items' counter header increases to '3 checked items'",
+      "action_index": 41,
+      "reporter": "executor",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_logic",
+      "description": "After selecting the 'Text note' option and entering the title 'Holiday', the app shows 'Holiday' in a checklist view with the placeholder 'The checklist is empty' rather than creating a text note.",
+      "evidence": "After selecting the 'Text note' option and entering the title 'Holiday', the app shows 'Holiday' in a checklist view with the placeholder 'The checklist is empty' rather than creating a text note.",
+      "confidence": 1.0,
+      "goal": "Tap the Create a new note button, type 'Holiday' as the title and 'Beach trip' as the text, go back to the notes list, and check that a note named 'Holiday' is listed alongside 'General note'",
+      "action_index": 62,
+      "reporter": "executor",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_display",
+      "description": "Header '3 checked items' (checked_items_holder) but only two checked rows are visible below it: 'Sign contract' [7] and 'Buy butter' [9], both with checked checkboxes. The count may not match the list contents.",
+      "evidence": "Header '3 checked items' (checked_items_holder) but only two checked rows are visible below it: 'Sign contract' [7] and 'Buy butter' [9], both with checked checkboxes. The count may not match the list contents.",
+      "confidence": 1.0,
+      "goal": "Tap the floating action button on the checklist tab, type 'Sign contract' into the new item field, confirm it, then tap its checkbox to check it, and check that 'Sign contract' is listed as checked and the '2 checked items' header increases to '3 checked items'",
+      "action_index": 85,
+      "reporter": "executor",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_logic",
+      "description": "Tapping the '3 checked items' header in the checklist tab (click and long-click) did not hide the checked items 'Sign contract' and 'Buy butter'. Both remained visible with checked boxes after each tap, and the screen did not change.",
+      "evidence": "Tapping the '3 checked items' header in the checklist tab (click and long-click) did not hide the checked items 'Sign contract' and 'Buy butter'. Both remained visible with checked boxes after each tap, and the screen did not change.",
+      "confidence": 1.0,
+      "goal": "Tap the '3 checked items' header in the checklist tab and check whether the checked items 'Sign contract' and 'Buy butter' are hidden; then tap the header again and check that 'Sign contract' and 'Buy butter' are shown again",
+      "action_index": 99,
+      "reporter": "executor",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity"
+      }
+    }
+  ],
+  "llm": {
+    "calls": 212,
+    "api_calls": 212,
+    "input_tokens": 120248,
+    "output_tokens": 62708,
+    "cache_read": 193434,
+    "cache_write": 1559,
+    "cost_usd": 0.045508015000000006
+  },
+  "seconds": 898.6
+}

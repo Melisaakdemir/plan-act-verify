@@ -1,0 +1,10 @@
+,,precision,precision,recall,recall,f1,f1,cost_usd,cost_usd,cost_per_tp,cost_per_tp,crash_bugs,crash_bugs,first_crash_at,first_crash_at,activities,activities,false_reports_per_100,false_reports_per_100
+,,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std
+config,build,,,,,,,,,,,,,,,,,,
+C0,buggy,,,0.0,0.0,0.0,0.0,0.0,0.0,,,0.0,0.0,,,1.0,0.0,,
+C2,buggy,0.255,0.178,0.2,0.126,0.219,0.144,0.05,0.007,0.044,0.013,0.5,0.548,34.333,14.742,1.667,0.516,,
+C2,clean,,,,,,,0.048,0.006,,,0.0,0.0,,,2.0,0.0,9.667,11.785
+C3,buggy,0.222,0.251,0.1,0.11,0.137,0.151,0.059,0.004,0.058,0.002,0.5,0.548,38.0,29.513,1.667,0.516,,
+C3,clean,,,,,,,0.056,0.004,,,0.0,0.0,,,2.0,0.0,2.333,3.3
+C4,buggy,0.625,0.479,0.1,0.11,0.159,0.175,0.24,0.034,0.224,0.038,0.333,0.516,33.0,0.0,1.833,0.408,,
+C4,clean,,,,,,,0.217,0.005,,,0.0,0.0,,,1.5,0.707,0.333,0.471

@@ -1,0 +1,15 @@
+{"t": 10.95, "kind": "monkey_batch", "sent": 10, "activity": ".android.ui.main.MainActivity"}
+{"t": 16.39, "kind": "monkey_batch", "sent": 20, "activity": ".NexusLauncherActivity"}
+{"t": 17.88, "kind": "monkey_batch", "sent": 30, "activity": ".android.ui.main.MainActivity"}
+{"t": 18.99, "kind": "monkey_batch", "sent": 40, "activity": ".android.ui.main.MainActivity"}
+{"t": 20.92, "kind": "monkey_batch", "sent": 50, "activity": ".android.ui.main.MainActivity"}
+{"t": 23.45, "kind": "monkey_batch", "sent": 60, "activity": ".android.ui.main.MainActivity"}
+{"t": 24.93, "kind": "monkey_batch", "sent": 70, "activity": ".android.ui.main.MainActivity"}
+{"t": 26.75, "kind": "monkey_batch", "sent": 80, "activity": ".android.ui.main.MainActivity"}
+{"t": 27.95, "kind": "monkey_batch", "sent": 90, "activity": ".android.ui.main.MainActivity"}
+{"t": 29.45, "kind": "monkey_batch", "sent": 100, "activity": ".android.ui.main.MainActivity"}
+{"t": 30.94, "kind": "monkey_batch", "sent": 110, "activity": ".android.ui.main.MainActivity"}
+{"t": 32.16, "kind": "monkey_batch", "sent": 120, "activity": ".android.ui.main.MainActivity"}
+{"t": 32.98, "kind": "monkey_batch", "sent": 130, "activity": ".android.ui.main.MainActivity"}
+{"t": 35.11, "kind": "monkey_batch", "sent": 140, "activity": ".android.ui.main.MainActivity"}
+{"t": 36.17, "kind": "monkey_batch", "sent": 150, "activity": ".android.ui.main.MainActivity"}

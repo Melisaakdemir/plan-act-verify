@@ -5,3 +5,4 @@ logs/llm_cache/
 *.apk
 .DS_Store
 logs/pilot/
+logs/trial/

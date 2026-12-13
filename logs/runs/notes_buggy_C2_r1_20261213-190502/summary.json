@@ -1,0 +1,421 @@
+{
+  "run_id": "notes_buggy_C2_r1_20261213-190502",
+  "config": "C2",
+  "app": "notes",
+  "build": "buggy",
+  "run": 1,
+  "budget": 150,
+  "date": "20261213-190502",
+  "exp": {
+    "kind": "agent",
+    "verifier": false
+  },
+  "llm_mode": "real",
+  "small_model": "claude-haiku-5-5",
+  "verifier_model": "claude-haiku-5-5",
+  "actions": 150,
+  "activities": [
+    "org.fossify.notes.activities.MainActivity",
+    "org.fossify.notes.activities.SettingsActivity"
+  ],
+  "crashes": [
+    {
+      "at_action": 51,
+      "goal": "Long-press the 'Buy oat milk' checklist item in the checklist tab, delete it using the delete option and confirm if asked, and check that 'Buy oat milk' is no longer listed in the checklist",
+      "exception": "java.lang.IndexOutOfBoundsException: Index -1 out of bounds for length 1",
+      "signature": "0776b4edc4",
+      "stack": [
+        "jdk.internal.util.Preconditions.outOfBounds",
+        "jdk.internal.util.Preconditions.outOfBoundsCheckIndex",
+        "jdk.internal.util.Preconditions.checkIndex",
+        "java.util.Objects.checkIndex",
+        "java.util.ArrayList.get",
+        "org.fossify.notes.fragments.TasksFragment.deleteTasks",
+        "org.fossify.notes.adapters.TasksAdapter.deleteSelection",
+        "org.fossify.notes.adapters.TasksAdapter.actionItemPressed",
+        "org.fossify.commons.adapters.MyRecyclerViewListAdapter$2.onActionItemClicked",
+        "com.android.internal.policy.ActionModeController$ActionModeCallback2Wrapper.onActionItemClicked",
+        "androidx.appcompat.view.SupportActionModeWrapper$CallbackWrapper.onActionItemClicked",
+        "androidx.appcompat.app.AppCompatDelegateImpl$ActionModeCallbackWrapperV9.onActionItemClicked",
+        "androidx.appcompat.view.StandaloneActionMode.onMenuItemSelected",
+        "androidx.appcompat.view.menu.MenuBuilder.dispatchMenuItemSelected",
+        "androidx.appcompat.view.menu.MenuItemImpl.invoke"
+      ]
+    },
+    {
+      "at_action": 117,
+      "goal": "Long-press the 'Buy milk' checklist item on the Checklist tab, confirm or choose the delete option if shown, and check that 'Buy milk' is no longer listed as an item on the Checklist tab",
+      "exception": "java.lang.IndexOutOfBoundsException: Index -1 out of bounds for length 1",
+      "signature": "0776b4edc4",
+      "stack": [
+        "jdk.internal.util.Preconditions.outOfBounds",
+        "jdk.internal.util.Preconditions.outOfBoundsCheckIndex",
+        "jdk.internal.util.Preconditions.checkIndex",
+        "java.util.Objects.checkIndex",
+        "java.util.ArrayList.get",
+        "org.fossify.notes.fragments.TasksFragment.deleteTasks",
+        "org.fossify.notes.adapters.TasksAdapter.deleteSelection",
+        "org.fossify.notes.adapters.TasksAdapter.actionItemPressed",
+        "org.fossify.commons.adapters.MyRecyclerViewListAdapter$2.onActionItemClicked",
+        "com.android.internal.policy.ActionModeController$ActionModeCallback2Wrapper.onActionItemClicked",
+        "androidx.appcompat.view.SupportActionModeWrapper$CallbackWrapper.onActionItemClicked",
+        "androidx.appcompat.app.AppCompatDelegateImpl$ActionModeCallbackWrapperV9.onActionItemClicked",
+        "androidx.appcompat.view.StandaloneActionMode.onMenuItemSelected",
+        "androidx.appcompat.view.menu.MenuBuilder.dispatchMenuItemSelected",
+        "androidx.appcompat.view.menu.MenuItemImpl.invoke"
+      ]
+    }
+  ],
+  "first_crash_at": 51,
+  "goals": [
+    {
+      "goal": "Create a new note titled 'Groceries' with some text, go back to the main notes list, and check that a note named 'Groceries' is listed",
+      "start_action": 0,
+      "n_actions": 5,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the Search button, type 'Groceries' in the search field, and check that only the 'Groceries' note is shown in the results",
+      "start_action": 5,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the More options button, change the sort order of the notes list (for example by title), and check that the notes are now listed in the chosen order",
+      "start_action": 7,
+      "n_actions": 5,
+      "end": "looping",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Groceries' note in the notes list, type 'Milk and eggs' into the note text field, go back to the main notes list, reopen the 'Groceries' note, and check that the text 'Milk and eggs' is still shown",
+      "start_action": 12,
+      "n_actions": 6,
+      "end": "looping",
+      "verdict": null
+    },
+    {
+      "goal": "Switch to the checklist tab in the notes main screen, tap the add checklist button, type 'Buy bread' as a new checklist item, save it, and check that 'Buy bread' is listed in the checklist",
+      "start_action": 18,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Switch to the checklist tab if needed, tap the checkbox next to 'Buy bread' to mark it as done, and check that its checkbox is now checked and the item appears struck through or moved as completed",
+      "start_action": 21,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the '2 checked items' row in the checklist tab to expand the checked items, then tap it again to collapse them, and check that the checked items are hidden after collapsing and visible after expanding.",
+      "start_action": 22,
+      "n_actions": 4,
+      "end": "looping",
+      "verdict": null
+    },
+    {
+      "goal": "Switch to the 'General note' tab in the notes main screen, tap the create new note button, type 'Weekly plan' as the note text, go back to the main screen, and check that the 'Weekly plan' text is shown on the General note tab",
+      "start_action": 26,
+      "n_actions": 9,
+      "end": "give_up",
+      "verdict": null
+    },
+    {
+      "goal": "Long-press the 'Weekly plan' note in the notes list, delete it using the delete option and confirm if asked, and check that 'Weekly plan' is no longer listed while 'Groceries' is still shown",
+      "start_action": 35,
+      "n_actions": 3,
+      "end": "stalled",
+      "verdict": null
+    },
+    {
+      "goal": "Switch to the checklist tab, tap the 'Add new checklist items' placeholder or the add checklist button, type 'Buy milk' as a new checklist item, save it, and check that 'Buy milk' is listed and the 'The checklist is empty' message is no longer shown",
+      "start_action": 38,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the checkbox next to 'Buy milk' in the checklist tab to mark it as done, and check that its checkbox is now checked and the item is shown as completed",
+      "start_action": 41,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the checked checkbox next to 'Buy milk' in the checklist tab to uncheck it, and check that its checkbox is now unchecked and 'Buy milk' is listed among the open items rather than under the '2 checked items' row",
+      "start_action": 42,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Buy milk' item text in the checklist tab, change its text to 'Buy oat milk', save it, and check that 'Buy oat milk' is listed in the checklist and 'Buy milk' is no longer shown",
+      "start_action": 43,
+      "n_actions": 6,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Long-press the 'Buy oat milk' checklist item in the checklist tab, delete it using the delete option and confirm if asked, and check that 'Buy oat milk' is no longer listed in the checklist",
+      "start_action": 49,
+      "n_actions": 2,
+      "end": "crash",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the Search button, type 'Zebra' in the search field, and check that no notes are shown in the results and an empty result state or no 'Groceries' entry is displayed",
+      "start_action": 51,
+      "n_actions": 4,
+      "end": "give_up",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the checkbox next to 'Buy milk' in the checklist tab to mark it as done, then check that the checked items row or counter on the checklist tab now shows one more checked item than before",
+      "start_action": 55,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Swipe the view pager from the Checklist tab to the General note tab, then back to the Checklist tab, and check that the 'Buy milk' checklist item and the '2 checked items' row are still shown on the Checklist tab",
+      "start_action": 56,
+      "n_actions": 3,
+      "end": "stalled",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the create new note button, type 'Shopping list' as the note text, go back to the main screen, and check that 'Shopping list' is listed in the notes list on the General note tab",
+      "start_action": 59,
+      "n_actions": 6,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Shopping list' note in the notes list, check that the text 'Shopping list' is shown in the note editor, go back to the main notes list, and check that 'Shopping list' is still listed",
+      "start_action": 65,
+      "n_actions": 2,
+      "end": "give_up",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the Search button, type 'Groceries' in the search field, and check that the 'Groceries' note is shown in the results while 'Weekly plan' and 'Shopping list' are not shown",
+      "start_action": 67,
+      "n_actions": 5,
+      "end": "looping",
+      "verdict": null
+    },
+    {
+      "goal": "Long-press the 'Shopping list' note in the notes list, delete it using the delete option and confirm if asked, and check that 'Shopping list' is no longer listed while 'Groceries' and 'Weekly plan' are still shown",
+      "start_action": 72,
+      "n_actions": 3,
+      "end": "stalled",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'More options' icon on the notes main screen, choose the option to sort notes by title, and check that the notes 'Groceries', 'Shopping list' and 'Weekly plan' are listed in alphabetical order",
+      "start_action": 75,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Groceries' note in the notes list, type ' - milk and eggs' at the end of its text, go back to the main notes list, and check that the 'Groceries' entry is still listed and its note text contains 'milk and eggs'",
+      "start_action": 78,
+      "n_actions": 4,
+      "end": "stalled",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the '2 checked items' row on the Checklist tab and check that the checked items list expands and shows 'Buy bread' as a checked item beneath it",
+      "start_action": 82,
+      "n_actions": 3,
+      "end": "give_up",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Open note' button on the main screen, and check that a note editor screen opens showing the note content, then go back and check that the main screen is shown again with the 'General note' tab visible",
+      "start_action": 85,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the text field under the 'General note' tab, type 'Remember eggs' into it, switch to the Checklist tab and back to the General note tab, and check that the text 'Remember eggs' is still shown in the note text field",
+      "start_action": 88,
+      "n_actions": 5,
+      "end": "stalled",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the text field under the 'General note' tab, type ' and bread' at the end of 'Remember eggs', tap the Undo button, and check that the note text field shows 'Remember eggs' again without ' and bread'",
+      "start_action": 93,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'More options' icon on the main screen, choose the 'Settings' option if present, and check that a settings screen opens showing preference items, then go back and check that the main screen with the 'General note' tab is shown again",
+      "start_action": 96,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Create a new note' button, check that a note editor screen opens with an empty text field, go back to the main screen, and check that the 'General note' tab is still shown",
+      "start_action": 99,
+      "n_actions": 5,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Add new checklist items' text on the Checklist tab, type 'Buy coffee' into the new item field, confirm or press done, and check that 'Buy coffee' is listed as an unchecked item on the Checklist tab",
+      "start_action": 104,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Weekly plan' note in the notes list, type ' - gym on Monday' at the end of its text, go back to the main notes list, and check that the 'Weekly plan' entry is still listed",
+      "start_action": 107,
+      "n_actions": 7,
+      "end": "stalled",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the checkbox next to the 'Buy milk' checklist item on the Checklist tab, and check that 'Buy milk' is now shown as checked (its checkbox is checked) and that the checked items row count increases by one",
+      "start_action": 114,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Long-press the 'Buy milk' checklist item on the Checklist tab, confirm or choose the delete option if shown, and check that 'Buy milk' is no longer listed as an item on the Checklist tab",
+      "start_action": 115,
+      "n_actions": 2,
+      "end": "crash",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Test note' entry on the main screen, check that a note editor screen opens, go back to the main screen, and check that 'Test note' is still listed",
+      "start_action": 117,
+      "n_actions": 4,
+      "end": "stalled",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the checkbox next to the 'Buy coffee' checklist item on the main screen, and check that 'Buy coffee' is now shown as checked (its checkbox is checked)",
+      "start_action": 121,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the checked checkbox next to the 'Buy coffee' checklist item on the main screen to uncheck it, and check that 'Buy coffee' is now shown as unchecked and the '2 checked items' row count decreases by one",
+      "start_action": 122,
+      "n_actions": 5,
+      "end": "looping",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Shopping list' entry on the main notes screen, check that a note editor screen opens, go back to the main screen, and check that 'Shopping list' is still listed along with 'Weekly plan' and 'Test note'",
+      "start_action": 127,
+      "n_actions": 4,
+      "end": "stalled",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the checklist floating action button (checklist_fab) on the Checklist tab, type 'Buy tea' into the new item field, confirm it, and check that 'Buy tea' is listed as an unchecked item on the Checklist tab",
+      "start_action": 131,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Groceries' entry on the main screen, type ' - milk and eggs' at the end of its text, go back to the main notes list, and check that the 'Groceries' entry is still listed",
+      "start_action": 134,
+      "n_actions": 4,
+      "end": "stalled",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the checked checkbox next to the 'Buy bread' checklist item on the main screen to uncheck it, and check that 'Buy bread' is now shown as unchecked and the '2 checked items' row count decreases to '1 checked items'",
+      "start_action": 138,
+      "n_actions": 4,
+      "end": "stalled",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the unchecked checkbox next to the 'Buy bread' checklist item on the main screen, and check that 'Buy bread' is now shown as checked (its checkbox is checked) and that the checked items count text increases, for example from no checked items to '1 checked items'",
+      "start_action": 142,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Open note' button on the main screen, check that a note screen opens, go back to the main screen, and check that the 'General note' tab and the 'Shopping list' entry are still shown",
+      "start_action": 143,
+      "n_actions": 6,
+      "end": "stalled",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'General note' text field showing 'Remember eggs', type ' - bread' at the end of its text, go back to the main screen, and check that the 'General note' tab still shows the text 'Remember eggs - bread'",
+      "start_action": 149,
+      "n_actions": 1,
+      "end": "budget",
+      "verdict": null
+    }
+  ],
+  "reports": [
+    {
+      "bug_type": "wrong_logic",
+      "description": "After tapping Search and typing 'Groceries' in the search field, the results still show two 'General note' entries alongside the 'Groceries' note. Only the 'Groceries' note should be shown.",
+      "evidence": "After tapping Search and typing 'Groceries' in the search field, the results still show two 'General note' entries alongside the 'Groceries' note. Only the 'Groceries' note should be shown.",
+      "confidence": 1.0,
+      "goal": "Tap the Search button, type 'Groceries' in the search field, and check that only the 'Groceries' note is shown in the results",
+      "action_index": 7,
+      "reporter": "executor",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_display",
+      "description": "After creating a Text note with the text 'Weekly plan' and going back, the main screen shows 'Weekly plan' under a checklist page (placeholder 'The checklist is empty', 'Add new checklist items', checklist FAB), not on the General note tab. The note may have been saved to the wrong tab or type, or the view may be showing the wrong page. Not fully confirmed.",
+      "evidence": "After creating a Text note with the text 'Weekly plan' and going back, the main screen shows 'Weekly plan' under a checklist page (placeholder 'The checklist is empty', 'Add new checklist items', checklist FAB), not on the General note tab. The note may have been saved to the wrong tab or type, or the view may be showing the wrong page. Not fully confirmed.",
+      "confidence": 1.0,
+      "goal": "Switch to the 'General note' tab in the notes main screen, tap the create new note button, type 'Weekly plan' as the note text, go back to the main screen, and check that the 'Weekly plan' text is shown on the General note tab",
+      "action_index": 35,
+      "reporter": "executor",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_logic",
+      "description": "Tapping the '2 checked items' row (id=checked_items_holder) produced no visible change in the Checklist note across three attempts. The checked items section did not expand or collapse, and the screen was unchanged after the click.",
+      "evidence": "Tapping the '2 checked items' row (id=checked_items_holder) produced no visible change in the Checklist note across three attempts. The checked items section did not expand or collapse, and the screen was unchanged after the click.",
+      "confidence": 1.0,
+      "goal": "Tap the '2 checked items' row on the Checklist tab and check that the checked items list expands and shows 'Buy bread' as a checked item beneath it",
+      "action_index": 85,
+      "reporter": "executor",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity"
+      }
+    }
+  ],
+  "llm": {
+    "calls": 217,
+    "api_calls": 217,
+    "input_tokens": 125681,
+    "output_tokens": 63983,
+    "cache_read": 196387,
+    "cache_write": 995,
+    "cost_usd": 0.046647845
+  },
+  "seconds": 896.0
+}

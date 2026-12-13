@@ -1,0 +1,623 @@
+{
+  "run_id": "orgzly_buggy_C4_r2_20261213-234947",
+  "config": "C4",
+  "app": "orgzly",
+  "build": "buggy",
+  "run": 2,
+  "budget": 150,
+  "date": "20261213-234947",
+  "exp": {
+    "kind": "agent",
+    "verifier": true,
+    "verifier_model": "large"
+  },
+  "llm_mode": "real",
+  "small_model": "claude-haiku-5-5",
+  "verifier_model": "claude-sonnet-5-5",
+  "actions": 150,
+  "activities": [
+    ".android.ui.main.MainActivity",
+    ".android.ui.settings.SettingsActivity"
+  ],
+  "crashes": [],
+  "first_crash_at": null,
+  "goals": [
+    {
+      "goal": "Open the 'Getting Started with Orgzly' notebook from the Notebooks list and check that the notebook screen shows its title and a list of notes",
+      "start_action": 0,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "bug",
+        "bug_type": "wrong_navigation",
+        "confidence": 0.8,
+        "reason": "Clicking the notebook card opened a Search screen titled 's.today .it.done' (Scheduled search) instead of the notebook's own screen with its title and notes. Only two scheduled notes are listed, not the full notebook. This is wrong navigation.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "Create a new notebook named 'Holiday Plans' using the floating action button, go back to the Notebooks list, and check that 'Holiday Plans' appears in the list",
+      "start_action": 2,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.93,
+        "reason": "After creating the notebook, the Notebooks list now shows a new card 'Holiday Plans' alongside the existing notebook. The goal is satisfied.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Use the search button on the Notebooks list, type 'Holiday', and check that only the 'Holiday Plans' notebook is shown and 'Getting Started with Orgzly' is hidden",
+      "start_action": 5,
+      "n_actions": 2,
+      "end": "give_up",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.55,
+        "reason": "After typing 'Holiday' in the search box, the Notebooks list still shows both 'Getting Started with Orgzly' and 'Holiday Plans'. The goal expected only 'Holiday Plans'. However, in Orgzly the Notebooks list search may not filter on type alone, and submitting the query would open a search results screen. The list may not filter live, so this may be normal behavior, and one check remains. Pressing Enter is not an available action, so I'll decide from the evidence. The filter is not applied live, and in the real app the notebook search view is not a filter for books, so this is likely a design choice rather than a bug.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "Open the 'Holiday Plans' notebook, create a new note titled 'Packing List', go back to the Notebooks list, and check that the 'Holiday Plans' notebook is still listed",
+      "start_action": 8,
+      "n_actions": 5,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.7,
+        "reason": "After creating the note and going back, the Notebooks screen lists 'Holiday Plans' as expected, so the goal's check passes. The 'Not modified' label might be stale after adding a note, but it is ambiguous and not part of the goal.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Open the More options menu on the Notebooks list, change the sort order to name (alphabetical), and check that 'Getting Started with Orgzly' and 'Holiday Plans' are listed in alphabetical order",
+      "start_action": 13,
+      "n_actions": 5,
+      "end": "give_up",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.6,
+        "reason": "The tester only opened the More options menu and never selected a sort option. The menu shows Import Org file, Sync and Settings, with no visible sort entry, but that could be due to the menu design or a truncated view. The goal is unfinished and the evidence shows no wrong behavior. A check could help, but there is nothing clearly wrong yet.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap 'Import Org file', choose the available Org file to import, and check that a notebook with the imported notes appears in the Notebooks list",
+      "start_action": 18,
+      "n_actions": 10,
+      "end": "replan_interval",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.85,
+        "reason": "The tester wandered through the system file picker and ended in an empty Documents folder (\"No items\"). The import was never completed, so the goal is unfinished. That is a tester issue, not an app bug, and there is no evidence of wrong app behavior.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Open the 'Holiday Plans' notebook, create a new note titled 'Beach Essentials', go back to the notebook screen, and check that 'Beach Essentials' is listed among the notes",
+      "start_action": 28,
+      "n_actions": 5,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.93,
+        "reason": "After tapping Done, the notebook screen 'Holiday Plans' lists 'Beach Essentials' along with 'Packing List', and a 'Note created' snackbar is shown. This matches the goal.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the 'Holiday Plans' notebook screen, tap the 'Fold/Unfold All' button and check that the notes 'Packing List' and 'Beach Essentials' are still listed, then tap it again and check the notes remain listed",
+      "start_action": 33,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "After toggling Fold/Unfold All twice, both 'Packing List' and 'Beach Essentials' remain listed, which matches the goal's expectation. The snackbar disappearing is normal behavior.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Open the 'Packing List' note in the 'Holiday Plans' notebook, check that the note screen shows the title 'Packing List', go back to the notebook screen, and check that 'Packing List' is still listed among the notes",
+      "start_action": 35,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "After opening the note and going back, the notebook screen 'Holiday Plans' still lists 'Packing List' along with 'Beach Essentials'. The intermediate note screen was not captured, but the final state matches the expected outcome and nothing indicates wrong behavior.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Open the 'Beach Essentials' note in the 'Holiday Plans' notebook, change its title to 'Beach Gear', go back to the notebook screen, and check that 'Beach Gear' is listed and 'Beach Essentials' is no longer listed",
+      "start_action": 37,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "After editing the title and pressing Done, the notebook screen lists 'Beach Gear' and no longer lists 'Beach Essentials'. This matches the goal.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the 'Holiday Plans' notebook screen, long-press the 'Beach Gear' note, delete it using the delete option, confirm if asked, and check that 'Beach Gear' is no longer listed while 'Packing List' is still listed",
+      "start_action": 41,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "After the delete and confirmation, 'Beach Gear' no longer appears in the list and 'Packing List' is still listed, as the goal expected.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the 'Holiday Plans' notebook screen, tap the 'Search' button, type 'Packing', and check that the 'Packing List' note is shown while the notebook's other notes are hidden.",
+      "start_action": 45,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.7,
+        "reason": "After typing 'Packing' in the search field, the list shows only the 'Packing List' note. Before the search the list also showed just 'Packing List' visible, but the other notes are not visible in either screen, and nothing contradicts the expected filtered result. The behavior is consistent with correct search.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the search results for 'Packing' in the 'Holiday Plans' notebook, tap the 'Clear query' button and check that the notebook's other notes such as 'Beach Essentials' or 'Beach Gear' are listed again alongside 'Packing List'",
+      "start_action": 47,
+      "n_actions": 6,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.4,
+        "reason": "After clearing the query the search field is empty, and even after leaving search mode the Holiday Plans notebook lists only 'Packing List'. Other notes such as 'Beach Essentials' or 'Beach Gear' are not shown. This could be because they are children of Packing List and folded, since the Fold/Unfold All button was clicked. The bullet on Packing List suggests it may have children. Evidence is ambiguous, but the notebook view itself shows only one note, so the notebook may simply contain only that note, or the others are folded. I have one check left, but the instruction says decide. Without proof the other notes exist, I can't report a bug.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "On the 'Holiday Plans' notebook screen, open the More options menu, open the sort or display options, change the sort order of notes, go back to the notebook screen, and check that the notes 'Packing List' and 'Beach Essentials' (if present) are listed in the chosen order",
+      "start_action": 54,
+      "n_actions": 5,
+      "end": "give_up",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.7,
+        "reason": "The tester only opened the More options menu and never reached a sort or display option. The menu on screen shows Edit preface, Sync and Settings, so the goal was not completed. That points to an unfinished goal or a tester mistake, not an app bug. I can check by scrolling the menu to see whether more items exist.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Open the Settings entry from the current menu, then check that the Settings screen is displayed with its list of preference categories visible.",
+      "start_action": 59,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.97,
+        "reason": "Clicking Settings opened SettingsActivity with title 'Settings' and a list of preference categories (Look & Feel, Notes & Notebooks, Notifications, Reminders, Sync, Widget, App). This matches the goal.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Open the 'Notes & Notebooks' settings category from the Settings screen and check that its preference options are listed on the screen",
+      "start_action": 60,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.95,
+        "reason": "Clicking 'Notes & Notebooks' opened a screen titled 'Notes & Notebooks' listing notebook and note list preferences with sensible values. This is the expected behavior.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the Notes & Notebooks settings screen, tap the 'Start folded' option to toggle its switch, then check that the switch state changes from unchecked to checked and that the 'Start folded' row still shows 'Fold all notes when notebook is loaded'.",
+      "start_action": 61,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.95,
+        "reason": "After tapping 'Start folded', its switch [11] changed from unchecked to checked, and the row still shows 'Fold all notes when notebook is loaded'. Other switches are unchanged.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the Notes & Notebooks settings screen, tap the 'Force UTF-8 encoding' row's switch to toggle it, then check that its switch state changes from unchecked to checked and the row still shows 'Do not try to detect encoding, always use UTF-8'.",
+      "start_action": 62,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.95,
+        "reason": "After clicking the switch, element 8 changed from unchecked to checked, and the row still shows 'Force UTF-8 encoding | Do not try to detect encoding, always use UTF-8'. Other switches are unchanged. This matches the expected behavior.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the Notes & Notebooks settings screen, tap the 'Inherited tags in search results' row to toggle its switch, then check that the switch state changes from unchecked to checked and the row still shows 'Display inherited tags in search results'.",
+      "start_action": 63,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.95,
+        "reason": "After clicking the row, the switch [17] changed from unchecked to checked and the row text 'Display inherited tags in search results' is unchanged. Other switches are unchanged. This matches the expected behavior.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the Notes & Notebooks settings screen, tap the 'Display planning times' row's switch to toggle it, then check that its switch state changes from checked to unchecked and the row still shows 'Display scheduled, deadline and closed times'.",
+      "start_action": 64,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.93,
+        "reason": "After tapping the switch of 'Display planning times', it changed from checked to unchecked, and the row still shows 'Display scheduled, deadline and closed times'. Other rows are unchanged. This matches the expected behavior.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the Notes & Notebooks settings screen, tap the 'Display content' row's switch to toggle it, then check that its switch state changes from checked to unchecked.",
+      "start_action": 65,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "The Display content switch changed from checked to unchecked after the tap, as the goal expected. No other switches changed.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the Notes & Notebooks settings screen, tap the 'Notebook name in search results' row, choose a different option from the dialog (instead of 'Under note'), and check that the row now shows the newly selected option as its summary text.",
+      "start_action": 66,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.95,
+        "reason": "The tester opened the dialog, selected 'Before note', and the row summary changed from 'Under note' to 'Before note'. This matches the goal and nothing else on the screen changed.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the Notes & Notebooks settings screen, tap the 'Sort order' row, choose a different sort option from the dialog (instead of 'Name'), and check that the row now shows the newly selected option as its summary text.",
+      "start_action": 68,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.93,
+        "reason": "The tester opened the Sort order dialog and chose 'Modification time'. The row summary changed from 'Name' to 'Modification time', which is the expected result. Other settings are unchanged.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the Notes & Notebooks settings screen, tap the 'Density' row, choose a different density option from the dialog (instead of 'Comfortable'), and check that the row now shows the newly selected option as its summary text.",
+      "start_action": 70,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.95,
+        "reason": "After selecting 'Cozy' in the Density dialog, the row changed from 'Density | Comfortable' to 'Density | Cozy', which matches the goal. The other rows are unchanged.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the Notes & Notebooks settings screen, tap the 'Default notebook' row, choose a different notebook from the dialog (instead of 'Inbox'), and check that the row now shows the newly selected notebook as its summary text.",
+      "start_action": 72,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "The tester opened the Default notebook dialog, typed 'Work' into the field and confirmed with OK. The row's summary changed from 'Inbox' to 'Work', which matches the selection. This is the expected behavior.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the Notes & Notebooks settings screen, tap the 'Details' row (Displayed details about notebook), choose a different option from the dialog or screen, and check that the row now shows the newly selected option as its summary text.",
+      "start_action": 75,
+      "n_actions": 7,
+      "end": "give_up",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "The Details setting is a multi-select dialog. In Orgzly its summary is a static string ('Displayed details about notebook'), not the current selection. The dialog shows the selections persisted (Notes count checked, which the tester toggled, and the state survived a restart). The row summary not changing is by design, so this is not a bug.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "In the 'Notebook details' dialog, check 'Sync URL' and 'Sync revision' as well as unchecking 'Last action', tap OK, then reopen the 'Details' row on the Notes & Notebooks settings screen and check that its summary text now lists the newly selected details instead of the previous selection.",
+      "start_action": 83,
+      "n_actions": 8,
+      "end": "give_up",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.6,
+        "reason": "The Details row summary still reads 'Displayed details about notebook', which is static helper text. It does not list the selected details, so the goal's expectation of a changing summary can't be confirmed. Orgzly's Details preference most likely uses a fixed summary, which makes this a design choice and not a bug. The tester's later actions (reopening the dialog, cancelling, reopening again and tapping OK) leave the selection unverified, but nothing on screen shows incorrect behavior.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the Notes & Notebooks settings screen, tap the 'Start folded' row to toggle its switch from checked back to unchecked, then check that the switch state now shows unchecked and the row still shows 'Fold all notes when notebook is loaded'.",
+      "start_action": 91,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.95,
+        "reason": "After tapping the 'Start folded' row, its switch changed from checked to unchecked and the summary text 'Fold all notes when notebook is loaded' is unchanged. Other switches kept their states. This matches the goal.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the Notes & Notebooks settings screen, tap the 'Inherited tags in search results' row to toggle its switch from checked back to unchecked, then check that the switch state now shows unchecked and the row still shows 'Display inherited tags in search results'.",
+      "start_action": 92,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.95,
+        "reason": "After tapping the row, the switch changed from checked to unchecked and the row text still reads 'Display inherited tags in search results'. Other switches are unchanged. This matches the goal.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the Notes & Notebooks settings screen, tap the 'Force UTF-8 encoding' row to toggle its switch from checked back to unchecked, then check that the switch state now shows unchecked and the row still shows 'Do not try to detect encoding, always use UTF-8'.",
+      "start_action": 93,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.93,
+        "reason": "After tapping the row, the Force UTF-8 switch changed from checked to unchecked, and the row text still reads 'Do not try to detect encoding, always use UTF-8'. Other switches are unchanged. This matches the goal.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the Notes & Notebooks settings screen, tap the 'Display planning times' row to toggle its switch from unchecked to checked, then check that the switch state now shows checked and the row still shows 'Display scheduled, deadline and closed times'.",
+      "start_action": 94,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.95,
+        "reason": "After tapping the 'Display planning times' row, its switch changed from unchecked to checked and the row text is unchanged. The other switches kept their states. This matches the goal.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the Notes & Notebooks settings screen, tap the 'Display content' row's switch to toggle it from unchecked to checked, then check that its switch state now shows checked.",
+      "start_action": 95,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.95,
+        "reason": "The Display content switch [19] changed from unchecked to checked after the tap, and no other switches changed. This matches the goal.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the Notes & Notebooks settings screen, tap the 'Default notebook' row, choose a notebook other than 'Work' from the dialog, and check that the row now shows the newly selected notebook as its summary text.",
+      "start_action": 96,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "The row summary changed from 'Work' to 'Personal' after the tester entered 'Personal' in the dialog and confirmed with OK. This matches the goal.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the Notes & Notebooks settings screen, tap the 'Sort order' row (currently 'Modification time'), choose a different sort option from the dialog, and check that the row now shows the newly selected option as its summary text.",
+      "start_action": 99,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.95,
+        "reason": "The Sort order row changed from 'Modification time' to 'Name' after selecting 'Name' in the dialog, which matches the goal. Nothing else on the screen changed.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the Notes & Notebooks settings screen, tap the 'Start folded' row to toggle its switch from unchecked to checked, then check that the switch state now shows checked and the row still shows 'Fold all notes when notebook is loaded'.",
+      "start_action": 101,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.95,
+        "reason": "After tapping the 'Start folded' row, its switch changed from unchecked to checked and the summary text 'Fold all notes when notebook is loaded' is unchanged. The other switches kept their previous states.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the Notes & Notebooks settings screen, tap the 'Force UTF-8 encoding' row to toggle its switch from unchecked to checked, then check that the switch state now shows checked and the row still shows 'Do not try to detect encoding, always use UTF-8'.",
+      "start_action": 102,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.95,
+        "reason": "After clicking the 'Force UTF-8 encoding' row, its switch changed from unchecked to checked and the summary text is unchanged. The other switches kept their states. This is the expected behavior.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the Notes & Notebooks settings screen, tap the 'Display content' row's switch to toggle it from checked to unchecked, then check that its switch state now shows unchecked.",
+      "start_action": 103,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.95,
+        "reason": "The Display content switch [19] changed from checked to unchecked after the tap, and no other switch changed. This matches the goal.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the Notes & Notebooks settings screen, tap the 'Notebook name in search results' row, choose a different option from the dialog (instead of 'Before note'), and check that the row now shows the newly selected option as its summary text.",
+      "start_action": 104,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.95,
+        "reason": "After selecting 'Under note' in the dialog, the row summary changed from 'Before note' to 'Under note', which matches the goal. The other rows are unchanged.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the Notes & Notebooks settings screen, tap the 'Details' row (Displayed details about notebook), uncheck one of the checked options in the dialog, tap OK, and check that the row's summary text no longer includes that option.",
+      "start_action": 106,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "The Details row summary is the static text 'Displayed details about notebook' both before and after the change. It never lists the selected options, so the goal's premise that the summary includes options does not hold. Reopening the dialog shows 'Notes count' unchecked, which means the change was saved. This is a design choice, not a bug.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "In the open 'Notebook details' dialog, check 'Notes count' (currently unchecked), tap OK, then reopen the 'Details' row on the Notes & Notebooks settings screen and check that its summary text now includes 'Notes count'.",
+      "start_action": 110,
+      "n_actions": 10,
+      "end": "replan_interval",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.7,
+        "reason": "The persisted selection is correct: reopening the Details dialog shows 'Notes count' checked, so the setting was saved. The row summary 'Displayed details about notebook' is static text in this app and is not expected to list the chosen items. That is a design choice, not a bug.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "In the open 'Notebook details' dialog, check 'Selected encoding' (currently unchecked), tap OK, then reopen the 'Details' row on the Notes & Notebooks settings screen and check that its summary text now includes 'Selected encoding'.",
+      "start_action": 121,
+      "n_actions": 6,
+      "end": "give_up",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "The reopened dialog shows 'Selected encoding' checked, so the selection was persisted. The settings row summary is the static text 'Displayed details about notebook' and does not list the selected items. The goal's expectation that the summary includes 'Selected encoding' appears to be a wrong assumption by the tester, not an app defect.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "In the open 'Notebook details' dialog, uncheck 'Link URL' (currently checked), tap OK, then reopen the 'Details' row on the Notes & Notebooks settings screen and check that its summary text no longer includes 'Link URL'.",
+      "start_action": 128,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.85,
+        "reason": "After unchecking Link URL and tapping OK, reopening the Details dialog shows Link URL unchecked, so the setting persisted. The Details row summary is the static text 'Displayed details about notebook' and never listed the selected items, so there is no summary that should have changed.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "In the open 'Notebook details' dialog, check 'Sync modification time' (currently unchecked), tap OK, then reopen the 'Details' row on the Notes & Notebooks settings screen and check that its summary text now includes 'Sync modification time'.",
+      "start_action": 133,
+      "n_actions": 10,
+      "end": "replan_interval",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "The selection was saved: reopening the dialog shows 'Sync modification time' checked, so the setting persisted. The Details row summary still reads 'Displayed details about notebook', but that is a static summary in this app, and the goal's expectation that the summary lists the selected items looks like a tester assumption. The data is not lost, so this is not a bug.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "In the open 'Notebook details' dialog, check 'Detected encoding' (currently unchecked), tap OK, then reopen the 'Details' row on the Notes & Notebooks settings screen and check that its summary text now includes 'Detected encoding'.",
+      "start_action": 144,
+      "n_actions": 6,
+      "end": "budget",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.6,
+        "reason": "The Details row summary reads 'Displayed details about notebook', a static description that does not list the selected options. The goal's expectation that the summary includes 'Detected encoding' may be a wrong assumption by the tester. The evidence does not show a defect, and the tester's actions were muddled, so I cannot confirm the selection was lost.",
+        "checks_used": 0
+      }
+    }
+  ],
+  "reports": [
+    {
+      "bug_type": "wrong_navigation",
+      "description": "Clicking the notebook card opened a Search screen titled 's.today .it.done' (Scheduled search) instead of the notebook's own screen with its title and notes. Only two scheduled notes are listed, not the full notebook. This is wrong navigation.",
+      "evidence": "Search | s.today .it.done",
+      "confidence": 0.8,
+      "goal": "Open the 'Getting Started with Orgzly' notebook from the Notebooks list and check that the notebook screen shows its title and a list of notes",
+      "action_index": 2,
+      "reporter": "verifier",
+      "extra": {
+        "activity": ".android.ui.main.MainActivity",
+        "checks_used": 1
+      }
+    }
+  ],
+  "llm": {
+    "calls": 277,
+    "api_calls": 274,
+    "input_tokens": 223316,
+    "output_tokens": 58248,
+    "cache_read": 248166,
+    "cache_write": 912,
+    "cost_usd": 0.2561047399999999
+  },
+  "seconds": 954.4
+}

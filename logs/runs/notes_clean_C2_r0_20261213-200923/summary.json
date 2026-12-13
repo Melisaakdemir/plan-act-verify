@@ -1,0 +1,634 @@
+{
+  "run_id": "notes_clean_C2_r0_20261213-200923",
+  "config": "C2",
+  "app": "notes",
+  "build": "clean",
+  "run": 0,
+  "budget": 150,
+  "date": "20261213-200923",
+  "exp": {
+    "kind": "agent",
+    "verifier": false
+  },
+  "llm_mode": "real",
+  "small_model": "claude-haiku-5-5",
+  "verifier_model": "claude-haiku-5-5",
+  "actions": 150,
+  "activities": [
+    "org.fossify.notes.activities.MainActivity",
+    "org.fossify.notes.activities.SettingsActivity"
+  ],
+  "crashes": [],
+  "first_crash_at": null,
+  "goals": [
+    {
+      "goal": "Create a new note with the text 'Groceries', go back to the notes list, and check that a note containing 'Groceries' is listed",
+      "start_action": 0,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Search for the note 'Groceries' using the search button on the notes list and check that only notes containing 'Groceries' are shown",
+      "start_action": 2,
+      "n_actions": 6,
+      "end": "give_up",
+      "verdict": null
+    },
+    {
+      "goal": "Create a new note with the text 'Shopping', go back to the notes list, and check that the list shows both 'Groceries' and 'Shopping' notes",
+      "start_action": 8,
+      "n_actions": 7,
+      "end": "stalled",
+      "verdict": null
+    },
+    {
+      "goal": "Open the existing 'Shopping' note, append the text ' milk' to its content, go back to the notes list, reopen the 'Shopping' note, and check that its content now includes 'milk'",
+      "start_action": 15,
+      "n_actions": 3,
+      "end": "stalled",
+      "verdict": null
+    },
+    {
+      "goal": "Open the 'More options' menu on the notes list, open the settings entry, and check that a settings screen with options is displayed",
+      "start_action": 18,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "On the Settings screen, tap 'Show word count' to toggle it, go back to the notes list, open a note, and check that a word count is displayed (or that the setting reads as checked)",
+      "start_action": 20,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Long-press the 'Shopping' note in the notes list, delete it using the delete option, and check that 'Shopping' is no longer listed while the notes counter decreases",
+      "start_action": 23,
+      "n_actions": 4,
+      "end": "stalled",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'General note' tab in the notes list, then check that the notes listed under it are shown and that the notes_counter text matches the number of notes visible in that tab",
+      "start_action": 27,
+      "n_actions": 3,
+      "end": "stalled",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Create a new note' button, type the text 'Holiday' into the note, go back to the notes list, and check that the notes_counter text increases by one compared with its value before creating the note",
+      "start_action": 30,
+      "n_actions": 3,
+      "end": "give_up",
+      "verdict": null
+    },
+    {
+      "goal": "Open the 'Holiday' note from the notes list, replace its content with the text 'Beach', go back to the notes list, reopen the 'Holiday' note, and check that its content shows 'Beach'",
+      "start_action": 33,
+      "n_actions": 5,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Open the 'More options' menu on the notes list, choose the sort option to sort the notes by title, and check that the notes 'Holiday' and 'Shopping' are listed in alphabetical order",
+      "start_action": 38,
+      "n_actions": 6,
+      "end": "looping",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Create a new note' button, type the text 'Travel' into the note, go back to the notes list, and check that a note titled 'Travel' is listed and that the notes_counter text increases by one compared with its value before creating the note",
+      "start_action": 44,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Search' button on the notes list, type 'Travel' in the search field, and check that only the 'Travel' note is shown while the 'Shopping' note is hidden",
+      "start_action": 48,
+      "n_actions": 4,
+      "end": "give_up",
+      "verdict": null
+    },
+    {
+      "goal": "Long-press the 'Travel' note in the notes list, delete it using the delete option, and check that 'Travel' is no longer listed while the notes_counter text decreases by one compared with its value before deletion",
+      "start_action": 52,
+      "n_actions": 8,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Swipe the notes view pager horizontally to switch to the other notes page, and check that the displayed page changes, with the notes_counter text updated to match the notes visible on the new page",
+      "start_action": 60,
+      "n_actions": 3,
+      "end": "stalled",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Create a new note' button, type the text 'Errands' into the note, go back to the notes list, and check that a note containing 'Errands' is listed alongside the 'Holiday' and 'Shopping' notes",
+      "start_action": 63,
+      "n_actions": 7,
+      "end": "stalled",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Create a new note' button, type the text 'Quartz' into the note, go back to the notes list, and check that a note titled 'Quartz' is listed and that the notes_counter text equals the number of notes now visible in the list",
+      "start_action": 70,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Shopping' note in the notes list to open it, go back to the notes list, and check that the notes_counter text matches the number of notes listed (Holiday, Quartz, Shopping) rather than showing 0",
+      "start_action": 73,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Create a new note' button, type the text 'Harbor' into the note, go back to the notes list, and check that a note titled 'Harbor' is listed and that the notes_counter text equals the number of notes now visible in the list",
+      "start_action": 75,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Holiday' note in the notes list to open it, go back to the notes list without editing, and check that the notes_counter text is unchanged and that 'Holiday' and 'Harbor' are still listed",
+      "start_action": 78,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Search' button on the notes list, type 'Quartz' in the search field, and check that only the 'Quartz' note is shown while 'Harbor' and 'Holiday' are hidden, then clear the search and check that all three notes (Harbor, Holiday, Quartz) are listed again",
+      "start_action": 80,
+      "n_actions": 5,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'More options' menu on the notes list, open Settings, and check that the Settings screen opens and lists its options, then go back to the notes list and check that the notes 'Harbor', 'Holiday' and 'Quartz' are still shown",
+      "start_action": 85,
+      "n_actions": 6,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'More options' menu on the notes list, check whether a 'Show notes' or 'Display' option is available, and check that the notes_counter text equals the number of note titles (Harbor, Holiday, Quartz) visible in the list, then go back to the notes list and check the counter again.",
+      "start_action": 91,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Create a new note' button, type the text 'Lantern' into the note, go back to the notes list, and check that a note titled 'Lantern' is listed and that the notes_counter text equals the number of note titles now visible in the list (Harbor, Holiday, Quartz, Lantern)",
+      "start_action": 95,
+      "n_actions": 6,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Harbor' note is not present, so instead tap the 'Quartz' note in the notes list to open it, go back to the notes list, and check that the notes_counter text equals the number of note titles visible (Holiday, Lantern, Quartz) rather than showing 0",
+      "start_action": 101,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Shopping' note in the notes list to open it, go back to the notes list, and check that the notes_counter text equals the number of note titles visible (Lantern, Quartz, Shopping) rather than showing 0",
+      "start_action": 103,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Create a new note' button, type the text 'Maple' into the note, go back to the notes list, and check that a note titled 'Maple' is listed and that the notes_counter text equals the number of note titles now visible in the list (Maple, Quartz, Shopping)",
+      "start_action": 105,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Lantern' note in the notes list to open it, type the text ' edited' at the end of the note, go back to the notes list, and check that 'Lantern' is still listed and that the notes_counter text equals the number of note titles visible in the list (Lantern, Maple, Quartz)",
+      "start_action": 108,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Holiday' note in the notes list to open it, type the text ' checked' at the end of the note, go back to the notes list, and check that 'Holiday' is still listed and that the notes_counter text equals the number of note titles visible in the list (Holiday, Lantern, Maple)",
+      "start_action": 111,
+      "n_actions": 5,
+      "end": "looping",
+      "verdict": null
+    },
+    {
+      "goal": "Long-press the 'Harbor' note in the notes list, choose the delete option from the menu if it appears, confirm if asked, and check that 'Harbor' is no longer listed while 'Holiday' and 'Lantern' remain and the notes_counter text equals the number of note titles now visible in the list",
+      "start_action": 116,
+      "n_actions": 5,
+      "end": "give_up",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Harbor' note in the notes list to open it, go back to the notes list, and check that the notes_counter text equals the number of note titles visible in the list (Harbor, Holiday, and any others) rather than showing 0",
+      "start_action": 121,
+      "n_actions": 2,
+      "end": "give_up",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'General note' entry in the notes list to open it, go back to the notes list, and check that the notes_counter text equals the number of note titles visible in the list (General note, Harbor, Holiday) rather than showing 0",
+      "start_action": 123,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Holiday' note in the notes list to open it, read the text shown in the note editor, go back to the notes list, and check that the 'Holiday' title is still listed and that the notes_counter text equals the number of note titles visible in the list (General note, Harbor, Holiday)",
+      "start_action": 125,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Holiday' note in the notes list to open it, go back to the notes list, and check that the notes_counter text equals the number of note titles visible in the list (Harbor, Holiday, Lantern) rather than showing 0, and that all three titles remain listed",
+      "start_action": 127,
+      "n_actions": 3,
+      "end": "stalled",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Lantern' note in the notes list to open it, go back to the notes list without editing, and check that the notes_counter text equals the number of note titles visible in the list (Harbor, Holiday, Lantern) rather than showing 0",
+      "start_action": 130,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Create a new note' button, type the text 'Temp' into the note, go back to the notes list, long-press the 'Temp' note, choose the delete option if it appears and confirm if asked, then check that 'Temp' is no longer listed while 'Holiday', 'Lantern' and 'Maple' remain and that the notes_counter text equals the number of note titles now visible in the list",
+      "start_action": 132,
+      "n_actions": 10,
+      "end": "replan_interval",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Search' button on the notes list, type 'Quartz' into the search field, and check that only the 'Quartz' note is shown in the results and 'Shopping' is hidden; then clear the search and check that 'Quartz' and 'Shopping' are both listed again.",
+      "start_action": 142,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'More options' menu on the notes list, open the Settings entry if it appears, then go back to the notes list and check that the notes_counter text equals the number of note titles visible (Quartz, Shopping).",
+      "start_action": 145,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Quartz' note in the notes list to open it, go back to the notes list, and check that the notes_counter text equals the number of note titles visible in the list (Quartz, Shopping) rather than showing 0.",
+      "start_action": 148,
+      "n_actions": 2,
+      "end": "budget",
+      "verdict": null
+    }
+  ],
+  "reports": [
+    {
+      "bug_type": "wrong_logic",
+      "description": "After typing 'Travel' in the search field, the notes list still shows the 'Shopping' note [9] alongside the 'Travel' note [10]. The Shopping note should be hidden by the search filter. This may be a delayed refresh, so it needs confirmation.",
+      "evidence": "After typing 'Travel' in the search field, the notes list still shows the 'Shopping' note [9] alongside the 'Travel' note [10]. The Shopping note should be hidden by the search filter. This may be a delayed refresh, so it needs confirmation.",
+      "confidence": 1.0,
+      "goal": "Tap the 'Search' button on the notes list, type 'Travel' in the search field, and check that only the 'Travel' note is shown while the 'Shopping' note is hidden",
+      "action_index": 50,
+      "reporter": "executor",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_logic",
+      "description": "After searching 'Travel' in the notes search field (id=search_query), the 'Shopping' note (element 9) is still shown in the list. Only the 'Travel' note should remain visible.",
+      "evidence": "After searching 'Travel' in the notes search field (id=search_query), the 'Shopping' note (element 9) is still shown in the list. Only the 'Travel' note should remain visible.",
+      "confidence": 1.0,
+      "goal": "Tap the 'Search' button on the notes list, type 'Travel' in the search field, and check that only the 'Travel' note is shown while the 'Shopping' note is hidden",
+      "action_index": 51,
+      "reporter": "executor",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_logic",
+      "description": "After typing 'Travel' into the search field (id=search_query), the list still shows the 'Shopping' note (element [9]) alongside 'Travel' [10]. Only the 'Travel' note should be shown.",
+      "evidence": "After typing 'Travel' into the search field (id=search_query), the list still shows the 'Shopping' note (element [9]) alongside 'Travel' [10]. Only the 'Travel' note should be shown.",
+      "confidence": 1.0,
+      "goal": "Tap the 'Search' button on the notes list, type 'Travel' in the search field, and check that only the 'Travel' note is shown while the 'Shopping' note is hidden",
+      "action_index": 52,
+      "reporter": "executor",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_display",
+      "description": "After deleting the 'Travel' note, the notes list shows 'Holiday' and 'Shopping', yet notes_counter displays \"0\". The counter does not match the number of notes listed. The value before deletion was not captured, so a decrease by one could not be verified.",
+      "evidence": "After deleting the 'Travel' note, the notes list shows 'Holiday' and 'Shopping', yet notes_counter displays \"0\". The counter does not match the number of notes listed. The value before deletion was not captured, so a decrease by one could not be verified.",
+      "confidence": 1.0,
+      "goal": "Long-press the 'Travel' note in the notes list, delete it using the delete option, and check that 'Travel' is no longer listed while the notes_counter text decreases by one compared with its value before deletion",
+      "action_index": 60,
+      "reporter": "executor",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_display",
+      "description": "After creating a note with text 'Quartz' and returning to the notes list, the list shows 3 notes (Holiday, Quartz, Shopping) but notes_counter displays '0'. The counter should equal the number of visible notes (3).",
+      "evidence": "After creating a note with text 'Quartz' and returning to the notes list, the list shows 3 notes (Holiday, Quartz, Shopping) but notes_counter displays '0'. The counter should equal the number of visible notes (3).",
+      "confidence": 1.0,
+      "goal": "Tap the 'Create a new note' button, type the text 'Quartz' into the note, go back to the notes list, and check that a note titled 'Quartz' is listed and that the notes_counter text equals the number of notes now visible in the list",
+      "action_index": 73,
+      "reporter": "executor",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_display",
+      "description": "After opening the 'Shopping' note and going back to the notes list, the notes_counter shows \"0\" even though the list contains notes (Quartz, Shopping, and Holiday per the goal). The counter should show 3.",
+      "evidence": "After opening the 'Shopping' note and going back to the notes list, the notes_counter shows \"0\" even though the list contains notes (Quartz, Shopping, and Holiday per the goal). The counter should show 3.",
+      "confidence": 1.0,
+      "goal": "Tap the 'Shopping' note in the notes list to open it, go back to the notes list, and check that the notes_counter text matches the number of notes listed (Holiday, Quartz, Shopping) rather than showing 0",
+      "action_index": 75,
+      "reporter": "executor",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_display",
+      "description": "After creating a note titled 'Harbor', the notes list shows three notes (General note, Harbor, Holiday), but the notes_counter TextView displays \"0\" instead of 3.",
+      "evidence": "After creating a note titled 'Harbor', the notes list shows three notes (General note, Harbor, Holiday), but the notes_counter TextView displays \"0\" instead of 3.",
+      "confidence": 1.0,
+      "goal": "Tap the 'Create a new note' button, type the text 'Harbor' into the note, go back to the notes list, and check that a note titled 'Harbor' is listed and that the notes_counter text equals the number of notes now visible in the list",
+      "action_index": 78,
+      "reporter": "executor",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_logic",
+      "description": "Search field contains 'Quartz', but the notes list still shows 'Harbor' and 'Holiday' in addition to 'Quartz'. Expected only the 'Quartz' note to remain visible.",
+      "evidence": "Search field contains 'Quartz', but the notes list still shows 'Harbor' and 'Holiday' in addition to 'Quartz'. Expected only the 'Quartz' note to remain visible.",
+      "confidence": 1.0,
+      "goal": "Tap the 'Search' button on the notes list, type 'Quartz' in the search field, and check that only the 'Quartz' note is shown while 'Harbor' and 'Holiday' are hidden, then clear the search and check that all three notes (Harbor, Holiday, Quartz) are listed again",
+      "action_index": 82,
+      "reporter": "executor",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_logic",
+      "description": "With 'Quartz' typed in the search field (search_query), the notes list still shows 'Harbor' and 'Holiday' alongside 'Quartz'; the search does not appear to filter them out. Possibly the screen is stale, so this needs confirmation.",
+      "evidence": "With 'Quartz' typed in the search field (search_query), the notes list still shows 'Harbor' and 'Holiday' alongside 'Quartz'; the search does not appear to filter them out. Possibly the screen is stale, so this needs confirmation.",
+      "confidence": 1.0,
+      "goal": "Tap the 'Search' button on the notes list, type 'Quartz' in the search field, and check that only the 'Quartz' note is shown while 'Harbor' and 'Holiday' are hidden, then clear the search and check that all three notes (Harbor, Holiday, Quartz) are listed again",
+      "action_index": 84,
+      "reporter": "executor",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_display",
+      "description": "notes_counter shows \"1\" while the notes list displays 3 note titles (Harbor, Holiday, Quartz).",
+      "evidence": "notes_counter shows \"1\" while the notes list displays 3 note titles (Harbor, Holiday, Quartz).",
+      "confidence": 1.0,
+      "goal": "Tap the 'More options' menu on the notes list, check whether a 'Show notes' or 'Display' option is available, and check that the notes_counter text equals the number of note titles (Harbor, Holiday, Quartz) visible in the list, then go back to the notes list and check the counter again.",
+      "action_index": 93,
+      "reporter": "executor",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_display",
+      "description": "notes_counter shows \"1\" while the notes list displays three note titles (Harbor, Holiday, Quartz). The counter does not equal the number of visible notes.",
+      "evidence": "notes_counter shows \"1\" while the notes list displays three note titles (Harbor, Holiday, Quartz). The counter does not equal the number of visible notes.",
+      "confidence": 1.0,
+      "goal": "Tap the 'More options' menu on the notes list, check whether a 'Show notes' or 'Display' option is available, and check that the notes_counter text equals the number of note titles (Harbor, Holiday, Quartz) visible in the list, then go back to the notes list and check the counter again.",
+      "action_index": 95,
+      "reporter": "executor",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_display",
+      "description": "notes_counter shows \"0\" while the notes list visibly contains note titles (Holiday, Lantern, Quartz). Expected the counter to equal the number of note titles (4 per the goal).",
+      "evidence": "notes_counter shows \"0\" while the notes list visibly contains note titles (Holiday, Lantern, Quartz). Expected the counter to equal the number of note titles (4 per the goal).",
+      "confidence": 1.0,
+      "goal": "Tap the 'Create a new note' button, type the text 'Lantern' into the note, go back to the notes list, and check that a note titled 'Lantern' is listed and that the notes_counter text equals the number of note titles now visible in the list (Harbor, Holiday, Quartz, Lantern)",
+      "action_index": 99,
+      "reporter": "executor",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_display",
+      "description": "notes_counter shows '0' while the notes list displays at least three note titles (Holiday, Lantern, Quartz). The counter should match the number of listed notes.",
+      "evidence": "notes_counter shows '0' while the notes list displays at least three note titles (Holiday, Lantern, Quartz). The counter should match the number of listed notes.",
+      "confidence": 1.0,
+      "goal": "Tap the 'Create a new note' button, type the text 'Lantern' into the note, go back to the notes list, and check that a note titled 'Lantern' is listed and that the notes_counter text equals the number of note titles now visible in the list (Harbor, Holiday, Quartz, Lantern)",
+      "action_index": 101,
+      "reporter": "executor",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_display",
+      "description": "After opening the 'Quartz' note and going back to the notes list, notes_counter shows \"0\" although note titles are visible (Lantern, Quartz, Shopping). The counter should match the number of notes shown.",
+      "evidence": "After opening the 'Quartz' note and going back to the notes list, notes_counter shows \"0\" although note titles are visible (Lantern, Quartz, Shopping). The counter should match the number of notes shown.",
+      "confidence": 1.0,
+      "goal": "Tap the 'Harbor' note is not present, so instead tap the 'Quartz' note in the notes list to open it, go back to the notes list, and check that the notes_counter text equals the number of note titles visible (Holiday, Lantern, Quartz) rather than showing 0",
+      "action_index": 103,
+      "reporter": "executor",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_display",
+      "description": "After opening the 'Shopping' note and going back, the notes list shows note titles (Quartz, Shopping, and Lantern expected) but notes_counter displays \"0\" instead of the number of notes (3).",
+      "evidence": "After opening the 'Shopping' note and going back, the notes list shows note titles (Quartz, Shopping, and Lantern expected) but notes_counter displays \"0\" instead of the number of notes (3).",
+      "confidence": 1.0,
+      "goal": "Tap the 'Shopping' note in the notes list to open it, go back to the notes list, and check that the notes_counter text equals the number of note titles visible (Lantern, Quartz, Shopping) rather than showing 0",
+      "action_index": 105,
+      "reporter": "executor",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_display",
+      "description": "After creating note 'Maple' and returning to the list, notes_counter shows '0' but the list displays three note titles (Lantern, Maple, Quartz). The counter does not match the number of visible notes. The expected 'Shopping' title from the goal is also not visible on this screen.",
+      "evidence": "After creating note 'Maple' and returning to the list, notes_counter shows '0' but the list displays three note titles (Lantern, Maple, Quartz). The counter does not match the number of visible notes. The expected 'Shopping' title from the goal is also not visible on this screen.",
+      "confidence": 1.0,
+      "goal": "Tap the 'Create a new note' button, type the text 'Maple' into the note, go back to the notes list, and check that a note titled 'Maple' is listed and that the notes_counter text equals the number of note titles now visible in the list (Maple, Quartz, Shopping)",
+      "action_index": 108,
+      "reporter": "executor",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity"
+      }
+    },
+    {
+      "bug_type": "data_loss",
+      "description": "After typing ' edited' at the end of the Lantern note, the note body (EditText id=text_note_view) shows only 'edited' with no original Lantern text, suggesting the content was replaced rather than appended to. Needs verification after going back.",
+      "evidence": "After typing ' edited' at the end of the Lantern note, the note body (EditText id=text_note_view) shows only 'edited' with no original Lantern text, suggesting the content was replaced rather than appended to. Needs verification after going back.",
+      "confidence": 1.0,
+      "goal": "Tap the 'Lantern' note in the notes list to open it, type the text ' edited' at the end of the note, go back to the notes list, and check that 'Lantern' is still listed and that the notes_counter text equals the number of note titles visible in the list (Lantern, Maple, Quartz)",
+      "action_index": 110,
+      "reporter": "executor",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_display",
+      "description": "notes_counter shows '1' but the notes list displays three note titles (Holiday, Lantern, Maple). The counter should equal the number of visible notes (3).",
+      "evidence": "notes_counter shows '1' but the notes list displays three note titles (Holiday, Lantern, Maple). The counter should equal the number of visible notes (3).",
+      "confidence": 1.0,
+      "goal": "Tap the 'Lantern' note in the notes list to open it, type the text ' edited' at the end of the note, go back to the notes list, and check that 'Lantern' is still listed and that the notes_counter text equals the number of note titles visible in the list (Lantern, Maple, Quartz)",
+      "action_index": 111,
+      "reporter": "executor",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_display",
+      "description": "notes_counter shows \"1\" while the notes list visibly contains three note titles (Harbor, Holiday, Lantern).",
+      "evidence": "notes_counter shows \"1\" while the notes list visibly contains three note titles (Harbor, Holiday, Lantern).",
+      "confidence": 1.0,
+      "goal": "Tap the 'Holiday' note in the notes list to open it, type the text ' checked' at the end of the note, go back to the notes list, and check that 'Holiday' is still listed and that the notes_counter text equals the number of note titles visible in the list (Holiday, Lantern, Maple)",
+      "action_index": 114,
+      "reporter": "executor",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_display",
+      "description": "notes_counter shows \"0\" while the notes list displays three note titles: General note, Harbor, and Holiday. Harbor is not tappable, so the goal could not be completed.",
+      "evidence": "notes_counter shows \"0\" while the notes list displays three note titles: General note, Harbor, and Holiday. Harbor is not tappable, so the goal could not be completed.",
+      "confidence": 1.0,
+      "goal": "Tap the 'Harbor' note in the notes list to open it, go back to the notes list, and check that the notes_counter text equals the number of note titles visible in the list (Harbor, Holiday, and any others) rather than showing 0",
+      "action_index": 123,
+      "reporter": "executor",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_display",
+      "description": "After opening 'General note' and returning to the notes list, notes_counter shows '1' while three note titles are visible (General note, Harbor, Holiday). Expected the counter to equal 3.",
+      "evidence": "After opening 'General note' and returning to the notes list, notes_counter shows '1' while three note titles are visible (General note, Harbor, Holiday). Expected the counter to equal 3.",
+      "confidence": 1.0,
+      "goal": "Tap the 'General note' entry in the notes list to open it, go back to the notes list, and check that the notes_counter text equals the number of note titles visible in the list (General note, Harbor, Holiday) rather than showing 0",
+      "action_index": 125,
+      "reporter": "executor",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_display",
+      "description": "After opening the 'Holiday' note and pressing back, the notes list shows Harbor, Holiday and Lantern, but notes_counter displays \"0\" instead of 3. The 'General note' title from the goal is not visible on this screen.",
+      "evidence": "After opening the 'Holiday' note and pressing back, the notes list shows Harbor, Holiday and Lantern, but notes_counter displays \"0\" instead of 3. The 'General note' title from the goal is not visible on this screen.",
+      "confidence": 1.0,
+      "goal": "Tap the 'Holiday' note in the notes list to open it, read the text shown in the note editor, go back to the notes list, and check that the 'Holiday' title is still listed and that the notes_counter text equals the number of note titles visible in the list (General note, Harbor, Holiday)",
+      "action_index": 127,
+      "reporter": "executor",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_display",
+      "description": "notes_counter shows 0 while three note titles (Harbor, Holiday, Lantern) are visible in the list. Also, the 'Holiday' TextView is not tappable (no click flag) and a single click did not open it.",
+      "evidence": "notes_counter shows 0 while three note titles (Harbor, Holiday, Lantern) are visible in the list. Also, the 'Holiday' TextView is not tappable (no click flag) and a single click did not open it.",
+      "confidence": 1.0,
+      "goal": "Tap the 'Holiday' note in the notes list to open it, go back to the notes list, and check that the notes_counter text equals the number of note titles visible in the list (Harbor, Holiday, Lantern) rather than showing 0, and that all three titles remain listed",
+      "action_index": 128,
+      "reporter": "executor",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_display",
+      "description": "notes_counter shows \"0\" while the notes list visibly shows three note titles (Harbor, Holiday, Lantern).",
+      "evidence": "notes_counter shows \"0\" while the notes list visibly shows three note titles (Harbor, Holiday, Lantern).",
+      "confidence": 1.0,
+      "goal": "Tap the 'Holiday' note in the notes list to open it, go back to the notes list, and check that the notes_counter text equals the number of note titles visible in the list (Harbor, Holiday, Lantern) rather than showing 0, and that all three titles remain listed",
+      "action_index": 129,
+      "reporter": "executor",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_logic",
+      "description": "notes_counter shows \"1\" while the notes list displays three note titles (Holiday, Lantern, Maple). The counter does not match the number of notes visible. Also, an EditText showing \"edited\" appears on the list screen even though no edit was made in this session.",
+      "evidence": "notes_counter shows \"1\" while the notes list displays three note titles (Holiday, Lantern, Maple). The counter does not match the number of notes visible. Also, an EditText showing \"edited\" appears on the list screen even though no edit was made in this session.",
+      "confidence": 1.0,
+      "goal": "Tap the 'Lantern' note in the notes list to open it, go back to the notes list without editing, and check that the notes_counter text equals the number of note titles visible in the list (Harbor, Holiday, Lantern) rather than showing 0",
+      "action_index": 132,
+      "reporter": "executor",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_logic",
+      "description": "After typing 'Quartz' into the search field (element 4), the notes list still shows 'Shopping' (element 10) alongside 'Quartz' (element 9). Only 'Quartz' should be shown.",
+      "evidence": "After typing 'Quartz' into the search field (element 4), the notes list still shows 'Shopping' (element 10) alongside 'Quartz' (element 9). Only 'Quartz' should be shown.",
+      "confidence": 1.0,
+      "goal": "Tap the 'Search' button on the notes list, type 'Quartz' into the search field, and check that only the 'Quartz' note is shown in the results and 'Shopping' is hidden; then clear the search and check that 'Quartz' and 'Shopping' are both listed again.",
+      "action_index": 144,
+      "reporter": "executor",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_display",
+      "description": "On the notes list, notes_counter displays \"0\" while two note titles, Quartz and Shopping, are visible. The counter should equal the number of notes shown (2).",
+      "evidence": "On the notes list, notes_counter displays \"0\" while two note titles, Quartz and Shopping, are visible. The counter should equal the number of notes shown (2).",
+      "confidence": 1.0,
+      "goal": "Tap the 'More options' menu on the notes list, open the Settings entry if it appears, then go back to the notes list and check that the notes_counter text equals the number of note titles visible (Quartz, Shopping).",
+      "action_index": 148,
+      "reporter": "executor",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity"
+      }
+    }
+  ],
+  "llm": {
+    "calls": 217,
+    "api_calls": 215,
+    "input_tokens": 125691,
+    "output_tokens": 74604,
+    "cache_read": 197547,
+    "cache_write": 1559,
+    "cost_usd": 0.052041444999999964
+  },
+  "seconds": 979.0
+}

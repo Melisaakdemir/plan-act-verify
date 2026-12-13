@@ -1,0 +1,449 @@
+{
+  "run_id": "orgzly_buggy_C2_r1_20261213-211038",
+  "config": "C2",
+  "app": "orgzly",
+  "build": "buggy",
+  "run": 1,
+  "budget": 150,
+  "date": "20261213-211038",
+  "exp": {
+    "kind": "agent",
+    "verifier": false
+  },
+  "llm_mode": "real",
+  "small_model": "claude-haiku-5-5",
+  "verifier_model": "claude-haiku-5-5",
+  "actions": 150,
+  "activities": [
+    ".android.ui.main.MainActivity",
+    ".android.ui.settings.SettingsActivity"
+  ],
+  "crashes": [],
+  "first_crash_at": null,
+  "goals": [
+    {
+      "goal": "Create a new notebook named 'Groceries' using the add button on the Notebooks screen, go back to the notebook list, and check that 'Groceries' is listed",
+      "start_action": 0,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Open the 'Getting Started with Orgzly' notebook from the Notebooks list, and check that its screen opens and shows its title 'Getting Started with Orgzly'",
+      "start_action": 4,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Open the 'Getting Started with Orgzly' notebook, tap the add (fab) button to create a new note titled 'Shopping', save it, go back to the notebook, and check that a note titled 'Shopping' is listed in the notebook",
+      "start_action": 5,
+      "n_actions": 10,
+      "end": "replan_interval",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Fold/Unfold All' button in the 'Getting Started with Orgzly' notebook to fold all notes, check that the note body texts are hidden, then tap it again and check that the note bodies are shown again",
+      "start_action": 15,
+      "n_actions": 7,
+      "end": "looping",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the Search button in the 'Getting Started with Orgzly' notebook, type 'Shopping' into the search field, and check that the search results list a note titled 'Shopping'",
+      "start_action": 22,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Clear the current search query using the 'Clear query' button, and check that the notebook's full list of notes is shown again, including the notes 'Notes', 'Search', and 'Syncing' alongside 'Shopping'",
+      "start_action": 24,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the fold button of the 'Notes' note in the 'Getting Started with Orgzly' notebook to collapse it, check that its child notes are hidden, then tap the same fold button again and check that the child notes are shown again",
+      "start_action": 25,
+      "n_actions": 5,
+      "end": "give_up",
+      "verdict": null
+    },
+    {
+      "goal": "Open the 'Shopping' note in the 'Getting Started with Orgzly' notebook by tapping it, check that the note view opens showing the title 'Shopping', then go back to the notebook and check that the 'Shopping' note is still listed",
+      "start_action": 30,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'More options' button in the 'Getting Started with Orgzly' notebook, open the sort or options menu entry shown, and check that the notebook's options screen or sort menu appears with its listed options",
+      "start_action": 32,
+      "n_actions": 5,
+      "end": "looping",
+      "verdict": null
+    },
+    {
+      "goal": "Long-press the 'Shopping' note in the 'Getting Started with Orgzly' notebook to select it, and check that the action bar shows a selection count of 1 and the selected note is highlighted",
+      "start_action": 37,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "With the 'Shopping' note selected in the 'Getting Started with Orgzly' notebook, tap the 'Done' button in the bottom toolbar and check that the 'Shopping' note now shows the DONE state prefix in its title",
+      "start_action": 40,
+      "n_actions": 1,
+      "end": "give_up",
+      "verdict": null
+    },
+    {
+      "goal": "With the 'Shopping' note selected in the 'Getting Started with Orgzly' notebook, tap the 'Done' button in the bottom toolbar, check that the note title now starts with 'DONE' (or the TODO prefix is replaced), then tap the 'Done' button again on the still-selected note and check that the DONE prefix is removed",
+      "start_action": 41,
+      "n_actions": 3,
+      "end": "give_up",
+      "verdict": null
+    },
+    {
+      "goal": "With the 'Shopping' note selected in the 'Getting Started with Orgzly' notebook, tap the 'Copy' button in the top toolbar, then check that the selection is cleared and the 'Paste' button appears in the toolbar, and that the 'Shopping' note is still listed once in the notebook",
+      "start_action": 44,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Open the 'Note can have tags tag1 tag2' note in the 'Getting Started with Orgzly' notebook by tapping it, check that the note view opens and shows the tags 'tag1' and 'tag2', then go back to the notebook and check that the note is still listed",
+      "start_action": 45,
+      "n_actions": 7,
+      "end": "looping",
+      "verdict": null
+    },
+    {
+      "goal": "On the 'Note can have tags tag1 tag2' note view, tap the priority button, choose priority A, check that the priority button shows 'A', then go back to the 'Getting Started with Orgzly' notebook and check that the note is still listed",
+      "start_action": 52,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Open the 'Checkbox list is available' note in the 'Getting Started with Orgzly' notebook by tapping it, check that the note view opens and shows its title 'Checkbox list is available', then go back to the notebook and check that the note is still listed",
+      "start_action": 56,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "On the 'Checkbox list is available' note view, tap the unchecked 'Task 2' checkbox in the content, check that it becomes checked (shows [X] Task 2), then go back to the 'Getting Started with Orgzly' notebook and check that the note is still listed",
+      "start_action": 57,
+      "n_actions": 6,
+      "end": "give_up",
+      "verdict": null
+    },
+    {
+      "goal": "On the 'Checkbox list is available' note view, tap the state button, choose the TODO state, check that the state button shows 'TODO', then go back to the 'Getting Started with Orgzly' notebook and check that the note is still listed with the TODO prefix in its title",
+      "start_action": 63,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Open the 'Note can have a scheduled time' note in the 'Getting Started with Orgzly' notebook by tapping it, check that the note view opens and shows the scheduled time 'Fri, Feb 20, 2015 3:15 PM', then go back to the notebook and check that the note is still listed",
+      "start_action": 67,
+      "n_actions": 6,
+      "end": "looping",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Fold/Unfold All' button in the 'Getting Started with Orgzly' notebook toolbar, check that the child notes under 'Notes' and other parent notes are hidden, then tap the button again and check that the child notes are shown again",
+      "start_action": 73,
+      "n_actions": 5,
+      "end": "give_up",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the '+' floating action button in the 'Getting Started with Orgzly' notebook, create a new note titled 'Groceries', save it, go back to the notebook, and check that a note titled 'Groceries' is listed",
+      "start_action": 78,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the Search button in the 'Getting Started with Orgzly' notebook toolbar, type 'Shopping' into the search field, and check that the results list shows the 'TODO Shopping' note and no unrelated notes such as 'Groceries'",
+      "start_action": 81,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "In the search field showing 'Shopping', tap the 'Clear query' button, type 'Groceries' into the search field, and check that the results list shows the 'Groceries' note and no 'TODO Shopping' note",
+      "start_action": 83,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "In the search field currently showing 'Groceries', select all text and replace it with 'Groc', then check that the results list still shows the 'Groceries' note and no 'TODO Shopping' note",
+      "start_action": 85,
+      "n_actions": 1,
+      "end": "give_up",
+      "verdict": null
+    },
+    {
+      "goal": "In the search field currently showing 'Groc', tap the 'Clear query' button, then type 'Shopping' into the search field, and check that the results list shows the 'TODO Shopping' note and no 'Groceries' note",
+      "start_action": 86,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "With the search field showing 'Shopping' and the results listing the 'TODO Shopping' note, tap the 'TODO Shopping' result, check that the note view opens and shows the title 'Shopping', then press back and check that the search results list still shows the 'TODO Shopping' note",
+      "start_action": 88,
+      "n_actions": 10,
+      "end": "replan_interval",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the fold button of the 'Search | +' parent note in the 'Getting Started with Orgzly' notebook, check that its child notes are hidden and the parent shows a collapsed indicator, then tap the fold button again and check that its child notes are visible again",
+      "start_action": 98,
+      "n_actions": 7,
+      "end": "looping",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the fold button of the 'Notes | +' parent note in the 'Getting Started with Orgzly' notebook, check that its child notes become visible and the parent indicator changes from '+' to '–', then tap its fold button again and check that the child notes are hidden again and the parent shows '+'",
+      "start_action": 105,
+      "n_actions": 6,
+      "end": "looping",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the fold button of the 'Syncing | +' parent note in the 'Getting Started with Orgzly' notebook, check that its child notes become visible and the parent indicator changes from '+' to '–', then tap its fold button again and check that the child notes are hidden again and the parent shows '+'",
+      "start_action": 111,
+      "n_actions": 6,
+      "end": "looping",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the fold button of the 'Search | –' parent note in the 'Getting Started with Orgzly' notebook, check that its child notes are hidden and the parent indicator changes from '–' to '+', then check that the 'TODO Shopping' and 'Groceries' notes are still listed in the notebook",
+      "start_action": 117,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'More options' button in the 'Getting Started with Orgzly' notebook toolbar, check that a menu of options opens with items such as Settings or Search, then press back to close the menu and check that the notebook with the 'Groceries' note is listed again",
+      "start_action": 118,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Welcome to Orgzly!' note in the 'Getting Started with Orgzly' notebook, check that the note view opens and shows the title 'Welcome to Orgzly!', then press back and check that the notebook still lists the 'Welcome to Orgzly!' note",
+      "start_action": 120,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Long-press the 'Groceries' note in the 'Getting Started with Orgzly' notebook, choose the delete option, confirm the deletion, and check that the 'Groceries' note is no longer listed while 'TODO Shopping' is still listed",
+      "start_action": 122,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Fold/Unfold All' button in the 'Getting Started with Orgzly' notebook toolbar, check that the parent notes 'Notes', 'Search', and 'Syncing' show the '+' indicator and their child notes are hidden, then tap the button again and check that the child notes under each parent are visible again with the '–' indicator",
+      "start_action": 126,
+      "n_actions": 6,
+      "end": "looping",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'TODO Shopping' note in the 'Getting Started with Orgzly' notebook, check that the note view opens and shows the title 'Shopping', then press back and check that the notebook still lists the 'TODO Shopping' note",
+      "start_action": 132,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the '+' floating action button in the 'Getting Started with Orgzly' notebook, create a new note titled 'Milk', save it, go back to the notebook, and check that a note titled 'Milk' is listed",
+      "start_action": 134,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Milk' note in the 'Getting Started with Orgzly' notebook, change its title to 'Milk and Eggs', save the note, go back to the notebook, and check that the list shows 'Milk and Eggs' and no longer shows 'Milk'",
+      "start_action": 137,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'More options' button in the 'Getting Started with Orgzly' notebook toolbar, open the sort option, choose sorting by title, and check that the notes 'Milk and Eggs', 'Notes', 'Search', 'Syncing' and 'TODO Shopping' are listed in alphabetical order",
+      "start_action": 141,
+      "n_actions": 5,
+      "end": "give_up",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Settings' item in the menu, check that the Settings screen opens and shows a list of settings options, then press back and check that the main screen with the notebook list is shown again",
+      "start_action": 146,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Search' button in the 'Getting Started with Orgzly' notebook toolbar, type 'Milk' into the search field, and check that the results list shows the 'Milk and Eggs' note and does not show the 'TODO Shopping' or 'Welcome to Orgzly!' notes",
+      "start_action": 148,
+      "n_actions": 2,
+      "end": "budget",
+      "verdict": null
+    }
+  ],
+  "reports": [
+    {
+      "bug_type": "wrong_logic",
+      "description": "After repeatedly tapping the fold button [9] of the 'Notes' note, the child notes listed beneath it stay visible and the note's appearance does not change, so the collapse/expand behavior could not be confirmed.",
+      "evidence": "After repeatedly tapping the fold button [9] of the 'Notes' note, the child notes listed beneath it stay visible and the note's appearance does not change, so the collapse/expand behavior could not be confirmed.",
+      "confidence": 1.0,
+      "goal": "Tap the fold button of the 'Notes' note in the 'Getting Started with Orgzly' notebook to collapse it, check that its child notes are hidden, then tap the same fold button again and check that the child notes are shown again",
+      "action_index": 30,
+      "reporter": "executor",
+      "extra": {
+        "activity": ".android.ui.main.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_logic",
+      "description": "After selecting the 'Shopping' note and tapping the 'Done' toolbar button (toggle_state), the note title still shows 'TODO Shopping' with no DONE state prefix. The Done action did not change the note's state as expected.",
+      "evidence": "After selecting the 'Shopping' note and tapping the 'Done' toolbar button (toggle_state), the note title still shows 'TODO Shopping' with no DONE state prefix. The Done action did not change the note's state as expected.",
+      "confidence": 1.0,
+      "goal": "With the 'Shopping' note selected in the 'Getting Started with Orgzly' notebook, tap the 'Done' button in the bottom toolbar and check that the 'Shopping' note now shows the DONE state prefix in its title",
+      "action_index": 41,
+      "reporter": "executor",
+      "extra": {
+        "activity": ".android.ui.main.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_logic",
+      "description": "With the 'TODO Shopping' note selected (selection toolbar visible), tapping the bottom 'Done' button (toggle_state) did not change the note title. It still reads 'TODO Shopping' instead of being switched to DONE.",
+      "evidence": "With the 'TODO Shopping' note selected (selection toolbar visible), tapping the bottom 'Done' button (toggle_state) did not change the note title. It still reads 'TODO Shopping' instead of being switched to DONE.",
+      "confidence": 1.0,
+      "goal": "With the 'Shopping' note selected in the 'Getting Started with Orgzly' notebook, tap the 'Done' button in the bottom toolbar, check that the note title now starts with 'DONE' (or the TODO prefix is replaced), then tap the 'Done' button again on the still-selected note and check that the DONE prefix is removed",
+      "action_index": 44,
+      "reporter": "executor",
+      "extra": {
+        "activity": ".android.ui.main.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_display",
+      "description": "After tapping Copy on the selected 'Shopping' note, the 'Note copied' snackbar appears, but the top toolbar does not show a 'Paste' button. It shows only Search, Fold/Unfold All and More options. The 'Shopping' note is listed once and no longer appears selected.",
+      "evidence": "After tapping Copy on the selected 'Shopping' note, the 'Note copied' snackbar appears, but the top toolbar does not show a 'Paste' button. It shows only Search, Fold/Unfold All and More options. The 'Shopping' note is listed once and no longer appears selected.",
+      "confidence": 1.0,
+      "goal": "With the 'Shopping' note selected in the 'Getting Started with Orgzly' notebook, tap the 'Copy' button in the top toolbar, then check that the selection is cleared and the 'Paste' button appears in the toolbar, and that the 'Shopping' note is still listed once in the notebook",
+      "action_index": 45,
+      "reporter": "executor",
+      "extra": {
+        "activity": ".android.ui.main.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_logic",
+      "description": "Searching for 'Shopping' in the 'Getting Started with Orgzly' notebook shows 'TODO Shopping' but also 'Groceries', which the test goal expects to be excluded. The results may include 'Groceries' only because its body text matches, so this needs confirmation.",
+      "evidence": "Searching for 'Shopping' in the 'Getting Started with Orgzly' notebook shows 'TODO Shopping' but also 'Groceries', which the test goal expects to be excluded. The results may include 'Groceries' only because its body text matches, so this needs confirmation.",
+      "confidence": 1.0,
+      "goal": "Tap the Search button in the 'Getting Started with Orgzly' notebook toolbar, type 'Shopping' into the search field, and check that the results list shows the 'TODO Shopping' note and no unrelated notes such as 'Groceries'",
+      "action_index": 83,
+      "reporter": "executor",
+      "extra": {
+        "activity": ".android.ui.main.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_logic",
+      "description": "After typing 'Groceries' into the search field, the results list shows both the 'Groceries' note and a 'TODO Shopping' note (element [16]). The expected result was no 'TODO Shopping' note. This may be a body-text match, but the screen does not show why it matched.",
+      "evidence": "After typing 'Groceries' into the search field, the results list shows both the 'Groceries' note and a 'TODO Shopping' note (element [16]). The expected result was no 'TODO Shopping' note. This may be a body-text match, but the screen does not show why it matched.",
+      "confidence": 1.0,
+      "goal": "In the search field showing 'Shopping', tap the 'Clear query' button, type 'Groceries' into the search field, and check that the results list shows the 'Groceries' note and no 'TODO Shopping' note",
+      "action_index": 85,
+      "reporter": "executor",
+      "extra": {
+        "activity": ".android.ui.main.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_logic",
+      "description": "Search query 'Groc' still returns the 'TODO Shopping' note in the results list, alongside 'Groceries'. The expected result was only the 'Groceries' note. This may be a stale results list or a match on note body text, which the visible screen does not show.",
+      "evidence": "Search query 'Groc' still returns the 'TODO Shopping' note in the results list, alongside 'Groceries'. The expected result was only the 'Groceries' note. This may be a stale results list or a match on note body text, which the visible screen does not show.",
+      "confidence": 1.0,
+      "goal": "In the search field currently showing 'Groceries', select all text and replace it with 'Groc', then check that the results list still shows the 'Groceries' note and no 'TODO Shopping' note",
+      "action_index": 86,
+      "reporter": "executor",
+      "extra": {
+        "activity": ".android.ui.main.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_logic",
+      "description": "After typing 'Shopping' into the search field, the results list still shows the 'Groceries' note alongside 'TODO Shopping'. The expected result was only the 'TODO Shopping' note. Whether 'Groceries' matches via body text was not verified.",
+      "evidence": "After typing 'Shopping' into the search field, the results list still shows the 'Groceries' note alongside 'TODO Shopping'. The expected result was only the 'TODO Shopping' note. Whether 'Groceries' matches via body text was not verified.",
+      "confidence": 1.0,
+      "goal": "In the search field currently showing 'Groc', tap the 'Clear query' button, then type 'Shopping' into the search field, and check that the results list shows the 'TODO Shopping' note and no 'Groceries' note",
+      "action_index": 88,
+      "reporter": "executor",
+      "extra": {
+        "activity": ".android.ui.main.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_navigation",
+      "description": "After pressing Back from the opened 'TODO Shopping' note, the app showed the main notebook list (Getting Started, Notes, Search, Syncing, TODO Shopping, Groceries) instead of the search results for 'Shopping' that the test expected to still be displayed.",
+      "evidence": "After pressing Back from the opened 'TODO Shopping' note, the app showed the main notebook list (Getting Started, Notes, Search, Syncing, TODO Shopping, Groceries) instead of the search results for 'Shopping' that the test expected to still be displayed.",
+      "confidence": 1.0,
+      "goal": "With the search field showing 'Shopping' and the results listing the 'TODO Shopping' note, tap the 'TODO Shopping' result, check that the note view opens and shows the title 'Shopping', then press back and check that the search results list still shows the 'TODO Shopping' note",
+      "action_index": 90,
+      "reporter": "executor",
+      "extra": {
+        "activity": ".android.ui.main.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_display",
+      "description": "After tapping the fold button of the 'Syncing' parent, its indicator changed from '+' to '–', but no child notes appear beneath it. The next visible item is the 'Notebooks can be saved as plain-text files' note.",
+      "evidence": "After tapping the fold button of the 'Syncing' parent, its indicator changed from '+' to '–', but no child notes appear beneath it. The next visible item is the 'Notebooks can be saved as plain-text files' note.",
+      "confidence": 1.0,
+      "goal": "Tap the fold button of the 'Syncing | +' parent note in the 'Getting Started with Orgzly' notebook, check that its child notes become visible and the parent indicator changes from '+' to '–', then tap its fold button again and check that the child notes are hidden again and the parent shows '+'",
+      "action_index": 112,
+      "reporter": "executor",
+      "extra": {
+        "activity": ".android.ui.main.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_navigation",
+      "description": "Tapping the 'Welcome to Orgzly!' note in the 'Getting Started with Orgzly' notebook opened the notebook's preface view ('Getting Started with Orgzly | Notebook's preface') instead of the note view titled 'Welcome to Orgzly!'.",
+      "evidence": "Tapping the 'Welcome to Orgzly!' note in the 'Getting Started with Orgzly' notebook opened the notebook's preface view ('Getting Started with Orgzly | Notebook's preface') instead of the note view titled 'Welcome to Orgzly!'.",
+      "confidence": 1.0,
+      "goal": "Tap the 'Welcome to Orgzly!' note in the 'Getting Started with Orgzly' notebook, check that the note view opens and shows the title 'Welcome to Orgzly!', then press back and check that the notebook still lists the 'Welcome to Orgzly!' note",
+      "action_index": 121,
+      "reporter": "executor",
+      "extra": {
+        "activity": ".android.ui.main.MainActivity"
+      }
+    }
+  ],
+  "llm": {
+    "calls": 219,
+    "api_calls": 219,
+    "input_tokens": 249127,
+    "output_tokens": 66017,
+    "cache_read": 199670,
+    "cache_write": 995,
+    "cost_usd": 0.06004227500000002
+  },
+  "seconds": 825.0
+}

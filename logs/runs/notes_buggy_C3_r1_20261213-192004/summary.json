@@ -1,0 +1,566 @@
+{
+  "run_id": "notes_buggy_C3_r1_20261213-192004",
+  "config": "C3",
+  "app": "notes",
+  "build": "buggy",
+  "run": 1,
+  "budget": 150,
+  "date": "20261213-192004",
+  "exp": {
+    "kind": "agent",
+    "verifier": true,
+    "verifier_model": "small"
+  },
+  "llm_mode": "real",
+  "small_model": "claude-haiku-5-5",
+  "verifier_model": "claude-haiku-5-5",
+  "actions": 150,
+  "activities": [
+    "org.fossify.notes.activities.MainActivity"
+  ],
+  "crashes": [
+    {
+      "at_action": 23,
+      "goal": "Long-press the 'Milk' checklist item, choose the delete option if offered, confirm if asked, and check that 'Milk' is no longer listed under the checklist",
+      "exception": "java.lang.IndexOutOfBoundsException: Index -1 out of bounds for length 1",
+      "signature": "0776b4edc4",
+      "stack": [
+        "jdk.internal.util.Preconditions.outOfBounds",
+        "jdk.internal.util.Preconditions.outOfBoundsCheckIndex",
+        "jdk.internal.util.Preconditions.checkIndex",
+        "java.util.Objects.checkIndex",
+        "java.util.ArrayList.get",
+        "org.fossify.notes.fragments.TasksFragment.deleteTasks",
+        "org.fossify.notes.adapters.TasksAdapter.deleteSelection",
+        "org.fossify.notes.adapters.TasksAdapter.actionItemPressed",
+        "org.fossify.commons.adapters.MyRecyclerViewListAdapter$2.onActionItemClicked",
+        "com.android.internal.policy.ActionModeController$ActionModeCallback2Wrapper.onActionItemClicked",
+        "androidx.appcompat.view.SupportActionModeWrapper$CallbackWrapper.onActionItemClicked",
+        "androidx.appcompat.app.AppCompatDelegateImpl$ActionModeCallbackWrapperV9.onActionItemClicked",
+        "androidx.appcompat.view.StandaloneActionMode.onMenuItemSelected",
+        "androidx.appcompat.view.menu.MenuBuilder.dispatchMenuItemSelected",
+        "androidx.appcompat.view.menu.MenuItemImpl.invoke"
+      ]
+    },
+    {
+      "at_action": 100,
+      "goal": "Long-press the 'Milk' checklist item on the checklist tab, choose the delete option if offered, confirm if asked, and check that 'Milk' is no longer listed while the '2 checked items' count is reduced accordingly",
+      "exception": "java.lang.IndexOutOfBoundsException: Index -1 out of bounds for length 1",
+      "signature": "0776b4edc4",
+      "stack": [
+        "jdk.internal.util.Preconditions.outOfBounds",
+        "jdk.internal.util.Preconditions.outOfBoundsCheckIndex",
+        "jdk.internal.util.Preconditions.checkIndex",
+        "java.util.Objects.checkIndex",
+        "java.util.ArrayList.get",
+        "org.fossify.notes.fragments.TasksFragment.deleteTasks",
+        "org.fossify.notes.adapters.TasksAdapter.deleteSelection",
+        "org.fossify.notes.adapters.TasksAdapter.actionItemPressed",
+        "org.fossify.commons.adapters.MyRecyclerViewListAdapter$2.onActionItemClicked",
+        "com.android.internal.policy.ActionModeController$ActionModeCallback2Wrapper.onActionItemClicked",
+        "androidx.appcompat.view.SupportActionModeWrapper$CallbackWrapper.onActionItemClicked",
+        "androidx.appcompat.app.AppCompatDelegateImpl$ActionModeCallbackWrapperV9.onActionItemClicked",
+        "androidx.appcompat.view.StandaloneActionMode.onMenuItemSelected",
+        "androidx.appcompat.view.menu.MenuBuilder.dispatchMenuItemSelected",
+        "androidx.appcompat.view.menu.MenuItemImpl.invoke"
+      ]
+    }
+  ],
+  "first_crash_at": 23,
+  "goals": [
+    {
+      "goal": "Create a new note titled 'Groceries' with some body text, go back to the notes list, and check that a note with the title 'Groceries' is listed",
+      "start_action": 0,
+      "n_actions": 6,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.85,
+        "reason": "The notes list after going back shows a TextView 'Groceries', so a note titled 'Groceries' is listed as the goal required. The tester never typed body text, which is a shortfall in the tester's own actions, not an app defect.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Switch to the checklist tab, add a new checklist item titled 'Milk', and check that 'Milk' is listed as a checklist item",
+      "start_action": 6,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.85,
+        "reason": "After adding the item 'Milk' via the checklist FAB, the screen shows a checklist_holder with text 'Milk' and an unchecked checkbox, on the checklist tab (Groceries/General note tabs visible). The goal is satisfied; no wrong behaviour is evident.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Check the 'Milk' checklist item by tapping its checkbox, then verify that its checkbox is now checked and the item appears as completed",
+      "start_action": 9,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "After tapping the Milk checkbox, the checkbox [8] shows {checked}, and the list now shows a '2 checked items' group. The goal's checkbox requirement is met. The item's completed state is supported by the checked checkbox and the checked-items group, though the header click left the screen unchanged, so the placement of Milk is not fully confirmed.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "Expand the '2 checked items' section on the checklist tab, and check that the completed checklist items are listed under it",
+      "start_action": 11,
+      "n_actions": 4,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.3,
+        "reason": "The tester clicked and long-clicked the '2 checked items' header, but the section never expanded and only Milk is visible. The goal was not completed, and the screen does not clearly show a wrong count or list, so there is no evidence of an app bug.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "Switch from the 'General note' tab to the checklist tab using the ViewPager tabs, and check that the checklist screen is shown with the 'Milk' checklist item listed.",
+      "start_action": 16,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.6,
+        "reason": "The screen after the goal shows the checklist content, including the 'Milk' item with its checkbox and the '2 checked items' holder. Nothing on screen shows a stale value, lost data, a wrong filter or a wrong screen. The tester's click on 'Groceries' left the screen unchanged, but an unfinished step is not an app bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Open the 'More options' menu from the main notes screen, choose a sort option if available, and check that the notes list order changes or the sort setting is applied",
+      "start_action": 17,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.3,
+        "reason": "The after-screen shows the main notes screen with no sort menu open and no visible notes list order change to verify. The tester selected 'Date created' and tapped OK, but the evidence does not show whether the list order changed or the sort setting was applied. The evidence is insufficient to claim a bug, and the tester's actions do not establish a defect.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Long-press the 'Milk' checklist item, choose the delete option if offered, confirm if asked, and check that 'Milk' is no longer listed under the checklist",
+      "start_action": 21,
+      "n_actions": 2,
+      "end": "crash",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Groceries' note on the General note tab to open it, and check that the note editor opens showing the title 'Groceries' and its saved body text",
+      "start_action": 23,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.6,
+        "reason": "The tap on the 'Groceries' TextView did nothing, but that element has no click flag, so the tester targeted a non-tappable element. The later Milk tap only toggled a checklist item, which was the tester's own action. The goal was left unfinished, and unfinished goals are not bugs.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "Tap the 'Create a new note' button, enter the title 'Shopping' and some body text, go back to the notes list, and check that a note titled 'Shopping' is listed alongside 'Groceries'",
+      "start_action": 26,
+      "n_actions": 5,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.7,
+        "reason": "The goal's final check is met: the notes list shows 'Shopping' alongside 'Groceries'. The note is a checklist rather than a text note with body text, but the tester's own actions caused that (it never typed body text, and the radio selection was not confirmed), so this is not an app bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Long-press the 'Shopping' note on the General note tab, choose the delete option if offered, confirm if asked, and check that 'Shopping' is no longer listed while 'Groceries' remains listed",
+      "start_action": 31,
+      "n_actions": 3,
+      "end": "stalled",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "The tester never long-pressed the 'Shopping' note or attempted the delete step. Both scrolls and the restart left the screen unchanged, so the goal was unfinished. The app shows 'Shopping' on this tab, but this does not show a delete failure. Nothing on screen supports a bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the checklist floating action button, add a new checklist item titled 'Eggs', and check that 'Eggs' is listed and the 'The checklist is empty' placeholder is no longer shown",
+      "start_action": 34,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "After adding the checklist item, the screen lists 'Eggs' with checkbox and the 'The checklist is empty' placeholder is no longer shown. The goal's expected outcome is met; no bug evidence.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the 'Shopping' note on the General note tab to open it, replace its body text with 'Updated text', go back to the notes list, reopen 'Shopping', and check that the body shows 'Updated text'",
+      "start_action": 37,
+      "n_actions": 7,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "The tester never opened the Shopping note in editing mode or replaced its body text. It toggled the 'Eggs' checklist item instead, which changed the checked state and produced a '2 checked items' summary. That is the tester's own detour and an unfinished goal, not an app defect. The app's list view looks consistent with the checkbox change, and nothing on screen shows lost data, a stale value, wrong filtering, or a wrong screen opening.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the checkbox of the 'Eggs' checklist item to mark it as checked, then check that it moves under the '2 checked items' section and the count changes to '3 checked items'",
+      "start_action": 44,
+      "n_actions": 4,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.3,
+        "reason": "The screen before and after the goal is identical. Eggs is shown as checked, but the header still reads '2 checked items' and no clear count mismatch is visible. The tester's two clicks on Eggs toggled it twice, so the goal's starting state is unclear and the evidence does not clearly show a bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the '2 checked items' header to toggle the checked items section, then check that the section collapses so its checked items are hidden, and tap it again and check that the checked items are listed again",
+      "start_action": 48,
+      "n_actions": 4,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.3,
+        "reason": "The goal requires that tapping the '2 checked items' header collapses the section, hiding 'Eggs' (checked item), and tapping again re-lists it. The screen has remained unchanged across all clicks: the checked item 'Eggs' is still shown while the header says '2 checked items', and the tester's clicks had no visible effect. This could be a real bug (toggle not working), but it may also be that the header toggle is not functioning due to the tester's taps landing on a wrong element or the app's interaction being slow. The evidence is ambiguous and no checks remain, so I cannot confidently attribute a bug.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "Long-press the 'Eggs' checklist item, choose the edit or rename option if offered, change its text to 'Eggs and bread', confirm, and check that 'Eggs and bread' is listed under the checklist while 'Eggs' is no longer shown",
+      "start_action": 53,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "After the rename, the checklist item shows 'Eggs and bread' and 'Eggs' is no longer listed as a separate item. The goal's expected outcome is met on screen. The checklist item text reflects the edit, and no stale 'Eggs' entry remains.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the 'Open note' button on the main notes screen, select the 'Groceries' note from the list if prompted, and check that the note editor opens showing the title 'Groceries' and its saved body text",
+      "start_action": 57,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.3,
+        "reason": "The goal was not completed: after tapping Open note and the pager item, the main notes screen remained and no note editor appeared. The Groceries entry is also not marked clickable, and the pager container was tapped rather than the note row. This looks more like a tester interaction issue than clear app misbehaviour, and the screens do not show the editor's title or body, so no bug is supported.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "Tap the 'General note' tab, then swipe or tap to the checklist tab, then tap back to the 'General note' tab, and check that the notes 'Groceries' and 'Shopping' are still listed.",
+      "start_action": 60,
+      "n_actions": 4,
+      "end": "stalled",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.3,
+        "reason": "The tester never reached the checklist tab; the scrolls left the screen unchanged. The current view shows the General note page with 'Groceries' listed, but 'Shopping' is not visible, and that alone does not show it was lost. The goal is unfinished, which is not a bug.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "Tap the 'Search' button on the main notes screen, type 'Groceries' into the search field, and check that the note 'Groceries' is listed in the results while 'Shopping' is not shown.",
+      "start_action": 65,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.6,
+        "reason": "After searching 'Groceries', the search field shows 'Groceries' and the note list still shows 'Groceries' and 'General note' page content. 'Shopping' is not visible on screen, so the requirement that 'Shopping' is not shown holds in this view. The 'Groceries' note is listed. No evidence of incorrect behaviour; the tester's goal appears satisfied, though the list shows a ViewPager with one note visible, which is consistent with filtering.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Clear the search query using the 'Close' button on the search bar, and check that the search field is emptied and the notes list shows both 'Groceries' and 'Shopping' again",
+      "start_action": 67,
+      "n_actions": 7,
+      "end": "looping",
+      "verdict": {
+        "decision": "bug",
+        "bug_type": "wrong_display",
+        "confidence": 0.6,
+        "reason": "After clearing the search via Close, the search field is empty, but the notes list still shows only 'General note' and 'Groceries'. 'Shopping' is not visible, so the list appears to remain filtered to the 'Groceries' query. The two scroll checks did not change the screen, so the list could not be fully confirmed.",
+        "checks_used": 2
+      }
+    },
+    {
+      "goal": "Tap the 'Create a new note' button, enter the title 'Holiday' and some body text, go back to the notes list, tap the 'Search' button, type 'Holiday' into the search field, and check that the note 'Holiday' is listed in the results while 'Groceries' is not shown.",
+      "start_action": 76,
+      "n_actions": 9,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.2,
+        "reason": "The tester did not complete the goal: no body text was entered, the search button and search field were never used, and the Search button is absent from the after-screen. The after-screen does show a 'Holiday' note in the notes list alongside 'Groceries', but nothing shown demonstrates wrong search results or lost data.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Long-press the 'Holiday' note on the General note tab, choose the delete option if offered, confirm if asked, and check that 'Holiday' is no longer listed while 'Groceries' and 'Shopping' remain listed",
+      "start_action": 85,
+      "n_actions": 3,
+      "end": "stalled",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.3,
+        "reason": "The goal was not completed: the long-press on 'Holiday' produced no delete option, and the screen did not change after any action. Holiday is still listed, but the tester never reached a delete step, so this is an unfinished goal rather than evidence of an app bug. The element also lacks the long flag, which may explain the missing menu, but that alone does not show wrong behaviour.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "Tap the 'More options' button on the main notes screen, choose a sort option such as sorting by title if offered, and check that the notes 'Groceries', 'Holiday' and 'Shopping' are listed in alphabetical order",
+      "start_action": 89,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "After selecting Title sort and tapping OK, the list shows Groceries, Holiday, Shopping, which is alphabetical order. The displayed order matches the expected result, so no bug is evident.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the 'Add new checklist items' text on the checklist tab, enter the item 'Milk', confirm, and check that 'Milk' is listed and the 'The checklist is empty' placeholder is no longer shown",
+      "start_action": 93,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.85,
+        "reason": "After confirming, the checklist shows 'Milk' with an unchecked checkbox and the 'The checklist is empty' placeholder is gone. The goal's expected outcome is met; no wrong display or logic is visible.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the checkbox of the 'Milk' checklist item to mark it as checked, then check that the checked items count shows '1 checked items' or that 'Milk' appears under a checked items section",
+      "start_action": 96,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "bug",
+        "bug_type": "wrong_display",
+        "confidence": 0.7,
+        "reason": "Before the goal the Milk checklist had no checked section, so Milk was the only item. After checking it, the header reads '2 checked items' while only one checkbox (Milk) is checked. The count is stale or wrong, and restarting the app did not change it.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "Long-press the 'Milk' checklist item on the checklist tab, choose the delete option if offered, confirm if asked, and check that 'Milk' is no longer listed while the '2 checked items' count is reduced accordingly",
+      "start_action": 98,
+      "n_actions": 2,
+      "end": "crash",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the checkbox of the checked 'Milk' checklist item to uncheck it, then check that 'Milk' is no longer under the checked items section and the '2 checked items' count is reduced to '1 checked items'",
+      "start_action": 100,
+      "n_actions": 8,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.3,
+        "reason": "After the goal, the screen shows the Shopping note's checklist is not visible; the list shows 'Eggs' checked and header still '2 checked items'. The tester's actions navigated away from the checklist in the Shopping note, and the Milk item is not visible. Since the screen after shows a different note state (Eggs checked, count still 2), the evidence does not clearly show Milk being unchecked or the count changing to 1, and the tester did not reach the Milk item state in the final screen. Evidence is ambiguous and no checks remain, so I cannot confirm a bug.",
+        "checks_used": 2
+      }
+    },
+    {
+      "goal": "Tap the 'Shopping' note on the General note tab to open it, press the back button to return to the notes list, and check that 'Shopping' is still listed alongside 'Holiday' on the main notes screen",
+      "start_action": 110,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.7,
+        "reason": "After the back action, the main notes screen still lists both 'Holiday' and 'Shopping', so the goal's final check passes. The tap on 'Shopping' reportedly left the screen unchanged, but that is a tester action issue, not an app defect, and no data loss, wrong display, or navigation error is visible.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the 'Holiday' note on the General note tab to open it, press the back button to return to the notes list, and check that 'Holiday' and 'Shopping' are both still listed on the main notes screen",
+      "start_action": 112,
+      "n_actions": 4,
+      "end": "stalled",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.6,
+        "reason": "After the goal, the main notes screen still lists 'Holiday' and 'Shopping' (plus 'Groceries'). The tester's clicks on 'Holiday' did not visibly open the note, and the pager page changed, so the goal was not cleanly executed. The screen shows no data loss, stale value, wrong filter, or wrong navigation.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the 'Create a new note' button, enter the title 'Party' and some body text, go back to the notes list, and check that 'Party' is listed on the main notes screen alongside 'Groceries', 'Holiday' and 'Shopping'",
+      "start_action": 116,
+      "n_actions": 7,
+      "end": "stalled",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.35,
+        "reason": "After the goal, the notes list shows Holiday, Party and Shopping, but Groceries is no longer visible. The screen is also showing the checklist page, so the list may be partially rendered or off-screen rather than the note being lost. The tester also appears to have skipped the body text and tapped the wrong elements, so the evidence is ambiguous and no checks remain.",
+        "checks_used": 2
+      }
+    },
+    {
+      "goal": "Tap the 'Party' note on the main notes screen to open it, and check that the note editor opens showing the title 'Party' and the body text that was saved for it",
+      "start_action": 125,
+      "n_actions": 3,
+      "end": "stalled",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.3,
+        "reason": "After the goal, the app is still on the main notes screen. Tapping 'Party' (element 5) did not open the note editor. The TextView 'Party' has no click flag, so the tester's clicks were ineffective, but the tester's clicks on it are the tester's own actions, and the element is shown without {click}. Its lack of a clickable flag suggests the note row's clickable area may be elsewhere, so this is not clear evidence of an app bug. The tester also did not verify the editor content. Ambiguous; I am not confident enough to report a bug, and no evidence shows wrong behaviour by the app itself.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the 'Party' note on the main notes screen to open it, press the back button to return to the notes list, and check that 'Party' and 'Shopping' are both still listed on the main notes screen",
+      "start_action": 128,
+      "n_actions": 4,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.6,
+        "reason": "The goal's final condition holds: both 'Party' and 'Shopping' are listed on the main notes screen after the actions. The tester's taps did not visibly open any note, but the evidence does not show a wrong screen or lost data, so this is not a clear bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the 'Search' button on the main notes screen, type 'Party' into the search field, and check that the note 'Party' is listed in the results while 'Holiday' and 'Shopping' are not shown",
+      "start_action": 132,
+      "n_actions": 5,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.6,
+        "reason": "The goal was not completed: no Search button or search field appears on the main notes screen, and the More options menu did not show a visible Search item in the dumps. An unfinished goal is not an app bug, and no displayed data is wrong, lost, or misnavigated.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "Tap the 'Party' note on the main notes screen, replace its title with 'Party Plans', press the back button to return to the notes list, and check that 'Party Plans' is listed on the main notes screen while 'Party' is no longer shown alongside 'Holiday' and 'Shopping'",
+      "start_action": 138,
+      "n_actions": 4,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "The tester never got into the 'Party' note editor. Its taps either left the screen unchanged or landed on 'Holiday' without any visible edit, so the title change and back navigation were never exercised. The goal is unfinished, and the screen shows no evidence of wrong behaviour.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the floating action button on the checklist tab, enter the item 'Eggs', confirm, and check that 'Eggs' is listed on the checklist and the 'The checklist is empty' placeholder is no longer shown",
+      "start_action": 142,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "After the goal, 'Eggs' is listed as a checklist item (ViewGroup \"Eggs\" id=checklist_holder) and the 'The checklist is empty' placeholder is no longer present. The goal's expected outcome is met, so no bug is evident.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the checkbox of the 'Eggs' checklist item on the checklist tab to mark it as checked, then check that 'Eggs' is shown as checked and the checked items count shows '1 checked items' or that 'Eggs' appears under a checked items section",
+      "start_action": 145,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.6,
+        "reason": "After tapping the Eggs checkbox, the checkbox shows checked and Eggs appears under a checked items section. The screen shows '2 checked items' rather than '1 checked items', but the goal's alternative condition (Eggs appears under a checked items section) is satisfied, and the count of 2 may reflect other pre-existing checked items not visible in the before screen's list (the before screen was a partial view of the list). The count discrepancy is ambiguous, so a check would be reasonable, but the core behaviour (Eggs checked and moved to checked section) is correct.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the '2 checked items' section on the checklist tab to expand it, and check that the checked items list includes 'Eggs' and that the counter text still reads '2 checked items'",
+      "start_action": 146,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.3,
+        "reason": "The goal's expansion check is inconclusive: tapping '2 checked items' left the screen unchanged, but 'Eggs' and the '2 checked items' counter are both visible and correct. The evidence does not clearly show a bug, and the tester's extra action targeted a non-existent element, so I am not reporting one.",
+        "checks_used": 1
+      }
+    }
+  ],
+  "reports": [
+    {
+      "bug_type": "wrong_display",
+      "description": "After clearing the search via Close, the search field is empty, but the notes list still shows only 'General note' and 'Groceries'. 'Shopping' is not visible, so the list appears to remain filtered to the 'Groceries' query. The two scroll checks did not change the screen, so the list could not be fully confirmed.",
+      "evidence": "[4] EditText \"\" hint=\"Search\" id=search_query; [9] TextView \"General note\"; [10] TextView \"Groceries\" {click}; no 'Shopping' entry on screen",
+      "confidence": 0.6,
+      "goal": "Clear the search query using the 'Close' button on the search bar, and check that the search field is emptied and the notes list shows both 'Groceries' and 'Shopping' again",
+      "action_index": 76,
+      "reporter": "verifier",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity",
+        "checks_used": 2
+      }
+    },
+    {
+      "bug_type": "wrong_display",
+      "description": "Before the goal the Milk checklist had no checked section, so Milk was the only item. After checking it, the header reads '2 checked items' while only one checkbox (Milk) is checked. The count is stale or wrong, and restarting the app did not change it.",
+      "evidence": "[7] ViewGroup \"2 checked items\" id=checked_items_holder; [9] CheckBox id=checklist_checkbox {checked} is the only checked box, under \"Milk\"",
+      "confidence": 0.7,
+      "goal": "Tap the checkbox of the 'Milk' checklist item to mark it as checked, then check that the checked items count shows '1 checked items' or that 'Milk' appears under a checked items section",
+      "action_index": 98,
+      "reporter": "verifier",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity",
+        "checks_used": 1
+      }
+    }
+  ],
+  "llm": {
+    "calls": 238,
+    "api_calls": 238,
+    "input_tokens": 146554,
+    "output_tokens": 79241,
+    "cache_read": 213582,
+    "cache_write": 2046,
+    "cost_usd": 0.056667469999999984
+  },
+  "seconds": 1003.5
+}

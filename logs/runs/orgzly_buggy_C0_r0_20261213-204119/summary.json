@@ -1,0 +1,21 @@
+{
+  "run_id": "orgzly_buggy_C0_r0_20261213-204119",
+  "config": "C0",
+  "app": "orgzly",
+  "build": "buggy",
+  "run": 0,
+  "budget": 150,
+  "date": "20261213-204119",
+  "exp": {
+    "kind": "monkey"
+  },
+  "actions": 150,
+  "activities": [
+    ".android.ui.main.MainActivity"
+  ],
+  "crashes": [],
+  "first_crash_at": null,
+  "reports": [],
+  "llm": null,
+  "seconds": 27.5
+}

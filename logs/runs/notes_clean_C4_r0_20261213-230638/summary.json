@@ -1,0 +1,452 @@
+{
+  "run_id": "notes_clean_C4_r0_20261213-230638",
+  "config": "C4",
+  "app": "notes",
+  "build": "clean",
+  "run": 0,
+  "budget": 150,
+  "date": "20261213-230638",
+  "exp": {
+    "kind": "agent",
+    "verifier": true,
+    "verifier_model": "large"
+  },
+  "llm_mode": "real",
+  "small_model": "claude-haiku-5-5",
+  "verifier_model": "claude-sonnet-5-5",
+  "actions": 150,
+  "activities": [
+    "org.fossify.notes.activities.MainActivity"
+  ],
+  "crashes": [],
+  "first_crash_at": null,
+  "goals": [
+    {
+      "goal": "Create a new note with the text 'Groceries', go back to the notes list, and check that a note containing 'Groceries' is listed",
+      "start_action": 0,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.7,
+        "reason": "Fossify Notes is a single-activity editor, and the note text 'Groceries' is shown in the EditText after pressing back. The app has no separate list screen here, so the text persisting on screen is consistent with correct behavior. The evidence does not show data loss.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Search for the note 'Groceries' using the search button on the notes list and check that only notes containing 'Groceries' are shown",
+      "start_action": 2,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "Search bar opened and 'Groceries' was typed into the search_query field. In Fossify Notes, search highlights matches within the current note and offers Previous/Next navigation; it does not filter a list of notes. The screen shows the expected search UI and the note containing 'Groceries'. Nothing indicates wrong behavior.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Create a new note with the text 'Shopping list', go back to the notes list, and check that notes containing 'Groceries' and 'Shopping list' are both listed",
+      "start_action": 4,
+      "n_actions": 9,
+      "end": "stalled",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.85,
+        "reason": "The Open note dialog lists both notes: 'General note | Groceries' and 'Shopping list | Shopping list'. Both required notes exist, so the goal's expected outcome is met.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "Open the existing note 'Groceries' from the notes list, add the text ' milk' to its end, go back to the notes list, and check that the note listed for Groceries now contains 'Groceries milk'",
+      "start_action": 14,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.7,
+        "reason": "The note's text content is the editable body; the note named 'Groceries' has text 'Groceries' and the tester typed 'Groceries milk' into the EditText, and after going back the EditText shows 'Groceries milk'. The note name is 'General note' tab, which is fine. Content persisted as expected. The 'notes list' is the open-note dialog, but the app shows the note itself; no evidence of a bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Open the More options menu on the notes list, change the sort order to alphabetical by title, and check that the notes are listed in alphabetical order",
+      "start_action": 17,
+      "n_actions": 5,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "The tester never got past opening the More options menu and did not select a sort order. The goal is unfinished and the screen shows no incorrect behavior. The tabs and note content look the same before and after, so there is no evidence of a bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Long-press the note 'Shopping list' in the notes list, delete it, and check that 'Shopping list' is no longer listed while the 'Groceries milk' note is still listed",
+      "start_action": 22,
+      "n_actions": 4,
+      "end": "stalled",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.85,
+        "reason": "The tester never deleted the note. The screens show tabs 'General note' and 'Shopping list' in a ViewPager, and the tester only switched between tabs. 'Shopping list' is still listed, but that is expected because no deletion happened. The goal is unfinished, which is a tester mistake and not an app bug. The 'Groceries milk' text is the content of the General note, not a separate note, and the EditText changing to 'Shopping list' content is normal tab switching.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Create a new note with the text 'Temp check', go back to the notes list, and check that a note containing 'Temp check' is listed alongside the existing 'Shopping list' note",
+      "start_action": 26,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.6,
+        "reason": "In Fossify Notes, creating a new note opens a dialog asking for the note title, and the tester typed 'Temp check' there and confirmed with OK. The new note was therefore created with the title 'Temp check', and the tabs now show 'Shopping list' and 'Temp check'. The empty editor is expected because the note body was never typed. The goal text is loosely worded, and a note named 'Temp check' is listed alongside 'Shopping list', so the app behaved correctly. The earlier 'General note' tab is no longer shown, but that was probably just the previous tab title for the note now called 'Shopping list'. That detail is ambiguous, but the BEFORE screen listed 'General note' and 'Shopping list' as tab titles while the AFTER screen lists 'Shopping list' and 'Temp check'. The tab strip may simply be scrolled, so this is not clear evidence of a bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the Search button on the notes list, type 'Shopping' into the search field, and check that only the note 'Shopping list' is shown and the 'Temp check' note is hidden",
+      "start_action": 30,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.7,
+        "reason": "In Fossify Notes the search bar searches within the text of the current note, and the tabs (note titles) are not filtered. 'Temp check' still appearing as a tab is the normal behavior, so the tester's expectation is likely wrong. The note content is empty, so there is nothing to match. This does not show a bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the Search button, type 'Shopping' into the search field, tap the Close button to clear the search, and check that both the 'Shopping list' and 'Temp check' notes are listed again",
+      "start_action": 32,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "After tapping Close, the search bar was dismissed and the tab titles 'Shopping list' and 'Temp check' are both shown again, as the goal expects. The search field is gone and nothing on screen looks wrong.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Open the existing note 'Temp check' from the notes list, verify its text 'Temp check' is displayed in the note editor, go back to the notes list, and check that the 'Temp check' note is still listed",
+      "start_action": 33,
+      "n_actions": 4,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.7,
+        "reason": "In Fossify Notes, 'Temp check' is a tab title in the ViewPager, and the editor shows an empty EditText. The note's content may be empty, since the title is the note name, not its text. The goal's 'text Temp check displayed in editor' may be a tester misunderstanding. The note is still listed as a tab. The evidence is ambiguous and no clear bug is shown.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "Long-press the note 'Temp check' in the notes list, delete it, and check that 'Temp check' is no longer listed while the 'Shopping list' note is still listed",
+      "start_action": 38,
+      "n_actions": 4,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "The tester never deleted the note. Long-pressing 'Temp check' did nothing visible, and 'Temp check' is still listed in the Open note dialog. In Fossify Notes, the tabs tell us nothing about a delete, and the goal was left unfinished because the tester did not reach the delete option. That is a tester mistake, not an app bug. The long-press on a tab title may simply not open a menu. No deletion occurred, so there is nothing to judge as wrong.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "Create a new note with the text 'Milk run', go back to the notes list, and check that a note containing 'Milk run' is listed alongside 'Shopping list' and 'Temp check'",
+      "start_action": 43,
+      "n_actions": 7,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.85,
+        "reason": "After the check, the Open note dialog lists 'General note | Groceries milk', 'Milk run', 'Temp check' and 'Shopping list | Shopping list'. So the new note 'Milk run' exists alongside 'Shopping list' and 'Temp check'. The goal is satisfied, and nothing on screen is wrong.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "Cancel the 'Open note' dialog, open the More options menu on the notes list, change the sort order to alphabetical by title, and check that the notes 'Groceries milk', 'Milk run', 'Shopping list' and 'Temp check' are listed in alphabetical order",
+      "start_action": 51,
+      "n_actions": 6,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "The tester never changed the sort order. The More options menu on the note screen has no sort option, so the goal was not completed. The tabs show 'General note', 'Milk run', 'Shopping list', which is not clearly wrong, and there is no evidence of faulty app behavior. This looks like a tester mistake or an unfinished goal, not a bug.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "Long-press the note 'Milk run' in the notes list, choose 'Rename note', change its title to 'Errands', confirm, and check that a note containing 'Errands' is listed while 'Milk run' is no longer listed",
+      "start_action": 58,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.7,
+        "reason": "After renaming, the current note tab shows the title 'Errands', and 'Milk run' is not visible on screen. The screen also shows a 'General note' tab, which is probably another note. The notes list is not fully visible, but the rename appears to have worked.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the 'Open note' button on the notes list, enter the title 'Errands' in the dialog, confirm, and check that the note editor opens showing the text 'Errands'",
+      "start_action": 61,
+      "n_actions": 3,
+      "end": "give_up",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.6,
+        "reason": "The 'Open note' button in Fossify Notes opens a file picker or list of notes to open, not a title dialog. The tester's goal appears confused. After the actions, the screen shows a note tab titled 'Errands' with an empty editor. The evidence is ambiguous: the note may be an opened file with empty content, which is not necessarily a bug. A check such as restarting the app could show whether the note persists, but nothing on screen is clearly wrong.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the Search button on the notes list, type 'Zebra' into the search field, check that no notes are shown, then tap the Close button and check that the 'Errands' and 'General note' notes are listed again",
+      "start_action": 64,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "After closing search, the notes list shows 'Errands' and 'General note' again, matching the goal. The intermediate state (no notes shown for 'Zebra') was not captured, but the final state is correct and nothing indicates wrong behavior.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Open the existing note 'General note' from the notes list, add the text ' draft' to its end, go back to the notes list, and check that the note listed for 'General note' now contains 'General note draft'",
+      "start_action": 67,
+      "n_actions": 5,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "The tester never typed ' draft'. The actions only clicked, opened a dialog, and scrolled. The goal was not completed, and the after-screen shows 'General note' with content 'Groceries milk' unchanged, which is expected since no edit was made. This is a tester mistake, not an app bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Create a new note with the text 'Dentist visit', go back to the notes list, and check that a note containing 'Dentist visit' is listed alongside 'Errands', 'General note' and 'Shopping list'",
+      "start_action": 72,
+      "n_actions": 6,
+      "end": "stalled",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.6,
+        "reason": "In Fossify Notes, creating a new note prompts for a note name; the tester typed 'Dentist visit' as the name and confirmed OK. The tab bar after shows 'Dentist visit' and 'Errands', but 'General note' and 'Shopping list' are not visible in the tab strip. The tab strip may be horizontally scrollable and showing only part of the tabs, since the selected tab is typically scrolled into view. The scrolls did not change the screen, which is ambiguous. One check left: restarting the app could reveal whether all tabs persist, but the tab strip is likely just truncated. The new note is listed, so the goal is largely met, and there is no clear evidence of a bug.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "Long-press the note 'Dentist visit' in the notes list, delete it, and check that 'Dentist visit' is no longer listed while the 'Errands' note is still listed",
+      "start_action": 79,
+      "n_actions": 3,
+      "end": "stalled",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "In Fossify Notes the notes are tabs in a ViewPager, not a list, and long-pressing a tab does not delete it. The tester's long-press didn't delete anything, and the note is still listed, but that is the tester's mistake rather than an app bug. The goal was not completed, and nothing on screen shows incorrect app behavior.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "Long-press the note 'General note' in the notes list, choose 'Lock note', and check that the note is now shown with a lock indicator or that opening it asks for a password prompt",
+      "start_action": 83,
+      "n_actions": 10,
+      "end": "replan_interval",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.85,
+        "reason": "The tester is still midway through the PIN setup flow: 'Repeat PIN' is shown with '**' entered, so only two of four digits have been typed. The goal is unfinished, which is a tester issue rather than an app bug. Nothing on screen shows incorrect app behavior.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap Cancel on the PIN dialog, then check that the notes list is shown again and that the 'Errands' and 'General note' notes are still listed",
+      "start_action": 93,
+      "n_actions": 4,
+      "end": "stalled",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.85,
+        "reason": "After Cancel, the main notes screen is shown with tabs 'Dentist visit' and 'Errands'. The Open note dialog lists all notes, including 'Errands' and 'General note | Groceries milk'. So both notes still exist; the tab bar only shows some tabs because it scrolls horizontally. No bug is evident.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "Tap the 'General note | Groceries milk' entry in the Open note dialog, and check that the note editor opens showing the text 'Groceries milk'",
+      "start_action": 98,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.93,
+        "reason": "After tapping the entry, the editor opened on the 'General note' tab and the EditText shows 'Groceries milk', which matches the goal.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Open the existing note 'Shopping list' from the notes list, add the text ' urgent' to its end, go back to the notes list, and check that the note listed for 'Shopping list' now contains 'Shopping list urgent'",
+      "start_action": 99,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.6,
+        "reason": "The app is Fossify Notes, where notes are tabs and the content is shown in an EditText. Before the goal, the Shopping list tab was clicked, and the EditText still showed 'Groceries milk' (probably stale, as the tab switch had not rendered yet). The tester typed 'Shopping list urgent', which replaced the text rather than appending to it. After the goal, the EditText shows 'Shopping list urgent' as typed. The typing replaced the original content, which is the tester's own mistake, not an app bug. The tab list also changed (Errands is gone and Temp check is new), but this is likely a scrolled tab bar. The evidence is ambiguous, so a check is still possible, but nothing here clearly shows an app bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Create a new note with the text 'Holiday plans', go back to the notes list, and check that a note containing 'Holiday plans' is listed alongside 'General note', 'Shopping list' and 'Temp check'",
+      "start_action": 102,
+      "n_actions": 6,
+      "end": "stalled",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "The Open note dialog lists 'Holiday plans' alongside 'General note', 'Temp check' and 'Shopping list', so the note was created and persisted. The tab bar after the goal shows 'General note', 'Holiday plans', 'Shopping list', with 'Temp check' likely offscreen in the scrollable tab strip. The note list contains all expected notes, so there is no bug.",
+        "checks_used": 2
+      }
+    },
+    {
+      "goal": "Tap the 'Holiday plans' entry in the Open note dialog, and check that the note editor opens showing the text 'Holiday plans'",
+      "start_action": 110,
+      "n_actions": 1,
+      "end": "give_up",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.6,
+        "reason": "The 'Holiday plans' note opened and is the selected tab (shown as non-clickable current tab title). The editor is empty, but the goal's 'showing the text Holiday plans' most plausibly refers to the note title, which is displayed. An empty body is not necessarily wrong since the note content is unknown.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "Long-press the note 'Holiday plans' in the notes list, choose 'Rename note', change its title to 'Trip plans', confirm, and check that a note containing 'Trip plans' is listed while 'Holiday plans' is no longer listed",
+      "start_action": 112,
+      "n_actions": 3,
+      "end": "stalled",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.7,
+        "reason": "The tester never reached the rename dialog. The screen stayed unchanged after every action, and 'Holiday plans' is not flagged clickable. In this app, the tabs are in a ViewPager, and a long-press on a tab may not open a context menu. The goal was not completed, which points to a tester mistake rather than an app bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Create a new note with the text 'Pick up parcel', go back to the notes list, and check that a note containing 'Pick up parcel' is listed alongside 'General note', 'Holiday plans' and 'Shopping list'",
+      "start_action": 115,
+      "n_actions": 6,
+      "end": "stalled",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.85,
+        "reason": "The Open note dialog lists 'Pick up parcel' as a saved note, alongside 'General note | Groceries milk', 'Holiday plans' and 'Shopping list | Shopping list urgent'. The tab bar after the goal shows 'Holiday plans', 'Pick up parcel' and 'Shopping list'. 'General note' is just scrolled out of view in the tab strip and is still present in the dialog. The new note was created and persisted.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "Tap the 'Temp check' entry in the Open note dialog, and check that the note editor opens showing the text 'Temp check'",
+      "start_action": 122,
+      "n_actions": 5,
+      "end": "give_up",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.7,
+        "reason": "The goal says the editor should open 'showing the text Temp check'. The note 'Temp check' is open as a tab with title 'Temp check', and the editor body is empty (hint shown). The note named 'Temp check' may simply have empty content, since the dialog shows only titles. The goal's wording likely means the note title. An empty body is not clearly a bug, and the note was possibly created empty.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "Tap the 'More options' button on the notes list, choose the sort option to sort notes by title, and check that the notes are listed in alphabetical order by title (e.g. 'General note' before 'Shopping list' and 'Temp check').",
+      "start_action": 128,
+      "n_actions": 5,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "The tester only opened and closed the More options menu and never selected a sort option. The goal is unfinished, and the screen shows no evidence of incorrect behavior. A check could be done, but nothing visible indicates a bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the Search button on the notes list, type 'Shopping' into the search field, check that the 'Shopping list' note is shown and the 'Temp check' note is not shown, then tap the Close button and check that both 'Shopping list' and 'Temp check' are listed again",
+      "start_action": 133,
+      "n_actions": 4,
+      "end": "give_up",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.6,
+        "reason": "In Fossify Notes, the search in the note list highlights matches in the current note's text and the tabs/titles remain as note tabs; it does not filter note names. After typing 'Shopping' both 'Shopping list' and 'Temp check' remain visible as tabs, which is the app's normal design. After Close, both are listed again. Nothing here is clearly wrong.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "Tap the 'More options' button on the notes list, check that a menu opens containing a sort option, then tap that sort option and check that the notes 'Shopping list' and 'Temp check' are still listed",
+      "start_action": 138,
+      "n_actions": 5,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.6,
+        "reason": "The More options menu opened and lists Rename note, Share, Create shortcut, Lock note, Open file, Export as file, Print, Delete note, Settings and About. There is no sort option, but Fossify Notes only shows Sort in the menu when the app is in a list view with multiple notes, and that depends on the note type and app state. The notes 'Shopping list' and 'Temp check' remain listed on the screens before and after. The missing sort entry is not clearly a bug, and the tester's earlier actions did not show wrong behavior.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "Choose 'Export as file' from the note menu, confirm any export dialog that appears, and check that a confirmation message or file-saving prompt is shown for the note",
+      "start_action": 144,
+      "n_actions": 5,
+      "end": "give_up",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.3,
+        "reason": "After clicking Export as file, the screen returned to the note view with no visible dialog, toast, or file-saving prompt. However, a system file picker or toast may be transient and not captured in the UI hierarchy. The evidence is ambiguous and there is no sign of wrong data, so I cannot support a bug report.",
+        "checks_used": 1
+      }
+    }
+  ],
+  "reports": [],
+  "llm": {
+    "calls": 229,
+    "api_calls": 209,
+    "input_tokens": 132016,
+    "output_tokens": 60862,
+    "cache_read": 205758,
+    "cache_write": 2610,
+    "cost_usd": 0.21375629999999993
+  },
+  "seconds": 861.7
+}

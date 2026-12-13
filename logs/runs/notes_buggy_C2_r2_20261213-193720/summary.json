@@ -1,0 +1,437 @@
+{
+  "run_id": "notes_buggy_C2_r2_20261213-193720",
+  "config": "C2",
+  "app": "notes",
+  "build": "buggy",
+  "run": 2,
+  "budget": 150,
+  "date": "20261213-193720",
+  "exp": {
+    "kind": "agent",
+    "verifier": false
+  },
+  "llm_mode": "real",
+  "small_model": "claude-haiku-5-5",
+  "verifier_model": "claude-haiku-5-5",
+  "actions": 150,
+  "activities": [
+    "org.fossify.notes.activities.MainActivity"
+  ],
+  "crashes": [
+    {
+      "at_action": 23,
+      "goal": "In the Checklist tab, expand the '2 checked items' header, delete the item 'Buy milk' using its long-press or delete option, and check that 'Buy milk' is no longer listed and the checked items count decreases by one",
+      "exception": "java.lang.IndexOutOfBoundsException: Index -1 out of bounds for length 1",
+      "signature": "0776b4edc4",
+      "stack": [
+        "jdk.internal.util.Preconditions.outOfBounds",
+        "jdk.internal.util.Preconditions.outOfBoundsCheckIndex",
+        "jdk.internal.util.Preconditions.checkIndex",
+        "java.util.Objects.checkIndex",
+        "java.util.ArrayList.get",
+        "org.fossify.notes.fragments.TasksFragment.deleteTasks",
+        "org.fossify.notes.adapters.TasksAdapter.deleteSelection",
+        "org.fossify.notes.adapters.TasksAdapter.actionItemPressed",
+        "org.fossify.commons.adapters.MyRecyclerViewListAdapter$2.onActionItemClicked",
+        "com.android.internal.policy.ActionModeController$ActionModeCallback2Wrapper.onActionItemClicked",
+        "androidx.appcompat.view.SupportActionModeWrapper$CallbackWrapper.onActionItemClicked",
+        "androidx.appcompat.app.AppCompatDelegateImpl$ActionModeCallbackWrapperV9.onActionItemClicked",
+        "androidx.appcompat.view.StandaloneActionMode.onMenuItemSelected",
+        "androidx.appcompat.view.menu.MenuBuilder.dispatchMenuItemSelected",
+        "androidx.appcompat.view.menu.MenuItemImpl.invoke"
+      ]
+    }
+  ],
+  "first_crash_at": 23,
+  "goals": [
+    {
+      "goal": "Create a new note with the text 'Groceries', go back to the notes list, and check that a note containing 'Groceries' is listed",
+      "start_action": 0,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the Search button, type 'Groceries' in the search field, and check that the matching note is shown in the results while non-matching notes are hidden",
+      "start_action": 2,
+      "n_actions": 6,
+      "end": "give_up",
+      "verdict": null
+    },
+    {
+      "goal": "Create a new note with the text 'Shopping list', go back to the notes list, and check that a note containing 'Shopping list' is listed",
+      "start_action": 8,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Switch to the Checklist tab, tap the add button, enter the item text 'Buy milk', save it, and check that 'Buy milk' is listed as a checklist item",
+      "start_action": 12,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the checkbox next to 'Buy milk' in the Checklist tab, and check that the checkbox becomes checked and the item appears as completed",
+      "start_action": 15,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the '2 checked items' header in the Checklist tab to expand it, and check that the completed checklist items are listed under it",
+      "start_action": 16,
+      "n_actions": 4,
+      "end": "looping",
+      "verdict": null
+    },
+    {
+      "goal": "In the Checklist tab, expand the '2 checked items' header, delete the item 'Buy milk' using its long-press or delete option, and check that 'Buy milk' is no longer listed and the checked items count decreases by one",
+      "start_action": 20,
+      "n_actions": 3,
+      "end": "crash",
+      "verdict": null
+    },
+    {
+      "goal": "Open the More options menu on the notes list, choose the sort option to sort notes by title, and check that the notes are listed in alphabetical order by title, with 'General note' and 'Shopping list' in that order.",
+      "start_action": 23,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Open the 'General note' note from the notes list, change its text to 'Weekly plan', go back to the notes list, and check that a note containing 'Weekly plan' is listed and 'General note' is no longer listed as its title",
+      "start_action": 26,
+      "n_actions": 9,
+      "end": "give_up",
+      "verdict": null
+    },
+    {
+      "goal": "Long-press the 'Shopping list' note in the notes list, delete it using the delete option, confirm if asked, and check that 'Shopping list' is no longer listed while 'General note' remains listed",
+      "start_action": 35,
+      "n_actions": 7,
+      "end": "looping",
+      "verdict": null
+    },
+    {
+      "goal": "In the Checklist tab, tap the 'Buy milk' item to open it for editing, change its text to 'Buy bread', save it, and check that 'Buy bread' is listed as a checklist item while 'Buy milk' is no longer listed.",
+      "start_action": 42,
+      "n_actions": 7,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "In the Checklist tab, tap the checkbox next to 'Buy bread' to mark it as checked, then tap it again to uncheck it, and check that 'Buy bread' returns to the unchecked active list and the checked items header no longer counts it.",
+      "start_action": 49,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the Search button on the notes list, type 'Shopping' in the search field, and check that the 'Shopping list' note is shown while 'General note' is hidden",
+      "start_action": 51,
+      "n_actions": 5,
+      "end": "looping",
+      "verdict": null
+    },
+    {
+      "goal": "In the Checklist tab, tap the add button, enter the item text 'Buy eggs', save it, and check that 'Buy eggs' and 'Buy bread' are both listed as unchecked checklist items.",
+      "start_action": 56,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "In the Checklist tab, tap the checkbox next to 'Buy eggs' to check it, and check that 'Buy eggs' moves out of the unchecked list and the checked items header shows '1 checked item' while 'Buy bread' stays unchecked.",
+      "start_action": 59,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "In the Checklist tab, long-press the checked 'Buy eggs' item, delete it using the delete option, and check that 'Buy eggs' is no longer listed while 'Buy bread' remains listed as an unchecked item.",
+      "start_action": 63,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Create a new note' button on the notes list, type 'Holiday ideas' into the note text field, go back to the notes list, and check that a note containing 'Holiday ideas' is listed alongside 'General note' and 'Shopping list'",
+      "start_action": 65,
+      "n_actions": 5,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the Search button on the notes list, type 'Holiday' in the search field, and check that the 'Holiday ideas' note is shown while 'General note' and 'Shopping list' are hidden",
+      "start_action": 70,
+      "n_actions": 5,
+      "end": "looping",
+      "verdict": null
+    },
+    {
+      "goal": "In the Checklist tab, tap the 'Add new checklist items' text, enter the item text 'Buy coffee', save it, and check that 'Buy coffee' is listed as a checklist item and 'The checklist is empty' message is no longer shown",
+      "start_action": 75,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Long-press the 'Holiday ideas' note in the notes list, delete it using the delete option, confirm if asked, and check that 'Holiday ideas' is no longer listed while 'General note' and 'Shopping list' remain listed",
+      "start_action": 78,
+      "n_actions": 3,
+      "end": "stalled",
+      "verdict": null
+    },
+    {
+      "goal": "In the Checklist tab, tap the checkbox next to 'Buy coffee' to check it, and check that 'Buy coffee' moves out of the unchecked list and the checked items header shows '1 checked item'",
+      "start_action": 81,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "In the Checklist tab, tap the '2 checked items' header to expand it, tap the checkbox next to one checked item to uncheck it, and check that the item moves into the unchecked active list and the checked items header now shows '1 checked item'.",
+      "start_action": 82,
+      "n_actions": 4,
+      "end": "looping",
+      "verdict": null
+    },
+    {
+      "goal": "On the Checklist tab, long-press the '2 checked items' header, choose the delete option to remove the checked items, confirm if asked, and check that the '2 checked items' header is no longer shown while 'Buy coffee' remains listed as an unchecked item.",
+      "start_action": 86,
+      "n_actions": 5,
+      "end": "looping",
+      "verdict": null
+    },
+    {
+      "goal": "Long-press the 'Shopping list' note in the notes list, choose 'Move to the top' from the action bar, and check that 'Shopping list' is listed above 'General note' and 'Holiday ideas'",
+      "start_action": 91,
+      "n_actions": 10,
+      "end": "replan_interval",
+      "verdict": null
+    },
+    {
+      "goal": "Long-press the 'Holiday ideas' note in the notes list, choose 'Move to the top' from the action bar, and check that 'Holiday ideas' is listed above 'Shopping list' and 'General note'",
+      "start_action": 101,
+      "n_actions": 4,
+      "end": "give_up",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the '2 checked items' header on the Checklist tab to expand it, and check that the checked items are listed beneath the header with their checkboxes ticked",
+      "start_action": 105,
+      "n_actions": 3,
+      "end": "give_up",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'More options' button on the notes list, look for a sort or view option in the menu, choose it, and check that the notes list order or layout changes accordingly, with 'General note', 'Holiday ideas' and 'Shopping list' all still listed",
+      "start_action": 108,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Shopping list' note in the notes list to open it, type 'Milk' at the end of its text, go back to the notes list, reopen the 'Shopping list' note, and check that the text 'Milk' is still present in the note",
+      "start_action": 112,
+      "n_actions": 10,
+      "end": "replan_interval",
+      "verdict": null
+    },
+    {
+      "goal": "In the Checklist tab, tap the 'Add new checklist items' text, type 'Buy milk' into the item text field, tap Cancel, and check that 'Buy milk' is not listed as a checklist item and the existing checklist items remain unchanged.",
+      "start_action": 122,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "On the Checklist tab, tap the checkbox next to 'Buy bread' to check it, and check that 'Buy bread' moves out of the unchecked list and the checked items header now shows '3 checked items'.",
+      "start_action": 124,
+      "n_actions": 4,
+      "end": "looping",
+      "verdict": null
+    },
+    {
+      "goal": "On the Checklist tab, tap the 'Buy bread' item text, change its text to 'Buy sourdough bread', save it, and check that 'Buy sourdough bread' is listed as an unchecked checklist item and 'Buy bread' is no longer listed.",
+      "start_action": 128,
+      "n_actions": 7,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Create a new note' button on the notes list, do not type anything, press back to return to the notes list, and check that no empty note is added, with 'Holiday ideas', 'Shopping list' and 'General note' still listed exactly as before",
+      "start_action": 135,
+      "n_actions": 7,
+      "end": "stalled",
+      "verdict": null
+    },
+    {
+      "goal": "On the Checklist tab, tap the checkbox next to 'Buy bread' to check it, then tap the checkbox again to uncheck it, and check that 'Buy bread' is listed again among the unchecked items and no checked items header remains for it.",
+      "start_action": 142,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "On the Checklist tab, tap the 'Add new checklist items' text, enter the item text 'Pick up parcel', save it, and check that 'Pick up parcel' is listed as an unchecked checklist item and 'Buy bread' is still listed beneath it",
+      "start_action": 144,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "On the Checklist tab, tap the checkbox next to 'Pick up parcel' to check it, and check that 'Pick up parcel' moves out of the unchecked list and a checked items header shows '1 checked item' while 'Buy bread' remains listed as unchecked",
+      "start_action": 147,
+      "n_actions": 3,
+      "end": "budget",
+      "verdict": null
+    }
+  ],
+  "reports": [
+    {
+      "bug_type": "wrong_navigation",
+      "description": "After clicking the 'General note' title, the editor that received the typed text was labelled 'Groceries' (element 7), not 'General note'. The current screen shows the 'Weekly plan' text in an editor while the list still shows 'General note' and 'Shopping list', so the text may have been written into the wrong note.",
+      "evidence": "After clicking the 'General note' title, the editor that received the typed text was labelled 'Groceries' (element 7), not 'General note'. The current screen shows the 'Weekly plan' text in an editor while the list still shows 'General note' and 'Shopping list', so the text may have been written into the wrong note.",
+      "confidence": 1.0,
+      "goal": "Open the 'General note' note from the notes list, change its text to 'Weekly plan', go back to the notes list, and check that a note containing 'Weekly plan' is listed and 'General note' is no longer listed as its title",
+      "action_index": 28,
+      "reporter": "executor",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_logic",
+      "description": "After typing 'Weekly plan' while the 'General note' was opened, the text appeared in the note previously shown as 'Groceries' (EditText [7] now reads 'Weekly plan'), and 'General note' remains listed as its title after returning to the list and restarting the app.",
+      "evidence": "After typing 'Weekly plan' while the 'General note' was opened, the text appeared in the note previously shown as 'Groceries' (EditText [7] now reads 'Weekly plan'), and 'General note' remains listed as its title after returning to the list and restarting the app.",
+      "confidence": 1.0,
+      "goal": "Open the 'General note' note from the notes list, change its text to 'Weekly plan', go back to the notes list, and check that a note containing 'Weekly plan' is listed and 'General note' is no longer listed as its title",
+      "action_index": 31,
+      "reporter": "executor",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_display",
+      "description": "After editing the note text to 'Weekly plan', the screen still shows 'General note' as the title (TextView [5]) alongside the 'Weekly plan' content in the editor. The title may not have updated. This is not yet confirmed; it may be a stale view.",
+      "evidence": "After editing the note text to 'Weekly plan', the screen still shows 'General note' as the title (TextView [5]) alongside the 'Weekly plan' content in the editor. The title may not have updated. This is not yet confirmed; it may be a stale view.",
+      "confidence": 1.0,
+      "goal": "Open the 'General note' note from the notes list, change its text to 'Weekly plan', go back to the notes list, and check that a note containing 'Weekly plan' is listed and 'General note' is no longer listed as its title",
+      "action_index": 32,
+      "reporter": "executor",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_logic",
+      "description": "In step 2 the 'Weekly plan' text was typed into the 'Groceries' note's editor, not 'General note'. On the list screen, 'General note' is still shown as a title and 'Weekly plan' appears as an EditText, so the edit did not rename or change the 'General note' entry as the goal requires.",
+      "evidence": "In step 2 the 'Weekly plan' text was typed into the 'Groceries' note's editor, not 'General note'. On the list screen, 'General note' is still shown as a title and 'Weekly plan' appears as an EditText, so the edit did not rename or change the 'General note' entry as the goal requires.",
+      "confidence": 1.0,
+      "goal": "Open the 'General note' note from the notes list, change its text to 'Weekly plan', go back to the notes list, and check that a note containing 'Weekly plan' is listed and 'General note' is no longer listed as its title",
+      "action_index": 34,
+      "reporter": "executor",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_display",
+      "description": "After changing the note text from 'General note' to 'Weekly plan' and navigating back, the notes list still shows 'General note' as the title (TextView [5]) and no 'Weekly plan' entry is listed. The note content shows 'Weekly plan' in the editor (EditText [7]), so the list does not reflect the saved text.",
+      "evidence": "After changing the note text from 'General note' to 'Weekly plan' and navigating back, the notes list still shows 'General note' as the title (TextView [5]) and no 'Weekly plan' entry is listed. The note content shows 'Weekly plan' in the editor (EditText [7]), so the list does not reflect the saved text.",
+      "confidence": 1.0,
+      "goal": "Open the 'General note' note from the notes list, change its text to 'Weekly plan', go back to the notes list, and check that a note containing 'Weekly plan' is listed and 'General note' is no longer listed as its title",
+      "action_index": 35,
+      "reporter": "executor",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_logic",
+      "description": "After checking 'Buy eggs', the header '2 checked items' is shown, but only one item (Buy eggs) is checked and 'Buy bread' is unchecked. Expected '1 checked item'.",
+      "evidence": "After checking 'Buy eggs', the header '2 checked items' is shown, but only one item (Buy eggs) is checked and 'Buy bread' is unchecked. Expected '1 checked item'.",
+      "confidence": 1.0,
+      "goal": "In the Checklist tab, tap the checkbox next to 'Buy eggs' to check it, and check that 'Buy eggs' moves out of the unchecked list and the checked items header shows '1 checked item' while 'Buy bread' stays unchecked.",
+      "action_index": 61,
+      "reporter": "executor",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_display",
+      "description": "After checking 'Buy eggs', the checked items header shows '2 checked items' but only one checked item ('Buy eggs') is listed in the checked section. Expected '1 checked item'. Buy bread is correctly unchecked.",
+      "evidence": "After checking 'Buy eggs', the checked items header shows '2 checked items' but only one checked item ('Buy eggs') is listed in the checked section. Expected '1 checked item'. Buy bread is correctly unchecked.",
+      "confidence": 1.0,
+      "goal": "In the Checklist tab, tap the checkbox next to 'Buy eggs' to check it, and check that 'Buy eggs' moves out of the unchecked list and the checked items header shows '1 checked item' while 'Buy bread' stays unchecked.",
+      "action_index": 63,
+      "reporter": "executor",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_display",
+      "description": "After checking 'Buy coffee' in the Checklist, the checked items header shows '2 checked items' while only one item (Buy coffee) appears in the checked list. Expected '1 checked item' per the test goal. The count may be stale or include another item, so it is unverified whether a pre-existing checked item caused the difference.",
+      "evidence": "After checking 'Buy coffee' in the Checklist, the checked items header shows '2 checked items' while only one item (Buy coffee) appears in the checked list. Expected '1 checked item' per the test goal. The count may be stale or include another item, so it is unverified whether a pre-existing checked item caused the difference.",
+      "confidence": 1.0,
+      "goal": "In the Checklist tab, tap the checkbox next to 'Buy coffee' to check it, and check that 'Buy coffee' moves out of the unchecked list and the checked items header shows '1 checked item'",
+      "action_index": 82,
+      "reporter": "executor",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity"
+      }
+    },
+    {
+      "bug_type": "other",
+      "description": "The 'Holiday ideas' note in the notes list is not long-pressable (no long flag). Repeated long_click on it produced no action bar or context menu, so the 'Move to the top' option could not be reached.",
+      "evidence": "The 'Holiday ideas' note in the notes list is not long-pressable (no long flag). Repeated long_click on it produced no action bar or context menu, so the 'Move to the top' option could not be reached.",
+      "confidence": 1.0,
+      "goal": "Long-press the 'Holiday ideas' note in the notes list, choose 'Move to the top' from the action bar, and check that 'Holiday ideas' is listed above 'Shopping list' and 'General note'",
+      "action_index": 105,
+      "reporter": "executor",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_logic",
+      "description": "Tapping the '2 checked items' header on the Checklist tab does not expand it. Neither a click nor a long-click shows the checked items beneath the header; the list stays collapsed with only the header visible.",
+      "evidence": "Tapping the '2 checked items' header on the Checklist tab does not expand it. Neither a click nor a long-click shows the checked items beneath the header; the list stays collapsed with only the header visible.",
+      "confidence": 1.0,
+      "goal": "Tap the '2 checked items' header on the Checklist tab to expand it, and check that the checked items are listed beneath the header with their checkboxes ticked",
+      "action_index": 108,
+      "reporter": "executor",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_display",
+      "description": "After checking 'Pick up parcel', the header reads '2 checked items' but only one checked item ('Pick up parcel', CheckBox checked) appears on the screen. The expected header is '1 checked item'.",
+      "evidence": "After checking 'Pick up parcel', the header reads '2 checked items' but only one checked item ('Pick up parcel', CheckBox checked) appears on the screen. The expected header is '1 checked item'.",
+      "confidence": 1.0,
+      "goal": "On the Checklist tab, tap the checkbox next to 'Pick up parcel' to check it, and check that 'Pick up parcel' moves out of the unchecked list and a checked items header shows '1 checked item' while 'Buy bread' remains listed as unchecked",
+      "action_index": 149,
+      "reporter": "executor",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity"
+      }
+    }
+  ],
+  "llm": {
+    "calls": 207,
+    "api_calls": 207,
+    "input_tokens": 116053,
+    "output_tokens": 66586,
+    "cache_read": 189885,
+    "cache_write": 995,
+    "cost_usd": 0.04692152500000002
+  },
+  "seconds": 937.1
+}

@@ -1,0 +1,465 @@
+{
+  "run_id": "orgzly_buggy_C4_r1_20261213-233542",
+  "config": "C4",
+  "app": "orgzly",
+  "build": "buggy",
+  "run": 1,
+  "budget": 150,
+  "date": "20261213-233542",
+  "exp": {
+    "kind": "agent",
+    "verifier": true,
+    "verifier_model": "large"
+  },
+  "llm_mode": "real",
+  "small_model": "claude-haiku-5-5",
+  "verifier_model": "claude-sonnet-5-5",
+  "actions": 150,
+  "activities": [
+    ".android.ui.main.MainActivity"
+  ],
+  "crashes": [],
+  "first_crash_at": null,
+  "goals": [
+    {
+      "goal": "Create a new notebook named 'Groceries' using the add button on the Notebooks screen, go back to the notebook list, and check that 'Groceries' is listed",
+      "start_action": 0,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.93,
+        "reason": "After creating the notebook, the Notebooks list shows a new card 'Groceries' alongside the existing notebook, so the goal is satisfied.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Open the 'Getting Started with Orgzly' notebook from the Notebooks list, and check that its screen opens and shows its title 'Getting Started with Orgzly'",
+      "start_action": 4,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.97,
+        "reason": "After clicking the notebook card, the screen shows the book view with toolbar title 'Getting Started with Orgzly' and the notebook's notes list. This matches the goal.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Open the 'Getting Started with Orgzly' notebook, tap the add (fab) button to create a new note titled 'Shopping', save it, go back to the notebook, and check that a note titled 'Shopping' is listed in the notebook",
+      "start_action": 5,
+      "n_actions": 10,
+      "end": "replan_interval",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.4,
+        "reason": "The tester scrolled through the whole notebook and no note titled 'Shopping' appeared in any list. But the evidence is ambiguous: the new note may have been added at the end or the middle, and the last screen may not show the very bottom of the list. There are also some doubts about the tester's actions: typing into [5] the RecyclerView rather than a title field, then clicking 'Done'. The tester typed into an element on the book screen that is described as a RecyclerView, though it was reported as an EditText on the editor screen. The check budget is exhausted, so I cannot confirm a bug. The screens I saw do not show 'Shopping', yet the list was never fully viewed, so I cannot report one.",
+        "checks_used": 2
+      }
+    },
+    {
+      "goal": "Tap the 'Fold/Unfold All' button in the 'Getting Started with Orgzly' notebook to fold all notes, check that the note body texts are hidden, then tap it again and check that the note bodies are shown again",
+      "start_action": 17,
+      "n_actions": 5,
+      "end": "give_up",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.6,
+        "reason": "The tester clicked Fold/Unfold All 5 times, so the final state is an odd-numbered cycle position, and the cycle may have more than two states. The AFTER screen shows collapsed top-level notes (Notes +, Search +, Syncing +), which is consistent with folding. The tester did not follow the goal exactly (tap once, check, tap again, check). The evidence does not show a clear bug, and checks could clarify, but the display is plausible for a cycle.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the Search button in the 'Getting Started with Orgzly' notebook, type 'Syncing' into the search field, and check that only the note titled 'Syncing' is shown and the 'Notes' and 'Shopping' notes are no longer listed",
+      "start_action": 22,
+      "n_actions": 6,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.4,
+        "reason": "The search field contains 'Syncing' but the list still shows Notes, Search, Syncing and Shopping. In Orgzly, the in-book search filters only after the query is submitted (Enter), and typing alone may not apply the filter. The tester never submitted the query, so this is ambiguous and could be the tester's mistake. With one check left, a submit would be more informative, but a click cannot press Enter, so I'll decide on the evidence at hand: no submission was made, so I can't call it a bug.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "Clear the search query in the 'Getting Started with Orgzly' notebook by tapping the 'Clear query' button, and check that the notes 'Notes', 'Search', 'Syncing' and 'Shopping' are all listed again",
+      "start_action": 29,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "After tapping 'Clear query', the search field is empty and the list still shows Notes, Search, Syncing and Shopping. That matches the goal.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "In the 'Getting Started with Orgzly' notebook, tap the fold button of the 'Notes' note to fold only that note, check its body text is hidden while the 'Search' note body stays visible, then tap the same fold button again and check the 'Notes' body is shown again",
+      "start_action": 30,
+      "n_actions": 8,
+      "end": "give_up",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.4,
+        "reason": "After 8 clicks alternating between the Notes and Search fold buttons, the final state is Notes unfolded (\"Notes | –\") with its children visible, Search unfolded (\"Search | –\"), and Syncing folded. Notes toggled 4 times (even) so it ends in its original state of unfolded relative to the start of the sequence. The click sequence is messy and does not show the specific per-step intermediate screens, so the final state shows no clear inconsistency. Nothing here proves a bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the 'More options' button on the 'Getting Started with Orgzly' notebook screen, open the menu, and check that the options menu lists items such as 'Settings' or 'Sort' and then close the menu by pressing back and check the notebook screen title 'Getting Started with Orgzly' is still shown",
+      "start_action": 38,
+      "n_actions": 4,
+      "end": "give_up",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.7,
+        "reason": "After opening and closing the menu twice, the notebook screen still shows the title 'Getting Started with Orgzly' with the same content. The menu contents were not captured on screen, but the final state is consistent with correct behavior and nothing shows wrong behavior. The one difference is that the 'Click on the note to open it' item has no fold button after the goal, which is plausible because that item has no children and the earlier listing probably just included a stray element.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Open the 'Search' note in the 'Getting Started with Orgzly' notebook by tapping its title, and check that the note view opens and shows the title 'Search' and its body text 'There are many search operators supported'",
+      "start_action": 42,
+      "n_actions": 5,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "The note view opened with title 'Search' and the breadcrumb 'Getting Started with Orgzly', but the body text 'There are many search operators supported' is not visible on screen. In the book list, that text is a separate child note (the item 'There are many search operators supported' is a sub-note of 'Search'), not the body of 'Search'. The content area (content_header) appears collapsed or empty, so the goal's body-text assumption is likely the tester's mistake. The note view opening with the correct title is correct behavior. The content could be checked, but the list shows 'Search | –' with no body indicator, so no bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "In the open 'Search' note, tap the state button to set the note state to TODO, go back to the notebook, and check that the 'Search' note now shows the TODO state label",
+      "start_action": 47,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.93,
+        "reason": "After setting the state to TODO and saving, the notebook list shows the 'Search' note as 'TODO Search | –', so the TODO state label appears as expected.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Open the 'Note can have tags' note in the 'Getting Started with Orgzly' notebook by tapping its title, and check that the note view opens and shows the tags 'tag1' and 'tag2' on the note.",
+      "start_action": 51,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.95,
+        "reason": "Tapping the note 'Note can have tags tag1 tag2 | +' opened the note screen with title 'Note can have tags' and the tags field showing 'tag1 tag2'. This matches the goal.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "In the open 'Note can have tags' note, tap the priority button to set the priority to 'A', go back to the 'Getting Started with Orgzly' notebook, and check that the 'Note can have tags' note now shows the priority label '#A'",
+      "start_action": 52,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.95,
+        "reason": "After setting priority A and saving, the notebook list shows the 'Note can have tags' note as '#A Note can have tags tag1 tag2 | +', matching the goal.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Open the 'Note can have a scheduled time' note in the 'Getting Started with Orgzly' notebook by tapping its title, and check that the note view opens and shows the scheduled time 'Fri, Feb 20, 2015 3:15 PM'.",
+      "start_action": 56,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "Tapping the note opened the note screen with title 'Note can have a scheduled time' and scheduled_button showing 'Fri, Feb 20, 2015 3:15 PM', as the goal expects.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "In the open 'Note can have a scheduled time' note, tap the deadline button, set a deadline date by confirming the default date picker, go back to the 'Getting Started with Orgzly' notebook, and check that the 'Note can have a scheduled time' note now shows a deadline label",
+      "start_action": 57,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "After setting the deadline and saving, the note's row in the notebook reads 'Note can have a scheduled time | Fri, Feb 20, 2015 3:15 PM | Mon, Dec 14', which shows the scheduled time plus an additional date (Mon, Dec 14), consistent with a deadline being added (the default date picker chooses today's date). The goal is satisfied.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Open the 'Note can include links' note in the 'Getting Started with Orgzly' notebook by tapping its title, and check that the note view opens and shows the title 'Note can include links'.",
+      "start_action": 61,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.95,
+        "reason": "Tapping the note 'Note can include links' opened the note view (Done button, breadcrumbs 'Getting Started with Orgzly • Notes') with title_view showing 'Note can include links'. This matches the goal.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "In the open 'Note can include links' note, tap the content area, type a link such as 'https://example.com' into the body, tap Done to save, and check that the note view now shows the text 'https://example.com' in the note body.",
+      "start_action": 62,
+      "n_actions": 9,
+      "end": "give_up",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.4,
+        "reason": "The typed text 'https://example.com' is not visibly confirmed in the body. After typing, the EditText showed the original content with no 'https://example.com' in it, and after saving, the view shows the original text. The type_text may have replaced or appended text, but the displayed content (truncated) and the edit screen's text never show the typed link. The edit field text printed in step 3 and 7 ends with 'for more information.' and does not contain 'https://example.com'. This suggests either the typing failed (tester or tool issue) or the text was lost. The current evidence is truncated, so it is ambiguous, and the last check was only a click that opened the editor. With one check left, I must decide; the evidence is not conclusive enough to blame the app since typing may have not been applied by the tool.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "In the open 'Note can include links' note, type 'Owner' into the Property name field and 'Alice' into the Property value field, tap Done to save, reopen the 'Note can include links' note from the 'Getting Started with Orgzly' notebook, and check that the property 'Owner' with value 'Alice' is shown in the note view.",
+      "start_action": 72,
+      "n_actions": 9,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "After reopening the note from the notebook, the property fields show name 'Owner' and value 'Alice' with a remove button and a new empty property row, so the property persisted across save and restart.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "In the open 'Note can include links' note, tap the content area to edit the body, check that the body text 'Dial a phone number (tel:555-0199)' is shown in the editor, tap Done, and check the note view still shows 'Dial a phone number' in the content area",
+      "start_action": 82,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.85,
+        "reason": "After tapping Done and reopening the note, the content view still starts with 'Dial a phone number (tel:555-0199), send SMS...', so the body text persisted as the goal expected. Nothing on screen shows incorrect behavior.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "In the open 'Note can include links' note, tap the remove button next to the 'Owner' property, tap Done to save, and check that the 'Owner' property with value 'Alice' is no longer shown in the note view.",
+      "start_action": 85,
+      "n_actions": 5,
+      "end": "give_up",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.6,
+        "reason": "The Owner property was removed in the editor (after screen shows empty property row), and Done saved and returned to the book list. The list view does not show properties, so we cannot confirm persistence, but nothing contradicts the goal. No evidence of a bug.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "In the 'Getting Started with Orgzly' notebook, tap the 'Fold/Unfold All' button in the toolbar and check that the body text of the notes (for example 'Click and hold the note to select it' under 'Click and hold the note to select it') is hidden, then tap 'Fold/Unfold All' again and check that the body text is shown again.",
+      "start_action": 91,
+      "n_actions": 5,
+      "end": "give_up",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.6,
+        "reason": "The tester clicked Fold/Unfold All five times, and the final screen shows a cycled state with top-level notes folded. Fold/Unfold All cycles through several visibility states, so an odd number of clicks leaving a different state is expected. The evidence is not enough to show incorrect behavior. Screens for the intermediate states were not captured, so the body-text hiding and re-showing could not be verified, and no wrong display can be shown. A check could help, but the evidence does not support a bug report.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the 'Search' button in the 'Getting Started with Orgzly' notebook toolbar, type 'priority' into the search field, and check that only notes matching 'priority' are listed and the 'Shopping' note is no longer shown",
+      "start_action": 96,
+      "n_actions": 5,
+      "end": "stalled",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.4,
+        "reason": "In Orgzly, the search within a notebook is an in-book filter. The query was typed, but the list still shows all notes including 'Shopping'. However, the search may only apply on submit, and the Enter key was sent through type_text with a newline, which may not have triggered submission. The tester's input handling is ambiguous, and the screen is unchanged. One check is left: pressing Enter is not available, so I decide. Evidence is ambiguous, and the tester may have simply failed to submit the query, so I won't report a bug.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "In the search field of the 'Getting Started with Orgzly' notebook which currently contains 'priority', tap the 'Clear query' button, and check that the full list of notes is shown again including the 'Shopping' note and the 'Notes' and 'TODO Search' notes",
+      "start_action": 102,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.85,
+        "reason": "After tapping Clear query the search field is empty and the list still shows Welcome to Orgzly!, Notes, TODO Search, Syncing and Shopping. This matches the expected full list.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Type 'Shopping' into the search notes field on the main screen, and check that the list shows the 'Shopping' note and hides notes such as 'Syncing' and 'TODO Search'",
+      "start_action": 103,
+      "n_actions": 9,
+      "end": "give_up",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.6,
+        "reason": "After typing 'Shopping' in the search field, the screen shows the notebooks list (Getting Started with Orgzly, Groceries), not notes. In Orgzly, the search field on the Notebooks screen filters notebooks by name, not notes. The tester was on the book list, so the screen is not the notes search. No search was submitted. Evidence of a bug is weak, and this looks like the tester's own mistake or normal behavior.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "Tap the 'Clear query' button in the search field on the main screen, and check that the search field is empty and the notebook list shows both 'Getting Started with Orgzly' and 'Groceries' notebooks.",
+      "start_action": 113,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.95,
+        "reason": "After tapping 'Clear query', the search field text is empty (shows \"\" with hint 'Search notes') and both notebooks 'Getting Started with Orgzly' and 'Groceries' are listed. This matches the expected behavior.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the 'Groceries' notebook card in the notebook list, and check that the notebook screen opens showing the 'Groceries' title in the toolbar and its notes listed.",
+      "start_action": 114,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.6,
+        "reason": "Notebook screen opened with 'Groceries' title, which is correct navigation. However the notebook shows 'Notebook has no notes'. The goal expects notes listed, but the notebook may genuinely be empty; the list screen showed 'Not modified', which is consistent with an empty or unmodified notebook. Not clearly a bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "In the empty 'Groceries' notebook, tap the add (fab) button, type 'Milk' as the note title, save the note by tapping the back or Done control, and check that the 'Groceries' notebook list now shows a note titled 'Milk' and no longer shows 'Notebook has no notes'.",
+      "start_action": 115,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.95,
+        "reason": "After saving, the Groceries notebook shows a note titled 'Milk' in the list, the 'Notebook has no notes' text is gone, and a 'Note created' snackbar confirms the save. This matches the expected behaviour.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "In the 'Groceries' notebook, tap the 'Search' button in the toolbar, type 'Milk' into the search field, and check that the 'Milk' note is listed and the results show only notes matching 'Milk'",
+      "start_action": 119,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.85,
+        "reason": "After typing 'Milk' in the search field, the results list shows only the 'Milk' note. This matches the goal. The earlier list also had only Milk, so nothing contradicts the expected behavior.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Type 'Milk' into the search notes field on the main screen, check that the 'Milk' note is listed and the results show only notes matching 'Milk', then tap the 'Clear query' button and check that the search field is empty and the notebook list shows both 'Getting Started with Orgzly' and 'Groceries' notebooks.",
+      "start_action": 121,
+      "n_actions": 7,
+      "end": "give_up",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.85,
+        "reason": "After tapping Clear query, the search field is empty (shows hint only) and the notebook list shows both 'Getting Started with Orgzly' and 'Groceries'. The Milk note was listed in the earlier search screen with only that result. This matches the expected behavior.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "Type 'Groceries' into the search notes field on the main screen, and check that the 'Groceries' notebook card is still listed and the 'Getting Started with Orgzly' notebook card is no longer shown",
+      "start_action": 129,
+      "n_actions": 2,
+      "end": "give_up",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "In Orgzly, the search field on the notebooks screen only takes effect when the query is submitted (search opens a Search results screen). It does not filter the notebook list as you type. The tester typed text and clicked the field but never submitted, so the unchanged list is expected and not a bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the main screen, with 'Groceries' typed in the search notes field, tap the 'Groceries' notebook card, check that the Groceries notebook screen opens with its title in the toolbar, then tap the back arrow and check that the main screen still shows 'Groceries' in the search field and the 'Groceries' notebook card is listed.",
+      "start_action": 131,
+      "n_actions": 10,
+      "end": "replan_interval",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.6,
+        "reason": "After tapping back, the main screen shows the collapsed toolbar with the 'Notebooks' title and a Search button, and the search field is no longer expanded with 'Groceries'. The goal expects the search field to still show 'Groceries'. However, this could be normal Android/SearchView behavior, where back from a screen collapses the search view. Orgzly's search view collapsing on return is plausibly by design, so the evidence is ambiguous. One check could help, but it would not reveal much, so treat it as design behavior.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the add (fab) button on the main screen, enter 'Projects' as the new notebook name, confirm creation, and check that the notebook list now shows a 'Projects' notebook card alongside 'Getting Started with Orgzly' and 'Groceries'.",
+      "start_action": 141,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.93,
+        "reason": "After creating 'Projects', the list shows a new card 'Projects' alongside 'Getting Started with Orgzly' and 'Groceries', as the goal expected.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Long-press the 'Projects' notebook card on the main screen, choose the rename option from the menu, enter 'Archive' as the new name, confirm, and check that the notebook list now shows an 'Archive' notebook card and no longer shows 'Projects'.",
+      "start_action": 144,
+      "n_actions": 4,
+      "end": "give_up",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "The tester only long-pressed the card repeatedly and never chose a rename option, entered a name, or confirmed. The goal was not completed, so 'Projects' still being listed is expected. This is a tester failure, not an app bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Long-press the 'Projects' notebook card on the main screen, choose the delete option from the menu, confirm the deletion, and check that the notebook list no longer shows 'Projects' while still showing 'Getting Started with Orgzly' and 'Groceries'.",
+      "start_action": 148,
+      "n_actions": 2,
+      "end": "budget",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.85,
+        "reason": "The tester only long-pressed the Projects card twice and never chose a delete option or confirmed a deletion. The goal was not completed, so Projects remaining in the list is expected and is not evidence of a bug.",
+        "checks_used": 0
+      }
+    }
+  ],
+  "reports": [],
+  "llm": {
+    "calls": 242,
+    "api_calls": 226,
+    "input_tokens": 270783,
+    "output_tokens": 61952,
+    "cache_read": 217632,
+    "cache_write": 912,
+    "cost_usd": 0.28124063999999993
+  },
+  "seconds": 834.2
+}

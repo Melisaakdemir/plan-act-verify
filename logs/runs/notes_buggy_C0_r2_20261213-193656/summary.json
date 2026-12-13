@@ -1,0 +1,21 @@
+{
+  "run_id": "notes_buggy_C0_r2_20261213-193656",
+  "config": "C0",
+  "app": "notes",
+  "build": "buggy",
+  "run": 2,
+  "budget": 150,
+  "date": "20261213-193656",
+  "exp": {
+    "kind": "monkey"
+  },
+  "actions": 150,
+  "activities": [
+    "org.fossify.notes.activities.MainActivity"
+  ],
+  "crashes": [],
+  "first_crash_at": null,
+  "reports": [],
+  "llm": null,
+  "seconds": 16.5
+}

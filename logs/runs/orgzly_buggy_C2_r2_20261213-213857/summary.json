@@ -1,0 +1,278 @@
+{
+  "run_id": "orgzly_buggy_C2_r2_20261213-213857",
+  "config": "C2",
+  "app": "orgzly",
+  "build": "buggy",
+  "run": 2,
+  "budget": 150,
+  "date": "20261213-213857",
+  "exp": {
+    "kind": "agent",
+    "verifier": false
+  },
+  "llm_mode": "real",
+  "small_model": "claude-haiku-5-5",
+  "verifier_model": "claude-haiku-5-5",
+  "actions": 150,
+  "activities": [
+    ".android.ui.main.MainActivity",
+    ".android.ui.settings.SettingsActivity"
+  ],
+  "crashes": [],
+  "first_crash_at": null,
+  "goals": [
+    {
+      "goal": "Open the 'Getting Started with Orgzly' notebook from the Notebooks list and check that the notebook screen shows its title and a list of notes",
+      "start_action": 0,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the Search button, type 'Getting Started' into the search field, submit the search, and check that the results list shows notes whose titles contain 'Getting Started'.",
+      "start_action": 1,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "From the current search results for 'Getting Started', tap the note 'Note can have a scheduled time' and check that the note detail screen opens and shows its title 'Note can have a scheduled time'.",
+      "start_action": 3,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "On the note 'Note can have a scheduled time', tap the scheduled remove button (x next to 'Fri, Feb 20, 2015 3:15 PM') and check that the scheduled time is cleared and no longer shows the date 'Fri, Feb 20, 2015 3:15 PM'.",
+      "start_action": 4,
+      "n_actions": 5,
+      "end": "give_up",
+      "verdict": null
+    },
+    {
+      "goal": "On the note 'Note can have a scheduled time', tap the Tags field, type 'testtag', confirm the tag entry, go back to the notebook 'Getting Started with Orgzly' notes list, reopen the note, and check that the tag 'testtag' is shown in the metadata header.",
+      "start_action": 9,
+      "n_actions": 6,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "On the note 'Note can have a scheduled time', tap the priority field, set the priority to 'A', confirm it, and check that the priority field now shows 'A'.",
+      "start_action": 15,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "On the note 'Note can have a scheduled time', tap the state field (the TextView with id state_button), choose a state from the list such as 'DONE' or 'TODO', confirm, and check that the state field now shows the chosen state.",
+      "start_action": 17,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "On the note 'Note can have a scheduled time', tap the closed remove button (x next to 'Sun, Dec 13 9:40 PM', id closed_remove), and check that the closed time field no longer shows 'Sun, Dec 13 9:40 PM'.",
+      "start_action": 19,
+      "n_actions": 6,
+      "end": "looping",
+      "verdict": null
+    },
+    {
+      "goal": "On the note 'Note can have a scheduled time', type 'owner' into the Property name field and 'alice' into the Property value field, confirm or save the property, and check that the note now shows a property entry with name 'owner' and value 'alice'.",
+      "start_action": 25,
+      "n_actions": 9,
+      "end": "looping",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Fold/Unfold All' button in the notebook toolbar and check that the sub-notes (such as 'Sub-note inherits the tags tag3') are hidden or collapsed, then tap it again and check that they are shown again.",
+      "start_action": 34,
+      "n_actions": 5,
+      "end": "give_up",
+      "verdict": null
+    },
+    {
+      "goal": "On the 'Getting Started with Orgzly' notebook, tap the fold button of the 'Syncing' heading to expand it, and check that its sub-notes become visible; then tap the same fold button again and check that those sub-notes are hidden again.",
+      "start_action": 39,
+      "n_actions": 6,
+      "end": "looping",
+      "verdict": null
+    },
+    {
+      "goal": "On the 'Getting Started with Orgzly' notebook, tap the fold button of the 'Search' heading (id item_head_fold_button, the one under the 'Search | +' row) to expand it, and check that its sub-notes become visible; then tap the same fold button again and check that those sub-notes are hidden again.",
+      "start_action": 45,
+      "n_actions": 6,
+      "end": "looping",
+      "verdict": null
+    },
+    {
+      "goal": "On the 'Getting Started with Orgzly' notebook, tap the fold button of the 'Notes | +' heading (id item_head_fold_button, the one under the 'Notes | +' row) to collapse it, and check that its sub-notes are hidden; then tap the same fold button again and check that the sub-notes are visible again.",
+      "start_action": 51,
+      "n_actions": 5,
+      "end": "give_up",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the floating action button (fab) on the 'Getting Started with Orgzly' notebook to create a new note titled 'Shopping list', save it, go back to the notebook, and check that a note titled 'Shopping list' is listed in the notebook.",
+      "start_action": 56,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'More options' button (overflow menu) in the 'Getting Started with Orgzly' notebook toolbar, open the sort or view options that appear, choose a different sort order if available, and check that the note list order visibly changes or the chosen option is shown as selected.",
+      "start_action": 59,
+      "n_actions": 7,
+      "end": "give_up",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'More options' button in the notebook toolbar, open 'Settings', change a visible settings option, go back to the notebook, and check that the notebook screen still shows the title 'Getting Started with Orgzly'.",
+      "start_action": 66,
+      "n_actions": 6,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the Search button, type 'Shopping list' into the search field, submit the search, and check that the results list shows the note titled 'Shopping list'.",
+      "start_action": 72,
+      "n_actions": 7,
+      "end": "looping",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Shopping list' note in the notebook list to open it, change its title to 'Shopping list v2', go back to the notebook, and check that the list now shows a note titled 'Shopping list v2' and no longer shows 'Shopping list' as a separate title.",
+      "start_action": 79,
+      "n_actions": 10,
+      "end": "replan_interval",
+      "verdict": null
+    },
+    {
+      "goal": "Long-press the 'Shopping list' note in the 'Getting Started with Orgzly' notebook list to open its context menu, choose the delete option and confirm, then check that no note titled 'Shopping list' is listed in the notebook any more.",
+      "start_action": 89,
+      "n_actions": 5,
+      "end": "looping",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the Search button on the 'Getting Started with Orgzly' notebook, type 'Syncing' into the search field, submit the search, and check that the results list shows the note titled 'Syncing' and no unrelated notes such as 'Shopping list'.",
+      "start_action": 94,
+      "n_actions": 4,
+      "end": "give_up",
+      "verdict": null
+    },
+    {
+      "goal": "In the notebook search field (currently showing 'Syncing'), clear the query using the 'Clear query' button, type 'Checkbox' into the search field, submit the search, and check that the results list shows the note 'Checkbox list is available' and does not show the note 'Shopping list'.",
+      "start_action": 98,
+      "n_actions": 4,
+      "end": "give_up",
+      "verdict": null
+    },
+    {
+      "goal": "From the current search results for 'Checkbox', tap the note 'Checkbox list is available' to open it, and check that the opened note shows its checkbox list items (lines with checkbox markers) and that its title 'Checkbox list is available' is displayed at the top.",
+      "start_action": 102,
+      "n_actions": 7,
+      "end": "give_up",
+      "verdict": null
+    },
+    {
+      "goal": "Clear the current search query using the 'Clear query' button, then tap the 'Fold/Unfold All' button in the notebook toolbar and check that the sub-note entries under the top-level headings (such as 'Notes' and 'Syncing') are hidden or collapsed; then tap the button again and check that the sub-notes become visible again.",
+      "start_action": 109,
+      "n_actions": 8,
+      "end": "looping",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the navigation (up or back) button in the top-left of the 'Getting Started with Orgzly' notebook toolbar to leave the notebook, and check that the list of notebooks is shown and includes an entry titled 'Getting Started with Orgzly'.",
+      "start_action": 117,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the floating action button (fab) on the Notebooks list screen to create a new notebook titled 'Work Tasks', save it, and check that a notebook titled 'Work Tasks' is listed in the notebooks list.",
+      "start_action": 119,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "Tap the 'Work Tasks' notebook card in the Notebooks list to open it, tap the floating action button (fab) to create a new note titled 'Project Plan', save it, go back to the notebook, and check that a note titled 'Project Plan' is listed in the 'Work Tasks' notebook.",
+      "start_action": 122,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "On the 'Work Tasks' notebook, tap the 'New below' button in the 'Note created' snackbar, type the title 'Project Review' into the new note, save it, go back to the notebook, and check that both 'Project Plan' and 'Project Review' are listed in the 'Work Tasks' notebook.",
+      "start_action": 126,
+      "n_actions": 5,
+      "end": "goal_done",
+      "verdict": null
+    },
+    {
+      "goal": "On the 'Work Tasks' notebook, tap the 'Fold/Unfold All' button in the toolbar and check that the notes 'Project Plan' and 'Project Review' under the heading are hidden or collapsed; then tap the button again and check that the sub-notes become visible again.",
+      "start_action": 131,
+      "n_actions": 5,
+      "end": "looping",
+      "verdict": null
+    },
+    {
+      "goal": "On the 'Work Tasks' notebook, tap the Search button, type 'Project Review' into the search field, submit the search, and check that the results list shows the note 'Project Review' and does not show the note 'Project Plan'.",
+      "start_action": 136,
+      "n_actions": 4,
+      "end": "give_up",
+      "verdict": null
+    },
+    {
+      "goal": "Clear the search query using the 'Clear query' button, tap the 'Project Review' note in the 'Work Tasks' notebook to open it, change its title to 'Project Final', go back to the notebook, and check that the list shows a note titled 'Project Final' and no longer shows 'Project Review'.",
+      "start_action": 140,
+      "n_actions": 8,
+      "end": "looping",
+      "verdict": null
+    },
+    {
+      "goal": "Long-press the 'Project Plan' note in the 'Work Tasks' notebook to select it, tap the 'Done' button in the toolbar to mark it as done, and check that the 'Project Plan' note now shows as completed (its title is struck through or its state marker changes) while 'Project Review' stays unchanged.",
+      "start_action": 148,
+      "n_actions": 2,
+      "end": "budget",
+      "verdict": null
+    }
+  ],
+  "reports": [
+    {
+      "bug_type": "other",
+      "description": "Searching for 'Checkbox' did not filter the list to search results. The notebook list was still shown, and tapping the note 'Checkbox list is available' (elements 46-48) three times did not open it.",
+      "evidence": "Searching for 'Checkbox' did not filter the list to search results. The notebook list was still shown, and tapping the note 'Checkbox list is available' (elements 46-48) three times did not open it.",
+      "confidence": 1.0,
+      "goal": "From the current search results for 'Checkbox', tap the note 'Checkbox list is available' to open it, and check that the opened note shows its checkbox list items (lines with checkbox markers) and that its title 'Checkbox list is available' is displayed at the top.",
+      "action_index": 109,
+      "reporter": "executor",
+      "extra": {
+        "activity": ".android.ui.main.MainActivity"
+      }
+    },
+    {
+      "bug_type": "wrong_logic",
+      "description": "Searching for 'Project Review' in the 'Work Tasks' notebook still displays the note 'Project Plan' in the results list alongside 'Project Review'. Submitting the query did not filter the notes, and the screen stayed the same after repeated submits.",
+      "evidence": "Searching for 'Project Review' in the 'Work Tasks' notebook still displays the note 'Project Plan' in the results list alongside 'Project Review'. Submitting the query did not filter the notes, and the screen stayed the same after repeated submits.",
+      "confidence": 1.0,
+      "goal": "On the 'Work Tasks' notebook, tap the Search button, type 'Project Review' into the search field, submit the search, and check that the results list shows the note 'Project Review' and does not show the note 'Project Plan'.",
+      "action_index": 140,
+      "reporter": "executor",
+      "extra": {
+        "activity": ".android.ui.main.MainActivity"
+      }
+    }
+  ],
+  "llm": {
+    "calls": 201,
+    "api_calls": 201,
+    "input_tokens": 231125,
+    "output_tokens": 61273,
+    "cache_read": 185639,
+    "cache_write": 995,
+    "cost_usd": 0.05572976499999999
+  },
+  "seconds": 792.3
+}

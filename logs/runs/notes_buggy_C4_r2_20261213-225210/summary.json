@@ -1,0 +1,441 @@
+{
+  "run_id": "notes_buggy_C4_r2_20261213-225210",
+  "config": "C4",
+  "app": "notes",
+  "build": "buggy",
+  "run": 2,
+  "budget": 150,
+  "date": "20261213-225210",
+  "exp": {
+    "kind": "agent",
+    "verifier": true,
+    "verifier_model": "large"
+  },
+  "llm_mode": "real",
+  "small_model": "claude-haiku-5-5",
+  "verifier_model": "claude-sonnet-5-5",
+  "actions": 150,
+  "activities": [
+    "org.fossify.notes.activities.MainActivity",
+    "org.fossify.notes.activities.SettingsActivity"
+  ],
+  "crashes": [],
+  "first_crash_at": null,
+  "goals": [
+    {
+      "goal": "Create a new note with the text 'Groceries', go back to the notes list, and check that a note containing 'Groceries' is listed",
+      "start_action": 0,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "The note text 'Groceries' is shown in the editor after going back, so it appears saved. Fossify Notes has a single-screen layout where the note is shown in the main activity; there is no separate list unless multiple notes exist. This looks consistent with correct behavior.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the Search button, type 'Groceries' in the search field, and check that the matching note is shown in the results while non-matching notes are hidden",
+      "start_action": 3,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.7,
+        "reason": "In Fossify Notes, search highlights matches within the current note's text and offers Previous/Next navigation; it does not filter a list of notes. The search field shows 'Groceries' and the search bar controls appeared, so the UI behaved as designed. Nothing on screen indicates wrong behavior.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Open the existing 'Groceries' note, append the text ' milk' to its content, go back to the notes list, reopen the note, and check that the content now contains 'Groceries milk'",
+      "start_action": 5,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "The final screen shows the note's EditText with 'Groceries milk', which matches the expected content after appending. The tester's steps were a bit odd, but the persisted content is correct.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the 'More options' button in the notes list, choose the sort option to sort notes by title, and check that the notes are listed in alphabetical order",
+      "start_action": 8,
+      "n_actions": 5,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.75,
+        "reason": "The More options menu opened and lists Share, Create shortcut, Lock note, Open file, Export as file, Print, Delete note, Settings, About. There is no sort option, but the app shows a single note with no notes list, and the sort option in Fossify Notes is only shown when multiple notes exist or in specific contexts. The missing sort option is therefore likely a design choice and not a bug.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "Tap the Settings option in the menu, toggle a setting in the Settings screen that is currently unchecked, go back, reopen Settings, and check that the toggle is still in the changed state",
+      "start_action": 14,
+      "n_actions": 4,
+      "end": "stalled",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.6,
+        "reason": "The screen text does not show toggle states, so I cannot tell whether the toggles persisted after reopening Settings. The tester also clicked three settings rather than one, and I never saw the reopened Settings screen. There is no evidence of wrong behaviour.",
+        "checks_used": 2
+      }
+    },
+    {
+      "goal": "Open the 'Groceries' note, tap Lock note in the more options menu, set a PIN or confirm the lock if prompted, go back to the notes list, and check that the note shows a lock indicator",
+      "start_action": 20,
+      "n_actions": 10,
+      "end": "replan_interval",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "The tester is mid-flow: it entered 1234, confirmed, and is now on the Repeat PIN step with '**' entered (1,2). The goal is unfinished, not a bug. The lock indicator has not been checked yet. The app is behaving normally.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Cancel the PIN dialog if it is still open, create a new note with the text 'Trash me', go back to the notes list, delete that note using the delete option, and check that no note containing 'Trash me' is listed anymore",
+      "start_action": 30,
+      "n_actions": 9,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.6,
+        "reason": "After deleting the 'Trash me' note and confirming Delete, the app shows the remaining note 'Groceries milk' and no 'Trash me' text anywhere. This is consistent with correct deletion. The notes_counter shows '2', which could be stale, but it may be a page indicator or the count of notes, which is ambiguous. I can't tell if it's wrong without more info.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the 'Create a new note' button, type 'Counter test' in the note text field, go back to the notes list, and check that the notes counter now shows '3'",
+      "start_action": 39,
+      "n_actions": 7,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.6,
+        "reason": "The Open note dialog lists two notes: 'Counter test' and 'General note'. Together with the earlier state, there are now 2 notes, not 3. The goal's expectation of '3' assumed the counter started at 2 and increased by one. The counter showed '2' before and still shows '2' after. The 'Counter test' note was created, but the list contains only 2 notes. So either the counter was already 2 with one note being the pre-existing 'Groceries milk' note (a General note), and the new note makes 2, which would be correct. The initial counter of '2' was thus likely stale or wrong, since only one note existed before. Evidence is ambiguous, but the dialog shows just 2 notes and the counter shows 2, which is consistent. The initial '2' could have been the bug, but the tester's expectation of 3 is not supported.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "Cancel the 'Open note' dialog if it is still open, tap the new note button (the floating plus button), type 'Hello planner' in the note text field, go back to the notes list, and check that a note containing 'Hello planner' is listed",
+      "start_action": 47,
+      "n_actions": 6,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "The Open note dialog now lists a note titled 'Hello planner' alongside the other notes, so the note was created and persisted. The tester named the note 'Hello planner' via the name field and the new note was created as a checklist-like view, but that is the tester's own path. The goal's check, a note containing 'Hello planner' listed, is satisfied.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "Cancel the 'Open note' dialog if it is still open, open the 'Hello planner' note, append the text ' again' to its content, go back to the notes list, and check that the list entry now contains 'Hello planner again'",
+      "start_action": 54,
+      "n_actions": 4,
+      "end": "stalled",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "The tester never appended ' again' or went to a notes list. The final screen shows the 'Hello planner' note as an empty checklist, and the actions do not show any text entry. The goal is unfinished, which is a tester failure rather than an app bug. The evidence does not show any wrong app behavior.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Switch to the checklist tab via the 'Add new checklist items' option, tap the checklist floating plus button, type 'Buy eggs' as the checklist item, go back, and check that the checklist shows an item containing 'Buy eggs' and the empty placeholder 'The checklist is empty' is no longer displayed",
+      "start_action": 58,
+      "n_actions": 7,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.95,
+        "reason": "After the steps, the checklist shows items 'Groceries' and 'Buy eggs', and the placeholder 'The checklist is empty' is no longer displayed. This matches the goal.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the checkbox next to the 'Buy eggs' checklist item, and check that its checkbox is now checked and the item appears struck through or moved as completed",
+      "start_action": 65,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "bug",
+        "bug_type": "wrong_display",
+        "confidence": 0.6,
+        "reason": "After tapping the checkbox, 'Buy eggs' is shown with a checked checkbox, but a header 'checked items' appeared reading '2 checked items' while only one item (Buy eggs) was checked. Groceries remains unchecked. Count is wrong: should be 1. However, the second action clicked the header, which may have expanded the list; the count still shows 2 with only one checked item visible. This looks like a wrong_display bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the '2 checked items' entry on the checklist tab, expand it, and check that the checked items are listed below it, including 'Buy eggs' with its checkbox checked",
+      "start_action": 67,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "The tester clicked the header twice, which toggles expand then collapse, so the final state matching the initial one is expected. The screen BEFORE already showed 'Buy eggs' checked and listed, so the list may have been expanded initially; two clicks would return it to expanded. 'Buy eggs' is visible and checked. Nothing indicates a bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the checked checkbox next to the 'Buy eggs' checklist item to uncheck it, and check that its checkbox is now unchecked and the '2 checked items' entry count decreases to '1 checked item'",
+      "start_action": 69,
+      "n_actions": 7,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.4,
+        "reason": "After tapping the checked 'Buy eggs' checkbox, it is now unchecked. The '2 checked items' entry is gone because no items are checked any more. The state persisted after restart. The 'Groceries' item is unchecked and the checkbox state is consistent. Expected behavior: the checked items section disappears when there are zero checked items, so the '1 checked item' expectation was wrong, since the initial state was likely 'Buy eggs' plus another item. Before, the list showed only 'Buy eggs' under the checked header, even though the header said 2 checked items, which is a possible inconsistency in the earlier state. After unchecking, no header remains, which is consistent with 0 checked items. The header count being 2 with one visible item may be because the section was collapsed, but the visible item list doesn't conflict with the final state. Ambiguous, but nothing on screen clearly shows wrong behavior.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "Long-press the 'Buy eggs' checklist item, choose the delete option if offered, confirm, and check that no checklist item containing 'Buy eggs' is listed anymore while the 'Groceries' item remains",
+      "start_action": 77,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "After long-pressing 'Buy eggs' and tapping Delete, the checklist no longer contains 'Buy eggs' and 'Groceries' remains, as the goal expected.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the checklist floating plus button on the checklist tab, type 'Buy milk' as the checklist item, go back, and check that the checklist list shows an item containing 'Buy milk' alongside the existing 'Groceries' checklist",
+      "start_action": 79,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "After adding the item via the dialog and confirming with OK, the checklist shows both 'Groceries' and 'Buy milk' as unchecked items. This matches the expected behavior.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Open the 'General note' entry, type 'Trash test' into its content field, go back to the notes list, and check that the 'General note' entry now shows the text 'Trash test' in the list",
+      "start_action": 82,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.6,
+        "reason": "The AFTER screen shows the General note's text field containing 'Trash test' (EditText id=text_note_view), so the typed content was kept. Fossify Notes shows tabs with the note content inside the note view, not as a list preview. The tester's odd actions (typing into a checklist-like element) do not demonstrate an app fault. Nothing on screen shows wrong behavior.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the 'Search' button, type 'Hello' in the search field, and check that only the 'Hello planner' note is listed while 'Counter test' and 'General note' are not shown",
+      "start_action": 86,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.7,
+        "reason": "In Fossify Notes, the search field searches within the current note's text, not the list of notes. The tab titles (Counter test, General note, Hello planner) are tabs, and they stay visible while searching. The screen shows only the search being applied in the open note ('Trash test'). The goal's expectation of filtering the note list does not match app design, so this is not a clear bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Clear the search field using the Close button, and check that the notes list shows all notes again including 'Counter test', 'General note', and 'Hello planner'",
+      "start_action": 89,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "After clicking Close, the search bar was dismissed and the tabs list shows 'Counter test', 'General note' and 'Hello planner', which matches the goal. The BEFORE screen already showed the same three titles, so there is no evidence of wrong behaviour. The counter '2' is unchanged and is ambiguous, but it is not clearly a bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the More options menu on the notes list, choose the option to sort notes by title, and check that the notes list entries are displayed in alphabetical order starting with 'Counter test', then 'General note', then 'Hello planner'",
+      "start_action": 90,
+      "n_actions": 6,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "The tester opened the More options menu and pressed back each time without ever choosing a sort option. The goal was not completed, which is a tester mistake rather than an app bug. The tab order already shows Counter test, General note, Hello planner, and nothing on screen contradicts correct behavior.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the More options menu on the notes list, open Settings, toggle an option that changes the notes list display (such as the show notes count or the list view option), go back to the notes list, and check that the change is reflected on screen (for example the notes counter appears or disappears)",
+      "start_action": 96,
+      "n_actions": 9,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.6,
+        "reason": "The tester toggled 'Show word count', which affects the note editor and not the notes list counter. After toggling, the tester never returned to the main screen with a visible result, so nothing shows the change was not reflected. The evidence is inconclusive and does not show a bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the 'Move checked items to the bottom' toggle in Settings so it becomes checked, go back to the main screen, open the checklist tab, and check that checked items such as 'Buy eggs' are now displayed below the unchecked items",
+      "start_action": 105,
+      "n_actions": 6,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "The evidence does not show the toggle state or the checklist screen. The tester's action trace is erratic and never reached the checklist tab, so the goal is unfinished. Nothing on screen demonstrates incorrect app behaviour.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the 'Show word count' option in Settings so its toggle changes state, go back to the notes list, open a note, and check that the word count is displayed or hidden accordingly",
+      "start_action": 111,
+      "n_actions": 5,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.3,
+        "reason": "The evidence is insufficient. The toggle state is not visible in the screen text, and the note on screen shows no word count text. The tester also never reliably toggled the setting: the click and long_click were both on the same element, so the state is unknown. There is no clear proof of wrong behaviour.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "Long-press the 'Counter test' note in the notes list, choose the delete option, confirm if asked, and check that 'Counter test' is no longer listed while 'General note' and 'Hello planner' remain",
+      "start_action": 117,
+      "n_actions": 4,
+      "end": "stalled",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.55,
+        "reason": "In Fossify Notes the top tabs are note names, and the tester's long-press/click steps only switched tabs. After restart, the tab strip shows 'Counter test' and 'General note', but 'Hello planner' is missing. No delete or confirmation was observed, and the tab bar shows 'Counter test' as the selected tab (not clickable). So 'Counter test' was not deleted. 'Hello planner' disappearing is unexplained, but the screen evidence is ambiguous: the tab strip may be scrolled or truncated, and no delete flow was performed. The tester did not complete the goal, so this is the tester's own mistake rather than an app bug.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "Tap the 'Create a new note' floating button, type 'Shopping list' as the note title and content, go back to the notes list, and check that a 'Shopping list' entry is listed alongside 'Counter test' and 'General note'",
+      "start_action": 122,
+      "n_actions": 8,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.4,
+        "reason": "The tab strip now shows 'Hello planner' and 'Shopping list', while the earlier screen showed 'Counter test' and 'General note'. The tester's flow involved a dialog (OK, then 'Open note' and Cancel), which suggests the title was typed into a dialog and the tab names may have changed through renaming or opening a different note. The evidence is ambiguous: tabs may be scrolled or reordered, and 'Hello planner' is a name that never appeared in the evidence. It is unclear whether notes were lost or renamed. One check is left, but the screen is unchanged after scrolling. The notes could simply be off-screen because the tab bar is horizontally scrollable, and 'Counter test' and 'General note' could still exist. There is no clear proof of a bug, so I will not report one.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "Long-press the 'Shopping list' note in the notes list, choose the delete option, confirm if asked, and check that 'Shopping list' is no longer listed while 'Hello planner' remains",
+      "start_action": 131,
+      "n_actions": 4,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "The tester never reached a delete option; long-press had no visible effect and the screen is unchanged. The 'Shopping list' element is not clickable (likely the tab title, not a list item), so this looks like a tester mistake rather than an app bug. Checking further with a click on the 'Hello planner' tab is not needed; evidence doesn't show wrong behavior.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the 'Hello planner' note in the notes list, type 'Edited planner' into its content field, go back to the notes list, and check that the 'Hello planner' entry now shows the text 'Edited planner' in the list",
+      "start_action": 135,
+      "n_actions": 4,
+      "end": "stalled",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "The tester never typed 'Edited planner' into any content field. The actions were only clicks, a scroll and a long click on tab titles. The goal was not completed, so the final screen shows nothing wrong. The tabs in Fossify Notes are note titles, not list entries showing content, so the screen does not contradict expected behaviour.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the checkbox next to the 'Buy milk' checklist item on the checklist tab to check it, and check that its checkbox is now checked and the item is shown as completed (for example moved under a checked items entry or showing a checked-items count of 1)",
+      "start_action": 139,
+      "n_actions": 4,
+      "end": "give_up",
+      "verdict": {
+        "decision": "bug",
+        "bug_type": "data_loss",
+        "confidence": 0.6,
+        "reason": "Before the goal, the Shopping list checklist held 'Groceries' and 'Buy milk'. After the tester checked 'Buy milk', the checklist shows 'The checklist is empty' and both items are gone. This persisted after a restart. Checking one item should not delete the whole list, and no checked-items entry or count appears. The 'General note' tab is also missing from the tab strip, which suggests the screen is in a different state, but the empty checklist is clearly wrong. One caveat is that the tester also clicked the tab and scrolled the pager, so the visible tab may differ. 'Shopping list' is still shown as the current tab, though, and it has no items, so this is likely data loss.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "Tap the 'Add new checklist items' text on the checklist tab, type 'Buy bread' as the checklist item, go back, open the checklist tab, and check that a checklist item containing 'Buy bread' is listed and 'The checklist is empty' text is no longer shown",
+      "start_action": 144,
+      "n_actions": 6,
+      "end": "budget",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.5,
+        "reason": "The goal was not completed: the dialog is still open with 'Buy bread' typed but never confirmed with OK. The earlier typed text was likely lost on back/restart, which is normal for an unconfirmed dialog. I should check by tapping OK to see if the item is added.",
+        "checks_used": 0
+      }
+    }
+  ],
+  "reports": [
+    {
+      "bug_type": "wrong_display",
+      "description": "After tapping the checkbox, 'Buy eggs' is shown with a checked checkbox, but a header 'checked items' appeared reading '2 checked items' while only one item (Buy eggs) was checked. Groceries remains unchecked. Count is wrong: should be 1. However, the second action clicked the header, which may have expanded the list; the count still shows 2 with only one checked item visible. This looks like a wrong_display bug.",
+      "evidence": "[8] ViewGroup \"2 checked items\" while only 'Buy eggs' is checked and 'Groceries' CheckBox is {unchecked}",
+      "confidence": 0.6,
+      "goal": "Tap the checkbox next to the 'Buy eggs' checklist item, and check that its checkbox is now checked and the item appears struck through or moved as completed",
+      "action_index": 67,
+      "reporter": "verifier",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity",
+        "checks_used": 0
+      }
+    },
+    {
+      "bug_type": "data_loss",
+      "description": "Before the goal, the Shopping list checklist held 'Groceries' and 'Buy milk'. After the tester checked 'Buy milk', the checklist shows 'The checklist is empty' and both items are gone. This persisted after a restart. Checking one item should not delete the whole list, and no checked-items entry or count appears. The 'General note' tab is also missing from the tab strip, which suggests the screen is in a different state, but the empty checklist is clearly wrong. One caveat is that the tester also clicked the tab and scrolled the pager, so the visible tab may differ. 'Shopping list' is still shown as the current tab, though, and it has no items, so this is likely data loss.",
+      "evidence": "\"The checklist is empty\" shown on Shopping list after checking 'Buy milk'; the 'Groceries' and 'Buy milk' items were previously listed",
+      "confidence": 0.6,
+      "goal": "Tap the checkbox next to the 'Buy milk' checklist item on the checklist tab to check it, and check that its checkbox is now checked and the item is shown as completed (for example moved under a checked items entry or showing a checked-items count of 1)",
+      "action_index": 144,
+      "reporter": "verifier",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity",
+        "checks_used": 1
+      }
+    }
+  ],
+  "llm": {
+    "calls": 223,
+    "api_calls": 221,
+    "input_tokens": 137908,
+    "output_tokens": 59938,
+    "cache_read": 201942,
+    "cache_write": 0,
+    "cost_usd": 0.18783256000000004
+  },
+  "seconds": 857.1
+}

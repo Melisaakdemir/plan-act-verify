@@ -1,0 +1,701 @@
+{
+  "run_id": "orgzly_buggy_C3_r0_20261213-205451",
+  "config": "C3",
+  "app": "orgzly",
+  "build": "buggy",
+  "run": 0,
+  "budget": 150,
+  "date": "20261213-205451",
+  "exp": {
+    "kind": "agent",
+    "verifier": true,
+    "verifier_model": "small"
+  },
+  "llm_mode": "real",
+  "small_model": "claude-haiku-5-5",
+  "verifier_model": "claude-haiku-5-5",
+  "actions": 150,
+  "activities": [
+    ".android.ui.main.MainActivity",
+    ".android.ui.settings.SettingsActivity"
+  ],
+  "crashes": [],
+  "first_crash_at": null,
+  "goals": [
+    {
+      "goal": "Tap the floating action button to create a new notebook named 'Groceries', save it, and check that a notebook titled 'Groceries' appears in the Notebooks list",
+      "start_action": 0,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "The Notebooks list after the goal shows a CardView 'Groceries | Notebook modification time | Not modified' alongside the existing 'Getting Started with Orgzly' notebook, so the new notebook was created and appears as the goal required. The tester's steps were messy (FAB tapped twice, text typed into a different element), but that does not indicate an app bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the Search button in the Notebooks screen, type 'Groceries' into the search field, and check that the results list shows the 'Groceries' notebook and no longer shows 'Getting Started with Orgzly'",
+      "start_action": 4,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "bug",
+        "bug_type": "wrong_logic",
+        "confidence": 0.6,
+        "reason": "After typing 'Groceries' into the search field, the results list still shows 'Getting Started with Orgzly' alongside 'Groceries'. The goal expected the Getting Started notebook to disappear from results. However, the search may be filtering notebooks differently than notes; the list shows notebooks, not matched notes, and the search query is in the field. The filter appears not to have been applied to the notebook list, which is a wrong_logic failure per the goal's expectation.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "Tap the 'Groceries' notebook card in the Notebooks list, open it, and check that the notebook screen opens with the title 'Groceries' shown in the toolbar",
+      "start_action": 7,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "After tapping the Groceries notebook card, the screen shows a toolbar titled 'Groceries' with an empty notebook message, which matches the goal's expected outcome of the notebook screen opening with the title shown in the toolbar.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the floating action button to create a new note titled 'Shopping list' in the 'Groceries' notebook, save it, go back, and check that the 'Shopping list' note is listed in the Groceries notebook instead of the 'Notebook has no notes' message",
+      "start_action": 8,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "After the goal, the Groceries notebook lists a 'Shopping list' item and the 'Notebook has no notes' message is gone, with a 'Note created' snackbar. The tester's actions were somewhat irregular (typed into fab, clicked Done on search), but the outcome shows the note is listed in Groceries as the goal expected. No stale or incorrect display is evident.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "In the Groceries notebook, tap the 'Shopping list' note's bullet to toggle its state (or open it and set a state such as DONE), go back, and check that the 'Shopping list' note now shows the changed state indicator",
+      "start_action": 11,
+      "n_actions": 10,
+      "end": "replan_interval",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.6,
+        "reason": "The bullet tap changed the note's state from no state to TODO, and the note still shows 'TODO Shopping list' after going back and restarting the app. That is a visible changed state indicator, so the goal's check passes. Whether the earlier 'Done' selection took effect is unclear, and the evidence does not show a wrong display.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "In the Groceries notebook, tap the 'Fold/Unfold All' button in the toolbar and check that the 'Shopping list' note's content lines are hidden or shown accordingly, then tap it again and check the visibility toggles back.",
+      "start_action": 21,
+      "n_actions": 3,
+      "end": "stalled",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.3,
+        "reason": "The screen shows only the 'TODO Shopping list' note head with no content lines before or after the Fold/Unfold All taps, so the evidence does not show wrong behaviour. The note content cannot be verified as hidden or shown from this screen, so this is not a demonstrated bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "In the Groceries notebook, tap the 'TODO Shopping list' note to open it, change its title to 'Weekly shopping', save, go back, and check that the notebook lists 'Weekly shopping' and no longer lists 'Shopping list'",
+      "start_action": 24,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "After saving the renamed note and returning, the notebook lists 'TODO Weekly shopping' and no longer lists 'Shopping list'. This matches the goal. The 'TODO' prefix is the note's state marker, which the app keeps, so it is not a bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "In the Groceries notebook, tap the Search button, type 'Weekly' into the search field, and check that the results list shows the 'TODO Weekly shopping' note and does not show any other note.",
+      "start_action": 28,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.6,
+        "reason": "After searching 'Weekly' in the Groceries notebook, the results list shows 'TODO Weekly shopping' and no other note is visible in the RecyclerView. The only item shown is the expected one, so the goal appears met with no incorrect behaviour evident. The list may be scrollable, but the visible content matches the expected result.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the 'TODO Weekly shopping' note in the search results to open it, change its state from TODO to DONE, save, go back to the Groceries notebook, and check that the 'Weekly shopping' note now shows DONE as its state instead of TODO",
+      "start_action": 30,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "After the tester changed the note state to DONE and saved, the Groceries notebook shows 'DONE Weekly shopping', matching the goal's expected state. No evidence of data loss or wrong display.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "In the Groceries notebook, tap the 'Fold/Unfold All' button in the toolbar, check that the 'DONE Weekly shopping' note's content lines are hidden or shown, then tap the button again and check the visibility reverts to its previous state.",
+      "start_action": 34,
+      "n_actions": 3,
+      "end": "stalled",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.3,
+        "reason": "The goal's behavior cannot be verified from the screens. The note's content lines are not visible before or after either Fold/Unfold All tap, and the screen did not change after two toggles. There is no visible evidence of wrong visibility, data loss, or wrong navigation, so nothing supports a bug report.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "In the Groceries notebook, long-press the 'DONE Weekly shopping' note, delete it using the delete option, confirm if asked, and check that the note no longer appears in the notebook and the notebook shows no notes or only the remaining items.",
+      "start_action": 38,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.85,
+        "reason": "The note 'DONE Weekly shopping' was deleted via the delete option and confirmed. The after-screen shows the notebook has no notes ('Notebook has no notes'), which matches the goal's expected outcome of no notes remaining. The empty state is expected here, not a bug, and no data was lost unexpectedly.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the floating action button to create a new note titled 'Milk' in the Groceries notebook, save it, go back, and check that the 'Milk' note is listed in the Groceries notebook instead of the 'Notebook has no notes' message",
+      "start_action": 42,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.85,
+        "reason": "After the goal, the Groceries notebook screen lists a 'Milk' note (item_head_container \"Milk\") and the 'Notebook has no notes' message is gone. A 'Note created' snackbar confirms the save, so the app behaved correctly.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the 'More options' button in the Groceries notebook toolbar, open the sort or view options if available, choose a different ordering, and check that the 'Milk' and 'Weekly shopping' notes are displayed in the newly chosen order",
+      "start_action": 45,
+      "n_actions": 5,
+      "end": "give_up",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.3,
+        "reason": "The tester repeatedly tapped the 'More options' button, but the after-screen shows only a popup menu with 'Edit preface', 'Sync', 'Settings'. No sort or view option is visible, and the notes list ('Milk', 'Weekly shopping') is not shown, so the goal was not completed. Unfinished goals and absent features are not bugs; the app behaved normally in the evidence shown.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the 'Settings' entry on the main screen, open the settings list, and check that the settings screen opens with its title or options shown, then go back and check that the main screen is displayed again.",
+      "start_action": 50,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.3,
+        "reason": "After Settings was clicked and back was pressed, the app shows the Groceries book view, which is consistent with the Edit preface/Sync/Settings entries being a menu over that book. The evidence doesn't show a wrong screen or lost data, and the settings screen itself was never captured, so there is no clear bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the floating action button to create a new note titled 'Eggs' in the Groceries notebook, save it, go back, and check that both 'Eggs' and 'Milk' notes are listed in the Groceries notebook",
+      "start_action": 52,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.7,
+        "reason": "After the goal, the Groceries notebook list shows both 'Milk' and 'Eggs' notes, and a 'Note created' snackbar appears. The tester's actions were somewhat irregular (typed into a list item rather than a title field, then clicked Done), but the resulting screen shows the expected notes listed in Groceries. No app misbehaviour is evident from the screen, so no bug is reported.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "In the Groceries notebook, long-press the 'Eggs' note, delete it using the delete option, confirm if asked, and check that the 'Eggs' note no longer appears in the notebook while the 'Milk' note is still listed",
+      "start_action": 55,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "After the delete actions, the Groceries notebook list shows only 'Milk' and no 'Eggs' note, which matches the test goal's expected outcome. The tester's action sequence was sloppy (for example, action 2 targeted an element labelled differently in the before screen), but the resulting screen is consistent with a successful delete, and no wrong behaviour is visible.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the floating action button to create a new note titled 'Bread' in the Groceries notebook, save it, go back, and check that both 'Bread' and 'Milk' notes are listed in the Groceries notebook",
+      "start_action": 59,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "After the tester's actions, the Groceries notebook list shows both 'Milk' and 'Bread' notes, and a 'Note created' snackbar appeared. The app behaved correctly. The odd type_text on the RecyclerView is the tester's own mistake, not an app bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "In the Groceries notebook, tap the bullet icon of the 'Bread' note to toggle its state, then check that the 'Bread' note's bullet or state indicator changes (for example shows a different state than before) while the 'Milk' note is unchanged.",
+      "start_action": 62,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.3,
+        "reason": "The screen text is identical before and after the tap. The bullet ImageViews carry no state description, so the text cannot show whether the Bread bullet changed. The only visible difference is the snackbar disappearing, which is normal. There is no on-screen evidence of a wrong display or lost data.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the Search button in the Groceries notebook toolbar, type 'Bread' into the search field, and check that the results list shows the 'Bread' note and does not show the 'Milk' note",
+      "start_action": 63,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.3,
+        "reason": "The search field shows 'Bread', but the list still shows both the 'Milk' and 'Bread' notes. The query may not have been submitted, and the screen still looks like the Groceries notebook rather than a filtered results view, so this cannot be confirmed as a filtering bug.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "In the Groceries notebook, tap the 'Clear query' button in the search bar, then check that the notebook lists both 'Milk' and 'Bread' notes again along with the Fold/Unfold All and More options toolbar buttons visible",
+      "start_action": 66,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "After tapping Clear query, the search field is empty, the notebook lists both 'Milk' and 'Bread' notes, and the Fold/Unfold All and More options buttons are visible. The goal's expected outcome is met with no sign of incorrect behaviour.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "In the Groceries notebook, with the search bar open, tap the 'Collapse' button at the left of the search bar, and check that the search field closes and the notebook again lists both 'Milk' and 'Bread' notes along with the Fold/Unfold All and More options toolbar buttons.",
+      "start_action": 67,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.85,
+        "reason": "After tapping Collapse, the search field closed (search_src_text no longer present), the notebook lists both 'Milk' and 'Bread' notes, and the Fold/Unfold All and More options toolbar buttons are present. The goal's expected outcome is met; no data loss, wrong display, or navigation error is evident.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the floating action button to create a new note titled 'Cheese' in the Groceries notebook, save it, go back, and check that the 'Cheese', 'Milk' and 'Bread' notes are all listed in the Groceries notebook",
+      "start_action": 68,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.7,
+        "reason": "After the goal, the Groceries notebook lists Milk, Bread and Cheese, and a 'Note created' snackbar appeared. The tester's action sequence was odd (typed into the list rather than a note editor), but the outcome shows Cheese was created in Groceries alongside Milk and Bread. No stale or missing data is visible on this screen.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "In the Groceries notebook, long-press the 'Cheese' note, delete it using the delete option, confirm if asked, and check that the 'Cheese' note no longer appears in the notebook while the 'Milk' and 'Bread' notes are still listed",
+      "start_action": 71,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "After the goal, the Groceries notebook lists 'Milk' and 'Bread' and no longer shows 'Cheese', which is the expected outcome. The screen shows no sign of incorrect behaviour.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the 'More options' button in the Groceries notebook toolbar, look at the menu that opens, and check that it lists options (such as Sort, Settings or Notebook-related entries), then dismiss the menu by pressing back and check that the Groceries notebook with 'Milk' and 'Bread' notes is displayed again.",
+      "start_action": 75,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.6,
+        "reason": "The tester opened the More options menu and pressed back. The after-screen shows the Groceries notebook with Milk and Bread visible again, so the return step is confirmed. The menu contents were never captured on screen, so the goal's check that the menu lists options is unverified. That is an unfinished check, not evidence of an app bug.",
+        "checks_used": 2
+      }
+    },
+    {
+      "goal": "In the Groceries notebook, long-press the 'Milk' note to open its options, or tap it to open the note, change its title to 'Milk Organic', save it, go back, and check that the notebook lists 'Milk Organic' and no longer lists 'Milk' while the 'Bread' note is still listed.",
+      "start_action": 79,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "The notebook list after the goal shows 'Milk Organic' and 'Bread' and no longer shows 'Milk', which matches the expected outcome. The tester's action log is messy, but the resulting screen is consistent with the title change being saved.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "In the Groceries notebook, tap the 'Fold/Unfold All' button in the toolbar, then check whether the notes change visibility (fold or unfold) and that the 'Milk Organic' and 'Bread' note entries are still shown or hidden accordingly; tap the button again and check the notes return to their previous visible state.",
+      "start_action": 83,
+      "n_actions": 3,
+      "end": "stalled",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.3,
+        "reason": "After two taps and one long-press on the Fold/Unfold All button, the screen is identical before and after. Both 'Milk Organic' and 'Bread' remain listed, and no hidden or folded child notes are visible. Nothing on screen shows a stale or incorrect state, and the tree does not reveal whether these notes have children that should fold, so the evidence does not establish a bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "In the Groceries notebook, tap the 'Fold/Unfold All' button in the toolbar once, then check that the 'Milk Organic' and 'Bread' note titles are still displayed or the notebook list visibly changes, and report which of these occurred.",
+      "start_action": 86,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.6,
+        "reason": "After tapping Fold/Unfold All once, the screen is unchanged: 'Milk Organic' and 'Bread' are still displayed. The goal's condition (titles still displayed) is met, and no visible list change occurred. Whether the fold toggle actually did anything is not shown as a bug in the evidence; no wrong display, data loss, or navigation is evident.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "In the Groceries notebook, tap the bullet icon of the 'Milk Organic' note to toggle its state, then check that the 'Milk Organic' bullet or state indicator changes while the 'Bread' note is unchanged.",
+      "start_action": 87,
+      "n_actions": 2,
+      "end": "give_up",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.3,
+        "reason": "The tester's click and long-click on the Milk Organic bullet left the screen identical, and no state indicator changed. Nothing on screen shows the app behaving incorrectly, and the goal's expected change never appeared, which points to the tester's actions rather than an app defect. Bullet taps may simply do nothing for a note with no children.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "In the Groceries notebook, tap the 'More options' button in the toolbar, choose the Sort option, select sorting by title if asked, and check that the notes are listed in alphabetical order with 'Bread' above 'Milk Organic'.",
+      "start_action": 89,
+      "n_actions": 7,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.6,
+        "reason": "The tester never got the More options menu to open or reach the Sort option. Each attempt at element 4 left the screen unchanged, and the last action just opened the notebook. The list order (Milk Organic above Bread) is therefore the unsorted original order, not the result of a sort, so it is not evidence of a sorting bug. The goal was unfinished, not a failed app behaviour.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "In the Groceries notebook, tap the 'Bread' note to open it, check that the note view shows the title 'Bread', go back to the notebook, and check that 'Bread' and 'Milk Organic' are still listed in the Groceries notebook.",
+      "start_action": 96,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "The note view for 'Bread' shows title_view 'Bread' with breadcrumb 'Groceries'. After going back, the Groceries notebook lists 'Milk Organic' and 'Bread' as required. The evidence supports the expected behaviour.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "In the open 'Bread' note, tap the state button, choose a different state (for example DONE or NEXT), tap Done to save and go back to the Groceries notebook, and check that the 'Bread' note shows the new state indicator while 'Milk Organic' is unchanged.",
+      "start_action": 99,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.85,
+        "reason": "After the goal, the Groceries notebook shows 'DONE Bread | Sun, Dec 13 9:04 PM', so the new state indicator is present. 'Milk Organic' appears with no state prefix and no sign of change, so the goal's expectations are met.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "In the Groceries notebook, tap the 'More options' button in the toolbar, open the Sort option if listed, choose sorting by title or name, and check whether the notes 'Bread' and 'Milk Organic' are now listed in alphabetical order with 'Bread' above 'Milk Organic'; then go back if needed.",
+      "start_action": 102,
+      "n_actions": 7,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.6,
+        "reason": "The tester never got the More options menu to open; the screen stayed the same after each attempt, and the goal was not completed. The current order (Milk Organic above Bread) is not evidence of a sorting bug because no sort was applied. Unfinished goals are not bugs.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the Search button in the Groceries notebook toolbar, type 'Cheddar' into the search field, and check that no notes are listed in the results and that the 'Milk Organic' and 'Bread' notes are not shown.",
+      "start_action": 109,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "bug",
+        "bug_type": "wrong_logic",
+        "confidence": 0.8,
+        "reason": "After searching 'Cheddar', the search field shows 'Cheddar' but the notebook list still shows 'Milk Organic' and 'DONE Bread | Sun, Dec 13 9:04 PM'. The search does not filter the notes, so the results are wrong.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the 'Clear query' button in the search bar, then tap the 'Collapse' button to close the search bar, and check that the Groceries notebook lists 'Milk Organic' and 'Bread' with the 'Fold/Unfold All' and 'More options' toolbar buttons visible and no search text remaining.",
+      "start_action": 111,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.85,
+        "reason": "After the goal, the Groceries notebook lists 'Milk Organic' and 'Bread', the 'Fold/Unfold All' and 'More options' buttons are visible, and the search bar is collapsed into a 'Search' button with no search text remaining. The search query had been cleared before collapsing, so no leftover text is shown. All goal conditions are met and no incorrect data or navigation is evident.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "In the Groceries notebook, tap the Search button in the toolbar, type 'Bread' into the search field, and check that only the 'DONE Bread' note is listed while the 'Milk Organic' note is not shown.",
+      "start_action": 113,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "bug",
+        "bug_type": "wrong_logic",
+        "confidence": 0.8,
+        "reason": "After searching 'Bread', the results list still shows both 'Milk Organic' and 'DONE Bread' notes. The search filter did not exclude the non-matching 'Milk Organic' note, which violates the expected behaviour. The search field contains 'Bread' so the filter should have applied.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "With the search bar open in the Groceries notebook, clear the search field and type 'Milk' into it, then check that only the 'Milk Organic' note is listed and the 'DONE Bread' note is not shown.",
+      "start_action": 116,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "bug",
+        "bug_type": "wrong_logic",
+        "confidence": 0.6,
+        "reason": "The search field shows 'Milk' but the list still displays both 'Milk Organic' and 'DONE Bread | Sun, Dec 13 9:04 PM'. The goal required the 'DONE Bread' note to be hidden, so the search filter did not apply correctly. The screen may simply not have refreshed, but with no checks left the evidence shows the wrong results.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "With the search bar open in the Groceries notebook, clear the search field and type 'DONE' into it, then check that only the 'DONE Bread' note is listed and the 'Milk Organic' note is not shown.",
+      "start_action": 119,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "bug",
+        "bug_type": "wrong_logic",
+        "confidence": 0.7,
+        "reason": "After clearing the query and typing 'DONE', the search field shows \"DONE\" but the list still shows the 'Milk Organic' note alongside 'DONE Bread', so the search filter did not exclude the non-matching note.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Clear the search query and tap the Collapse button to close the search bar, then add a new note titled 'Eggs' in the Groceries notebook, save it, go back to the notebook, and check that 'Eggs' is listed alongside 'Milk Organic' and 'DONE Bread'.",
+      "start_action": 122,
+      "n_actions": 5,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.85,
+        "reason": "After the goal, the Groceries notebook lists 'Milk Organic', 'DONE Bread | Sun, Dec 13 9:04 PM', and the new 'Eggs' note, and a 'Note created' snackbar appeared. The goal's expected outcome is met on screen, with no sign of lost data or wrong display.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "In the Groceries notebook, tap the 'Eggs' note to open it, change its title to 'Eggs Free Range', save it, go back to the notebook, and check that 'Eggs Free Range' is listed while 'Eggs' alone is no longer listed and 'Milk Organic' and 'DONE Bread' are still listed.",
+      "start_action": 127,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "After the edit and return to the Groceries notebook, the list shows 'Eggs Free Range', no standalone 'Eggs' entry, and still shows 'Milk Organic' and 'DONE Bread | Sun, Dec 13 9:04 PM'. This matches the test goal's expectations.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "In the Groceries notebook, long-press the 'Eggs Free Range' note to open its options, choose the delete option and confirm if asked, then check that 'Eggs Free Range' is no longer listed while 'Milk Organic' and 'DONE Bread' are still listed.",
+      "start_action": 131,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "After the goal, 'Eggs Free Range' is no longer listed, while 'Milk Organic' and 'DONE Bread | Sun, Dec 13 9:04 PM' remain. This matches the expected outcome. The tester's action labels don't perfectly match the screen indices, but that is the tester's mistake, not an app bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "In the Groceries notebook, tap the bullet icon of the 'DONE Bread' note once, then check whether its state indicator changes (for example from DONE to another state or to no state) while the 'Milk Organic' note is unchanged, and report the before and after state text.",
+      "start_action": 135,
+      "n_actions": 3,
+      "end": "give_up",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.7,
+        "reason": "Before and after the bullet tap, the 'DONE Bread' note still shows 'DONE Bread | Sun, Dec 13 9:04 PM' and 'Milk Organic' is unchanged. Tapping the bullet in Orgzly toggles folding rather than the TODO/DONE state, so no state change is expected. The screen matches before and after, and there is no evidence of a data, display, logic or navigation bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the 'More options' button in the Groceries notebook toolbar, open the Settings entry, and check that the Settings screen is displayed with its title visible, then go back to the Groceries notebook and check that 'Milk Organic' and 'DONE Bread' are still listed.",
+      "start_action": 138,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.6,
+        "reason": "The Groceries notebook after going back still lists 'Milk Organic' and 'DONE Bread', so the data persisted. The trace never shows the Settings screen itself, but that is an unfinished verification rather than evidence of wrong navigation, so there is no bug evidence.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "In the Groceries notebook, tap the 'Fold/Unfold All' button in the toolbar and check whether the notes 'Milk Organic' and 'DONE Bread' change visibility (for example collapsed or hidden child content); then tap it again and check that both notes are listed again.",
+      "start_action": 141,
+      "n_actions": 2,
+      "end": "give_up",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.4,
+        "reason": "Both 'Fold/Unfold All' taps left the screen unchanged, and both notes stay listed. The screen shows no stale or incorrect content, and nothing indicates that either note lost visibility. The unchanged screen could mean the notes have no child content to fold, so the evidence does not support a bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "In the Groceries notebook, tap the 'Milk Organic' note to open it, check that the note view shows the title 'Milk Organic', go back to the notebook, and check that 'Milk Organic' and 'DONE Bread' are still listed.",
+      "start_action": 143,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "The note view opened for 'Milk Organic' and shows title_view 'Milk Organic'. After returning, the notebook list still shows 'Milk Organic' and 'DONE Bread | Sun, Dec 13 9:04 PM', so the goal's expected behavior is met with no sign of data loss or wrong display.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "In the open 'Milk Organic' note, tap the priority button, choose a priority such as 'A', tap Done to save, go back to the Groceries notebook, and check that the 'Milk Organic' note shows the priority indicator while 'DONE Bread' is still listed.",
+      "start_action": 146,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "After saving priority A and returning to Groceries, the list shows '#A Milk Organic' with the priority indicator and 'DONE Bread' is still listed. The goal's expected outcome is met.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "In the Groceries notebook, tap the 'More options' button in the toolbar, look for a Sort or Sort by option, and if available select sorting by title; then check whether the notes 'Milk Organic' and 'DONE Bread' are listed in alphabetical order with 'DONE Bread' above 'Milk Organic', and report the resulting order.",
+      "start_action": 149,
+      "n_actions": 1,
+      "end": "budget",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "The goal was conditional: sort by title only if a Sort option was available. The More options menu on screen shows only 'Edit preface', 'Sync' and 'Settings', with no Sort or Sort by item. The Sort step was therefore not available, and the tester did not report a resulting order. An unfinished or not-applicable goal is not an app bug.",
+        "checks_used": 0
+      }
+    }
+  ],
+  "reports": [
+    {
+      "bug_type": "wrong_logic",
+      "description": "After typing 'Groceries' into the search field, the results list still shows 'Getting Started with Orgzly' alongside 'Groceries'. The goal expected the Getting Started notebook to disappear from results. However, the search may be filtering notebooks differently than notes; the list shows notebooks, not matched notes, and the search query is in the field. The filter appears not to have been applied to the notebook list, which is a wrong_logic failure per the goal's expectation.",
+      "evidence": "[5] CardView \"Getting Started with Orgzly | Notebook modification time | Not modified\" still listed with search query \"Groceries\" in [2] AutoCompleteTextView",
+      "confidence": 0.6,
+      "goal": "Tap the Search button in the Notebooks screen, type 'Groceries' into the search field, and check that the results list shows the 'Groceries' notebook and no longer shows 'Getting Started with Orgzly'",
+      "action_index": 7,
+      "reporter": "verifier",
+      "extra": {
+        "activity": ".android.ui.main.MainActivity",
+        "checks_used": 1
+      }
+    },
+    {
+      "bug_type": "wrong_logic",
+      "description": "After searching 'Cheddar', the search field shows 'Cheddar' but the notebook list still shows 'Milk Organic' and 'DONE Bread | Sun, Dec 13 9:04 PM'. The search does not filter the notes, so the results are wrong.",
+      "evidence": "[2] AutoCompleteTextView \"Cheddar\" hint=\"Search notes\" and still listed: [7] ViewGroup \"Milk Organic\" id=item_head_container and [9] ViewGroup \"DONE Bread | Sun, Dec 13 9:04 PM\" id=item_head_container",
+      "confidence": 0.8,
+      "goal": "Tap the Search button in the Groceries notebook toolbar, type 'Cheddar' into the search field, and check that no notes are listed in the results and that the 'Milk Organic' and 'Bread' notes are not shown.",
+      "action_index": 111,
+      "reporter": "verifier",
+      "extra": {
+        "activity": ".android.ui.main.MainActivity",
+        "checks_used": 0
+      }
+    },
+    {
+      "bug_type": "wrong_logic",
+      "description": "After searching 'Bread', the results list still shows both 'Milk Organic' and 'DONE Bread' notes. The search filter did not exclude the non-matching 'Milk Organic' note, which violates the expected behaviour. The search field contains 'Bread' so the filter should have applied.",
+      "evidence": "[7] ViewGroup \"Milk Organic\" id=item_head_container and [9] ViewGroup \"DONE Bread | Sun, Dec 13 9:04 PM\" both listed while search query is \"Bread\"",
+      "confidence": 0.8,
+      "goal": "In the Groceries notebook, tap the Search button in the toolbar, type 'Bread' into the search field, and check that only the 'DONE Bread' note is listed while the 'Milk Organic' note is not shown.",
+      "action_index": 116,
+      "reporter": "verifier",
+      "extra": {
+        "activity": ".android.ui.main.MainActivity",
+        "checks_used": 1
+      }
+    },
+    {
+      "bug_type": "wrong_logic",
+      "description": "The search field shows 'Milk' but the list still displays both 'Milk Organic' and 'DONE Bread | Sun, Dec 13 9:04 PM'. The goal required the 'DONE Bread' note to be hidden, so the search filter did not apply correctly. The screen may simply not have refreshed, but with no checks left the evidence shows the wrong results.",
+      "evidence": "[2] AutoCompleteTextView \"Milk\" and [9] ViewGroup \"DONE Bread | Sun, Dec 13 9:04 PM\" still listed",
+      "confidence": 0.6,
+      "goal": "With the search bar open in the Groceries notebook, clear the search field and type 'Milk' into it, then check that only the 'Milk Organic' note is listed and the 'DONE Bread' note is not shown.",
+      "action_index": 119,
+      "reporter": "verifier",
+      "extra": {
+        "activity": ".android.ui.main.MainActivity",
+        "checks_used": 1
+      }
+    },
+    {
+      "bug_type": "wrong_logic",
+      "description": "After clearing the query and typing 'DONE', the search field shows \"DONE\" but the list still shows the 'Milk Organic' note alongside 'DONE Bread', so the search filter did not exclude the non-matching note.",
+      "evidence": "[2] AutoCompleteTextView \"DONE\" hint=\"Search notes\" id=search_src_text; [7] ViewGroup \"Milk Organic\" id=item_head_container {click,long}",
+      "confidence": 0.7,
+      "goal": "With the search bar open in the Groceries notebook, clear the search field and type 'DONE' into it, then check that only the 'DONE Bread' note is listed and the 'Milk Organic' note is not shown.",
+      "action_index": 122,
+      "reporter": "verifier",
+      "extra": {
+        "activity": ".android.ui.main.MainActivity",
+        "checks_used": 0
+      }
+    }
+  ],
+  "llm": {
+    "calls": 281,
+    "api_calls": 279,
+    "input_tokens": 198736,
+    "output_tokens": 68852,
+    "cache_read": 250428,
+    "cache_write": 2046,
+    "cost_usd": 0.05705963
+  },
+  "seconds": 902.3
+}

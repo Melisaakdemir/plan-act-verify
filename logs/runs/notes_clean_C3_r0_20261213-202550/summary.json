@@ -1,0 +1,506 @@
+{
+  "run_id": "notes_clean_C3_r0_20261213-202550",
+  "config": "C3",
+  "app": "notes",
+  "build": "clean",
+  "run": 0,
+  "budget": 150,
+  "date": "20261213-202550",
+  "exp": {
+    "kind": "agent",
+    "verifier": true,
+    "verifier_model": "small"
+  },
+  "llm_mode": "real",
+  "small_model": "claude-haiku-5-5",
+  "verifier_model": "claude-haiku-5-5",
+  "actions": 150,
+  "activities": [
+    "org.fossify.notes.activities.MainActivity",
+    "org.fossify.notes.activities.SettingsActivity"
+  ],
+  "crashes": [],
+  "first_crash_at": null,
+  "goals": [
+    {
+      "goal": "Create a new note with the text 'Groceries', go back to the notes list, and check that a note containing 'Groceries' is listed",
+      "start_action": 0,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.3,
+        "reason": "After going back, the screen still shows the note editor with 'Groceries' in the EditText, not the notes list. The tester's back action apparently did not navigate to a notes list, and the goal was not completed. However, the note text is still displayed and there is no evidence of data loss or wrong display; the app may simply not have navigated back yet. The evidence does not show an app bug, only an unfinished goal.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "Search for the note 'Groceries' using the search button on the notes list and check that only notes containing 'Groceries' are shown",
+      "start_action": 3,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.6,
+        "reason": "After the search, the search field shows 'Groceries' and the only visible note also contains 'Groceries'. Nothing on screen contradicts the goal, so I see no bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Create a new note with the text 'Shopping list', go back to the notes list, and check that notes containing 'Groceries' and 'Shopping list' are both listed",
+      "start_action": 5,
+      "n_actions": 9,
+      "end": "stalled",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.3,
+        "reason": "The goal's end state is only partly visible. 'Shopping list' is listed and its text persisted in the editor, but no 'Groceries' note appears in the list. The pager scroll did not reveal more items, and the screen is ambiguous, so I cannot confirm a bug from this evidence. No checks remain.",
+        "checks_used": 2
+      }
+    },
+    {
+      "goal": "Tap the More options menu on the notes list, choose the option to sort notes by title, and check that the notes 'General note' and 'Shopping list' are shown in alphabetical order",
+      "start_action": 16,
+      "n_actions": 6,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.3,
+        "reason": "The tester tapped the More options menu several times, then restarted the app, but never opened the menu to choose a sort option. The screen after the goal shows the same notes list with no sort menu open, so there is no evidence of wrong sorting. The goal is unfinished, which is not a bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Open the existing note 'General note', append the text ' updated' to its content, go back to the notes list, and check that the note 'General note' is still listed and its preview shows the updated text",
+      "start_action": 22,
+      "n_actions": 5,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.3,
+        "reason": "The tester never appended ' updated' to 'General note'. The goal was left unfinished, and the final screen does not show the note's preview with updated text. The screen is ambiguous about which note was opened, so there is no clear evidence of an app bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Open the note 'Shopping list', delete it using the delete option, confirm if asked, and check that 'Shopping list' is no longer listed on the notes list while 'General note' is still listed",
+      "start_action": 27,
+      "n_actions": 10,
+      "end": "replan_interval",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.3,
+        "reason": "The after-screen shows no note list at all, only one editor containing 'Groceries', and 'General note' is not visible. The tester's trajectory was also inconsistent: step 4 clicked 'Button Delete' at index 2, which was 'Create a new note' in the before-screen. The evidence does not clearly show that 'Shopping list' still exists or that 'General note' vanished, so I cannot confirm a bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the Create a new note button, type the text 'Milk and eggs' into the note, go back to the notes list, and check that a note containing 'Milk and eggs' is listed along with the 'Groceries' note",
+      "start_action": 37,
+      "n_actions": 9,
+      "end": "stalled",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.35,
+        "reason": "After restart the list shows 'General note' and 'Shopping list' notes, and before restart the typed 'Milk and eggs' text was visible in the Shopping list note. The list only shows titles, so I could not confirm the 'Milk and eggs' content persisted after restart, and no checks remain. The evidence does not clearly show a bug.",
+        "checks_used": 2
+      }
+    },
+    {
+      "goal": "Tap the note 'General note' on the notes list, then check that the note editor opens and shows the text 'General note' as its content, then go back to the notes list and check that 'General note' is still listed",
+      "start_action": 48,
+      "n_actions": 4,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.3,
+        "reason": "The goal's expectation was wrong: the note listed as 'General note' has the content 'Groceries', not 'General note'. Tapping the title TextView did not open the editor, but the tester had already opened the note via the RelativeLayout, so the failure looks like the tester's own targeting and assumptions, not an app bug. The evidence doesn't show data loss, stale display, wrong logic or wrong navigation.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the Search button on the notes list, type the text 'Milk' into the search field, and check that no notes are listed, or that only notes containing 'Milk' are shown, and that 'General note' is not shown",
+      "start_action": 52,
+      "n_actions": 2,
+      "end": "give_up",
+      "verdict": {
+        "decision": "bug",
+        "bug_type": "wrong_logic",
+        "confidence": 0.7,
+        "reason": "After searching 'Milk', the search field shows 'Milk', but the list still shows 'General note' and 'Shopping list' (content 'Groceries'). Neither contains 'Milk', and the goal requires 'General note' not to be shown.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Clear the active search by tapping the Close button on the search bar, and check that the notes list is restored and shows both 'General note' and 'Shopping list' again",
+      "start_action": 54,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "After tapping Close, the search bar is gone and the list shows 'General note' and 'Shopping list' again, matching the test goal. No data loss or wrong display is visible.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Open the note 'Shopping list', append the text ' with bread' to its content, go back to the notes list, and check that the 'Shopping list' preview now shows the text 'with bread'",
+      "start_action": 55,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.3,
+        "reason": "The tester replaced the note's existing 'Groceries' text with 'Milk and eggs with bread' instead of appending ' with bread'. The note now shows the text the tester typed, so the app saved what it was given. The goal was not met because of the tester's own input mistake, and the after-screen does not show a preview line for 'Shopping list' to judge.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the Create a new note button, type the text 'Eggs' into the note, go back to the notes list, and check that a note containing 'Eggs' is listed alongside the 'General note' and 'Shopping list' notes",
+      "start_action": 58,
+      "n_actions": 8,
+      "end": "stalled",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.6,
+        "reason": "The after-goal screen lists a note with the text 'Eggs' alongside 'General note', which satisfies the goal. The 'Shopping list' note is not visible, but the notes sit in a ViewPager that the tester scrolled without visible change, so its absence is not clear evidence of a bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Open the note 'Eggs', delete it using the delete option, confirm if asked, and check that 'Eggs' is no longer listed on the notes list while 'General note' is still listed",
+      "start_action": 66,
+      "n_actions": 5,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "The AFTER screen no longer lists 'Eggs' and still lists 'General note', which matches the goal's expected outcome. 'Shopping list' also appears, which is consistent with it being another note in the pager that was off-screen before. Nothing on screen shows a wrong result, so there is no evidence of a bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the Create a new note button, type the text 'Bread' into the note, go back to the notes list, and check that a note containing 'Bread' is listed alongside 'General note' and 'Shopping list'",
+      "start_action": 71,
+      "n_actions": 7,
+      "end": "stalled",
+      "verdict": {
+        "decision": "bug",
+        "bug_type": "data_loss",
+        "confidence": 0.55,
+        "reason": "After restart the notes list shows only 'Bread' and 'General note'. 'Shopping list' is gone, and its earlier 'Groceries' content no longer appears. The tester's typing may have overwritten or renamed that note, so this looks like lost note data, though the tester's own actions could account for part of it.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "Open the note 'Bread', append the text ' and butter' to its content, go back to the notes list, and check that the 'Bread' note preview now shows the text 'and butter'",
+      "start_action": 79,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.7,
+        "reason": "After the app was restarted, the note editor still shows the text 'and butter' in the Bread note's content field, so the typed text persisted. The original content was empty, so there was nothing to lose. The goal's expected outcome appears to hold.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "Open the note 'General note', replace its first line with the text 'Renamed note', go back to the notes list, and check that a note titled 'Renamed note' is listed and 'General note' is no longer listed",
+      "start_action": 84,
+      "n_actions": 4,
+      "end": "stalled",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.85,
+        "reason": "The tester never opened the 'General note' editor or replaced its first line with 'Renamed note'. The goal was left unfinished, which is not an app bug. The after-screen shows a notes list with 'General note' still present and no 'Renamed note', but that only reflects the tester not performing the edit.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the Create a new note button, type the text 'Tea' into the note, go back to the notes list, and check that a note containing 'Tea' is listed alongside 'Bread', 'General note', 'Shopping list' and 'Groceries'",
+      "start_action": 88,
+      "n_actions": 8,
+      "end": "stalled",
+      "verdict": {
+        "decision": "bug",
+        "bug_type": "wrong_display",
+        "confidence": 0.45,
+        "reason": "The Tea note is listed, but Bread, General note and Groceries are not visible in the list, and the Groceries editor now shows empty text where it previously showed 'Groceries'. Scrolling did not reveal the missing items, and no checks remain, so this is an uncertain report.",
+        "checks_used": 2
+      }
+    },
+    {
+      "goal": "Open the note 'Tea', delete it using the delete option, confirm if asked, and check that 'Tea' is no longer listed on the notes list while 'Shopping list' is still listed",
+      "start_action": 98,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "The tester deleted 'Tea' via the More options and Delete note flow, and the after-screen lists 'General note' and 'Shopping list' with no 'Tea'. The goal's expected outcome is met. The appearance of 'General note' is not clearly a bug, since it may have been off-screen in the before view.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the Search button on the notes list, type the text 'Shopping' into the search field, and check that only the 'Shopping list' note is shown while 'General note' is not shown",
+      "start_action": 101,
+      "n_actions": 2,
+      "end": "give_up",
+      "verdict": {
+        "decision": "bug",
+        "bug_type": "wrong_logic",
+        "confidence": 0.7,
+        "reason": "After typing 'Shopping' into search_query, the notes list still shows both 'General note' (element 9) and 'Shopping list' (element 10). The goal expected the filter to hide 'General note', so the search did not filter the list as the user would expect.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "With the search field already showing 'Shopping', tap the Next arrow on the search bar and check that the search results still show only the 'Shopping list' note and that 'General note' is not shown",
+      "start_action": 103,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.3,
+        "reason": "The Next tap left the screen unchanged, and the screen still lists 'General note' alongside 'Shopping list'. It is unclear from the text alone whether these are filtered search results or pager tab titles, so the evidence does not establish a wrong-results bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "With the search field showing 'Shopping', tap the Previous arrow on the search bar and check that the search results still show only the 'Shopping list' note and that 'General note' is not shown",
+      "start_action": 104,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "bug",
+        "bug_type": "wrong_logic",
+        "confidence": 0.55,
+        "reason": "The search field reads 'Shopping', but 'General note' is still shown as a TextView at [9] alongside 'Shopping list'. The goal expects only 'Shopping list' to appear, so the search filter appears to return a wrong result. The evidence is somewhat ambiguous because the ViewPager tab strip may not have refreshed, so confidence is moderate.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "Tap the Close button on the search bar to clear the search, then tap the More options button, choose the sort option if available, select sorting by title, and check that the notes list is ordered alphabetically with 'General note' before 'Shopping list'",
+      "start_action": 106,
+      "n_actions": 6,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.6,
+        "reason": "The sort option is not in the menu shown, and the goal allows skipping it if unavailable. The list shows 'General note' before 'Shopping list', which is alphabetical. The evidence shows no wrong behaviour.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "Open the note 'General note', choose Lock note from the more options menu, set a password if asked, go back to the notes list, and check that 'General note' is shown with a lock indicator",
+      "start_action": 113,
+      "n_actions": 10,
+      "end": "replan_interval",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "The goal required setting a PIN, returning to the notes list, and verifying the lock indicator. The after-screen is still the PIN entry dialog with 'Repeat PIN' and two asterisks entered, so the flow did not complete. This is an unfinished goal caused by the tester's incomplete actions, not evidence of an app bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the Cancel button on the PIN dialog, then tap the Create a new note button, type the text 'Groceries list' into the note, go back to the notes list, and check that a note containing 'Groceries list' is listed alongside 'General note' and 'Shopping list'",
+      "start_action": 123,
+      "n_actions": 5,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.7,
+        "reason": "The after-screen lists 'Groceries list' alongside 'General note' and 'Shopping list', which is what the goal checked. The empty text_note_view EditText is ambiguous but does not contradict the listing. The PIN-dialog detour was the tester's own navigation, not an app defect.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the Search button on the notes list, type the text 'Xyz' into the search field, and check that no notes are shown in the results and that 'General note', 'Groceries list' and 'Shopping list' are all hidden",
+      "start_action": 128,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "bug",
+        "bug_type": "wrong_logic",
+        "confidence": 0.7,
+        "reason": "The search field shows 'Xyz', but the notes list still displays 'General note', 'Groceries list' and 'Shopping list'. None of these titles contain 'Xyz', so the search should have hidden them. The filter did not apply to the list.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Clear the search field text 'Xyz', type the text 'Groceries' into the search field, and check that only the 'Groceries list' note is shown while 'General note' and 'Shopping list' are not shown",
+      "start_action": 130,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "bug",
+        "bug_type": "wrong_logic",
+        "confidence": 0.7,
+        "reason": "The search field now contains 'Groceries', but the list still shows 'General note' and 'Shopping list' alongside 'Groceries list', so the search did not filter the notes as the goal required.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the Close button on the search bar to clear the search, open the note 'Groceries list', and check that its text 'Groceries list' is shown in the note editor.",
+      "start_action": 133,
+      "n_actions": 8,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.3,
+        "reason": "No checks remain. The goal was not completed: tapping 'Groceries list' never opened an editor showing its text. The editor on screen is empty, and the 'Groceries list' TextView lacks the click flag, so this looks like the tester's own mistake or an unfinished goal rather than clear app misbehaviour. The evidence does not support a specific bug.",
+        "checks_used": 2
+      }
+    },
+    {
+      "goal": "Open the note 'Shopping list', go back to the notes list without changing anything, reopen the note 'Shopping list', and check that its text is still shown in the note editor and the note is still listed on the notes list.",
+      "start_action": 143,
+      "n_actions": 5,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.6,
+        "reason": "The tester only opened the 'Shopping list' note and navigated back without editing. The after-screen lists 'Shopping list' on the notes list and shows 'Milk and eggs with bread' in the note editor, so the text and the listing appear intact. The screen layout is somewhat confusing, and the original note text was never displayed before the goal, so confidence is moderate.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the More options button on the notes list, choose the option to change the view or settings if available, and check that the notes 'Groceries list' and 'Shopping list' are still listed after returning to the notes list",
+      "start_action": 148,
+      "n_actions": 2,
+      "end": "budget",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.5,
+        "reason": "The tester opened Settings from the More options menu, which is a valid path toward the goal. The goal asks to verify notes are listed after returning to the notes list, but the tester never returned to the notes list; the current screen is SettingsActivity. The goal is unfinished, not a app bug, and there is no evidence of wrong behavior. A check could return to the notes list to verify the notes, which is cheap.",
+        "checks_used": 0
+      }
+    }
+  ],
+  "reports": [
+    {
+      "bug_type": "wrong_logic",
+      "description": "After searching 'Milk', the search field shows 'Milk', but the list still shows 'General note' and 'Shopping list' (content 'Groceries'). Neither contains 'Milk', and the goal requires 'General note' not to be shown.",
+      "evidence": "[4] EditText \"Milk\" hint=\"Search\"; [9] TextView \"General note\"; [10] TextView \"Shopping list\"; [11] EditText \"Groceries\"",
+      "confidence": 0.7,
+      "goal": "Tap the Search button on the notes list, type the text 'Milk' into the search field, and check that no notes are listed, or that only notes containing 'Milk' are shown, and that 'General note' is not shown",
+      "action_index": 54,
+      "reporter": "verifier",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity",
+        "checks_used": 0
+      }
+    },
+    {
+      "bug_type": "data_loss",
+      "description": "After restart the notes list shows only 'Bread' and 'General note'. 'Shopping list' is gone, and its earlier 'Groceries' content no longer appears. The tester's typing may have overwritten or renamed that note, so this looks like lost note data, though the tester's own actions could account for part of it.",
+      "evidence": "Before: [6] TextView \"Shopping list\" {click} and [7] EditText \"Groceries\". After restart: [5] TextView \"Bread\", [6] TextView \"General note\" {click}, and no 'Shopping list' entry.",
+      "confidence": 0.55,
+      "goal": "Tap the Create a new note button, type the text 'Bread' into the note, go back to the notes list, and check that a note containing 'Bread' is listed alongside 'General note' and 'Shopping list'",
+      "action_index": 79,
+      "reporter": "verifier",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity",
+        "checks_used": 1
+      }
+    },
+    {
+      "bug_type": "wrong_display",
+      "description": "The Tea note is listed, but Bread, General note and Groceries are not visible in the list, and the Groceries editor now shows empty text where it previously showed 'Groceries'. Scrolling did not reveal the missing items, and no checks remain, so this is an uncertain report.",
+      "evidence": "[5] TextView \"Shopping list\" {click}, [6] TextView \"Tea\", [7] EditText \"\" hint=\"Insert text here\" id=text_note_view; previously [5] TextView \"Bread\", [8] EditText \"Groceries\"",
+      "confidence": 0.45,
+      "goal": "Tap the Create a new note button, type the text 'Tea' into the note, go back to the notes list, and check that a note containing 'Tea' is listed alongside 'Bread', 'General note', 'Shopping list' and 'Groceries'",
+      "action_index": 98,
+      "reporter": "verifier",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity",
+        "checks_used": 2
+      }
+    },
+    {
+      "bug_type": "wrong_logic",
+      "description": "After typing 'Shopping' into search_query, the notes list still shows both 'General note' (element 9) and 'Shopping list' (element 10). The goal expected the filter to hide 'General note', so the search did not filter the list as the user would expect.",
+      "evidence": "[4] EditText \"Shopping\" hint=\"Search\" id=search_query; [9] TextView \"General note\" {click} is still present after the search text was entered",
+      "confidence": 0.7,
+      "goal": "Tap the Search button on the notes list, type the text 'Shopping' into the search field, and check that only the 'Shopping list' note is shown while 'General note' is not shown",
+      "action_index": 103,
+      "reporter": "verifier",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity",
+        "checks_used": 0
+      }
+    },
+    {
+      "bug_type": "wrong_logic",
+      "description": "The search field reads 'Shopping', but 'General note' is still shown as a TextView at [9] alongside 'Shopping list'. The goal expects only 'Shopping list' to appear, so the search filter appears to return a wrong result. The evidence is somewhat ambiguous because the ViewPager tab strip may not have refreshed, so confidence is moderate.",
+      "evidence": "[4] EditText \"Shopping\" hint=\"Search\"; [9] TextView \"General note\" {click}; [10] TextView \"Shopping list\"",
+      "confidence": 0.55,
+      "goal": "With the search field showing 'Shopping', tap the Previous arrow on the search bar and check that the search results still show only the 'Shopping list' note and that 'General note' is not shown",
+      "action_index": 106,
+      "reporter": "verifier",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity",
+        "checks_used": 1
+      }
+    },
+    {
+      "bug_type": "wrong_logic",
+      "description": "The search field shows 'Xyz', but the notes list still displays 'General note', 'Groceries list' and 'Shopping list'. None of these titles contain 'Xyz', so the search should have hidden them. The filter did not apply to the list.",
+      "evidence": "[4] EditText \"Xyz\" hint=\"Search\" id=search_query, followed by [9] TextView \"General note\", [10] TextView \"Groceries list\", [11] TextView \"Shopping list\"",
+      "confidence": 0.7,
+      "goal": "Tap the Search button on the notes list, type the text 'Xyz' into the search field, and check that no notes are shown in the results and that 'General note', 'Groceries list' and 'Shopping list' are all hidden",
+      "action_index": 130,
+      "reporter": "verifier",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity",
+        "checks_used": 0
+      }
+    },
+    {
+      "bug_type": "wrong_logic",
+      "description": "The search field now contains 'Groceries', but the list still shows 'General note' and 'Shopping list' alongside 'Groceries list', so the search did not filter the notes as the goal required.",
+      "evidence": "[4] EditText \"Groceries\" hint=\"Search\" id=search_query; [9] TextView \"General note\"; [11] TextView \"Shopping list\" {click}",
+      "confidence": 0.7,
+      "goal": "Clear the search field text 'Xyz', type the text 'Groceries' into the search field, and check that only the 'Groceries list' note is shown while 'General note' and 'Shopping list' are not shown",
+      "action_index": 133,
+      "reporter": "verifier",
+      "extra": {
+        "activity": "org.fossify.notes.activities.MainActivity",
+        "checks_used": 0
+      }
+    }
+  ],
+  "llm": {
+    "calls": 223,
+    "api_calls": 194,
+    "input_tokens": 127606,
+    "output_tokens": 75329,
+    "cache_read": 197952,
+    "cache_write": 4656,
+    "cost_usd": 0.05298661999999999
+  },
+  "seconds": 921.4
+}
