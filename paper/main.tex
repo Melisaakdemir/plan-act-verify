@@ -1,0 +1,456 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+
+\begin{document}
+
+\title{Plan, Act, Verify: A Cost-Aware LLM Agent with an\\Explicit Test Oracle for Android GUI Testing}
+
+\author{\IEEEauthorblockN{Melisa Akdemir}
+\IEEEauthorblockA{Bo\u{g}azi\c{c}i University, Istanbul, Turkey}}
+
+\maketitle
+
+\begin{abstract}
+Automated GUI testing tools explore Android apps well but rarely know when an app
+behaves wrongly; their only reliable oracle is a crash. We present Plan, Act, Verify,
+an LLM agent that tests an app through its accessibility tree. A planner proposes one
+functional test goal at a time, an executor pursues it in a ReAct-style loop, and a
+separate verifier sub-agent judges each finished goal, optionally taking up to two
+checking actions before it reports a bug. We isolate the verifier in a controlled
+ablation on two open-source apps with twelve injected bugs and on their clean builds,
+over 30 runs of 150 actions each, at a total API cost of \$2.73. A verifier on the
+same small model cut false reports on clean builds from 9.7 to 2.3 per 100 actions,
+and a larger verifier model cut them to 0.3 and raised report precision from 0.27 to
+0.78, at four times the cost per run. Both verifiers, however, halved bug-level recall
+(0.20 to 0.10): the verifier attributed a real wrong-note-type bug to the tester's own
+mistakes because it could not see the intermediate screens. All LLM configurations
+triggered the reachable crash bug in 8 of 9 runs, Monkey in none. Exploration, not
+judgement, limited detection: 7 of the 10 functional bugs were never reached.
+\end{abstract}
+
+\begin{IEEEkeywords}
+GUI testing, Android, LLM agents, test oracle, non-crash functional bugs
+\end{IEEEkeywords}
+
+% ---------------------------------------------------------------------------
+\section{Introduction}
+
+Mobile apps are tested mostly through their GUI. Random tools such as Monkey~\cite{monkey}
+and model-based tools such as DroidBot~\cite{droidbot} generate inputs cheaply, but the
+only failure they can recognise is a crash. Even crashes are hard: on the Themis
+benchmark of 52 real crash bugs, 18 were found by none of six state-of-the-art
+tools~\cite{themis}. Non-crash functional bugs, where the app keeps running but behaves
+wrongly, are harder still, because nothing signals that something failed~\cite{xiong2023}.
+
+Large language models (LLMs) can read a screen, reason about what an app is for, and
+judge whether what happened matches what a user expects. Recent systems use them to
+drive exploration~\cite{gptdroid,droidagent,scengen} and as test
+oracles~\cite{ollm,trident}. The main weakness reported for LLM oracles is false
+positives~\cite{ollm,displaybugs}: a model that flags every oddity produces reports
+nobody can act on.
+
+This paper studies the oracle role directly. Our agent separates \emph{acting} from
+\emph{judging}: an executor drives the app toward a goal, and a verifier sub-agent,
+which did not choose the actions, decides whether the app behaved correctly and may
+gather more evidence before it reports. We ask:
+
+\begin{itemize}
+\item \textbf{RQ1 (Exploration):} Within the same action budget, does the agent
+trigger more known crash bugs than a random baseline?
+\item \textbf{RQ2 (Oracle):} Does an explicit verifier detect non-crash functional
+bugs more accurately than an agent that must notice bugs while acting?
+\item \textbf{RQ3 (Cost--accuracy):} How much accuracy does a more capable verifier
+model add, against its extra cost?
+\end{itemize}
+
+Our contributions are (i) a planner--executor--verifier agent with a tool layer and two
+feedback loops for Android GUI testing, (ii) a controlled ablation that removes the
+verifier or swaps only its model, evaluated against an injected-bug list fixed before
+any run and against clean builds, and (iii) an analysis of why the verifier rejected
+real bugs, traced to its inputs and instructions. Code, bug patches, all 30 run logs and
+the labelled reports are public.\footnote{\url{https://github.com/Melisaakdemir/plan-act-verify}}
+
+% ---------------------------------------------------------------------------
+\section{Related Work}
+
+\textbf{LLM agents for GUI exploration.} GPTDroid frames testing as iterative question
+answering over the GUI and reasons about app functionality~\cite{gptdroid}. DroidAgent
+sets its own testing goals and pursues them autonomously~\cite{droidagent}. ScenGen
+organises testing as a closed loop of perception, planning, execution, verification and
+recording across cooperating agents~\cite{scengen}. These systems follow the pattern of
+interleaved reasoning and acting~\cite{react}. LLMDroid calls the LLM only when coverage
+stalls and keeps most of the benefit at a fraction of the cost~\cite{llmdroid}; its cost
+analysis targets exploration rather than the judgement of whether a bug occurred.
+
+\textbf{LLMs as test oracles.} OLLM used a multimodal LLM as an oracle on 71 documented
+non-crash bugs, detected about half of them, and named randomness and false positives as
+the key limitations~\cite{ollm}. Trident combines explorer, monitor and detector
+agents~\cite{trident}; its ablation removes components such as bug examples and
+chain-of-thought prompting, not the detector role as a whole. Property-based approaches
+infer app properties and check them during testing~\cite{xiong2024pbt,xiong2026prop}. A
+study of setting-related display bugs found that multimodal models judging single
+screenshots without a baseline produced mostly false alarms~\cite{displaybugs}.
+
+\textbf{Our position.} We isolate the verifier in an ablation (no verifier, small
+verifier, large verifier) with everything else fixed, measure false reports on bug-free
+builds, and report cost per run alongside accuracy. The agent is text-only and runs on
+a small, low-cost model by default.
+
+% ---------------------------------------------------------------------------
+\section{Approach}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, minimum height=7mm, minimum width=17mm,
+              align=center, font=\footnotesize},
+  llm/.style={box, fill=blue!8},
+  plain/.style={box, fill=gray!10},
+  arr/.style={-{Stealth[length=2mm]}, thick},
+  lab/.style={font=\scriptsize, align=center}]
+\node[llm] (plan) {Planner\\\scriptsize small model};
+\node[llm, right=9mm of plan] (exec) {Executor\\\scriptsize small model};
+\node[plain, right=9mm of exec] (tools) {Tool layer\\\scriptsize uiautomator2};
+\node[plain, below=8mm of tools] (emu) {Emulator\\\scriptsize app under test};
+\node[llm, below=8mm of exec] (ver) {Verifier\\\scriptsize small / large};
+\node[plain, below=8mm of plan] (rep) {Bug reports};
+\node[plain, below=6mm of emu] (mon) {Crash monitor\\\scriptsize logcat, no LLM};
+\draw[arr] (plan) -- node[lab, above]{goal} (exec);
+\draw[arr] (exec) -- node[lab, above]{action} (tools);
+\draw[arr] (tools) -- (emu);
+\draw[arr] (emu.west) to[bend left=20] node[lab, above, pos=0.35]{screen +\\feedback} (exec.south east);
+\node[lab, above=1mm of tools] {inner loop: act, observe};
+\draw[arr] (exec) -- node[lab, left]{goal ends:\\before/after\\screens, trace} (ver);
+\draw[arr, dashed] (ver) -- node[lab, below]{check actions\\(max 2)} (emu);
+\draw[arr] (ver) -- node[lab, below]{bug} (rep);
+\draw[arr] (mon) -| node[lab, pos=0.75, left]{crash} (rep);
+\draw[arr, dotted] (emu) -- (mon);
+\end{tikzpicture}
+\caption{Agent architecture. Blue boxes are LLM roles. The executor's inner loop acts
+and observes; the verifier's outer loop judges each finished goal and may re-check the
+app before reporting. Crashes are detected from logcat without any LLM call.}
+\label{fig:arch}
+\end{figure}
+
+Fig.~\ref{fig:arch} shows the agent. All LLM roles return structured JSON constrained
+by a schema; every call, prompt and response is logged with its token counts.
+
+\textbf{Screen representation.} The tool layer dumps the accessibility tree through
+uiautomator2~\cite{u2}, waits until two consecutive dumps are equal (so a half-rendered
+screen is never read), keeps visible elements that are interactive or carry text, and
+numbers them. A clickable row without its own text takes its label from up to three
+child texts; an empty editable field is shown with its hint marked as a placeholder, so
+the model does not mistake a hint for content. Each element line lists class, text,
+description, resource id and flags (\texttt{click}, \texttt{long}, \texttt{edit},
+\texttt{scroll}, checked state).
+
+\textbf{Tools.} \texttt{click}, \texttt{long\_click}, \texttt{type\_text},
+\texttt{scroll}, \texttt{back} and \texttt{restart\_app} act on numbered elements;
+\texttt{get\_screen}, \texttt{report\_bug} and \texttt{read\_crash\_log} complete the
+set. Invalid arguments return an explanatory error instead of failing silently. If
+another app comes to the front, the agent relaunches the app under test.
+
+\textbf{Planner.} Given the current screen and the goals tried so far, the planner
+proposes one functional test goal, for example ``create a note, leave the screen, and
+check that the note persists''. It is called every 10 actions or after 3 actions that
+did not change the screen, so planning calls stay sparse~\cite{llmdroid}.
+
+\textbf{Executor (inner loop).} The executor pursues the goal one action at a time in a
+ReAct style~\cite{react}: it writes a short rationale and returns one action, or signals
+that the goal is done or impossible. After every action it receives the new screen and
+explicit feedback (``FAILED: \dots'', ``the screen did NOT change''). A goal ends after
+15 actions. During the pilot we saw the executor alternate between opening and closing
+a menu: the screen changed every step, so the stall counter never fired. We therefore
+count visits to each screen within a goal; on the third visit the feedback warns that
+the executor is going in circles, and on the fourth the goal ends. This was the only
+change made after the pilot, and it was made before any experiment ran.
+
+\textbf{Verifier (outer loop).} When a goal ends, the verifier receives the goal, the
+screens before and after it, and the executor's action trace with rationales. Its
+instructions define the four bug types and list what is \emph{not} a bug: the tester's
+own mistakes, unfinished goals, empty states and normal platform behaviour. It may
+answer \emph{check} and take an action (for example \texttt{restart\_app} to see whether
+data persisted) up to two times before it must decide \emph{bug} or \emph{no bug}. The
+checking actions make it a sub-agent rather than a one-shot classifier; they count
+against the shared 150-action budget.
+
+\textbf{Crash monitor.} After every action the monitor reads the crash buffer of
+logcat. A crash is recorded with its exception and stack, the app is restarted, and
+the planner chooses a new goal.
+
+% ---------------------------------------------------------------------------
+\section{Experimental Setup}
+
+\begin{table}[t]
+\caption{Configurations. All share the action budget (150 per run), prompts and tools.}
+\label{tab:configs}
+\centering\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+ID & Configuration & Purpose \\
+\midrule
+C0 & Monkey~\cite{monkey}, 150 events & random baseline \\
+C2 & planner + executor; executor flags bugs & ablation: no verifier \\
+C3 & full agent, all roles on Claude Haiku 5.5 & main system \\
+C4 & as C3, verifier on Claude Sonnet 5.5 & cost--accuracy \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Configurations.} Table~\ref{tab:configs} lists the configurations. In C2 the
+executor's output schema has two extra fields (bug type and description), so it can
+report while acting; C3 and C4 differ only in the verifier's model. Models run with
+low reasoning effort; the system prompt is cached. Each configuration ran 3 times on
+the buggy build of each app (run index used as the sampling seed for Monkey and as
+part of the LLM response-cache key) and once on each clean build. Monkey cannot report
+non-crash bugs, so it ran only on buggy builds. That gives 30 runs.
+
+\textbf{Apps.} Fossify Notes (text and checklist notes) and Orgzly (an outliner for Org
+files with notebooks, TODO states and saved searches) are open-source F-Droid apps with
+data-saving features and native widgets that expose text in the accessibility tree.
+Both were built from source at fixed commits. Every run starts from cleared app data.
+For Orgzly, the notification permission is pre-granted and a ``What's new'' dialog is
+dismissed after each reset, identically for every configuration.
+
+\begin{table}[t]
+\caption{Injected bugs. Each is a minimal source change in a separate feature.}
+\label{tab:bugs}
+\centering\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+ID & Type & Faulty behaviour \\
+\midrule
+N1 & data loss & edited checklist item reverts after restart \\
+N2 & wrong logic & ``delete checked items'' deletes unchecked ones \\
+N3 & wrong display & checked-items header counts one too many \\
+N4 & wrong logic & ascending title sort orders Z to A \\
+N5 & wrong navigation & ``Text note'' creates a checklist \\
+NC & crash & deleting the last item throws \\
+\midrule
+O1 & data loss & content edits of a note are dropped \\
+O2 & wrong logic & ``To Do'' search lists non-TODO notes \\
+O3 & wrong logic & toggle-state button never marks DONE \\
+O4 & wrong display & notebook card always says ``Not modified'' \\
+O5 & wrong navigation & drawer searches open the next search \\
+OC & crash & renaming a notebook to one character throws \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Ground truth.} Table~\ref{tab:bugs} lists the twelve bugs: five non-crash
+functional bugs per app, one per bug type of Xiong et al.~\cite{xiong2023} plus a second
+logic bug, and one crash bug per app. The list, with file, line, expected and faulty
+behaviour, was committed before any experiment run. A script drives each bug through
+the agent's own tool layer; every bug was observed on the buggy build and not on the
+clean build before the experiments.
+
+\textbf{Deviations from the proposal.} (i) To fit the project's time frame, RQ1 uses the
+two injected crash bugs instead of a Themis subset, the fallback named in the proposal;
+the Themis apps target Android 6--7, a compatibility risk on the arm64 emulator
+(Android API 37) used here. A crash counts when a stack frame
+contains the bug's method. (ii) DroidBot was dropped for time and compatibility; Monkey
+remains the external baseline. (iii) Clean builds were run once per configuration.
+
+\textbf{Metrics.} The author labelled every report by hand: a report matches bug $X$ if it points at $X$'s feature and
+describes the misbehaviour $X$ injects; otherwise it is a false report (all reports on
+clean builds are false). We report report-level precision, bug-level recall per run
+over the five functional bugs of the app, their F1, false reports per 100 actions on
+clean builds, and cost per run from logged tokens and list prices.
+
+% ---------------------------------------------------------------------------
+\section{Results}
+
+\begin{table}[t]
+\caption{Main results (mean over runs; precision pooled over reports).}
+\label{tab:main}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & Precision & Recall & F1 & False rep./ & Cost/run \\
+ & (buggy) & (buggy) & (buggy) & 100 act.\ (clean) & (USD) \\
+\midrule
+C0 Monkey & -- & 0.00 & 0.00 & -- & 0.00 \\
+C2 no verifier & 0.27 {\scriptsize(13/48)} & 0.20 & 0.22 & 9.7 & 0.05 \\
+C3 small verifier & 0.20 {\scriptsize(3/15)} & 0.10 & 0.14 & 2.3 & 0.06 \\
+C4 large verifier & \textbf{0.78} {\scriptsize(7/9)} & 0.10 & 0.16 & \textbf{0.3} & 0.24 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{Runs (of 3) in which each bug was detected. Bugs found by no configuration
+are omitted: N1, N2, N4, O1, O2, O4, O5, OC.}
+\label{tab:perbug}
+\centering\footnotesize
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Bug & Type & C0 & C2 & C3 & C4 \\
+\midrule
+N3 & wrong display & 0 & 2 & 3 & 3 \\
+N5 & wrong navigation & 0 & 2 & 0 & 0 \\
+O3 & wrong logic & 0 & 2 & 0 & 0 \\
+NC & crash & 0 & 3 & 3 & 2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{RQ1: crash bugs.} The Notes crash (NC) was triggered in 8 of the 9 LLM-agent
+runs, on average after about 35 actions, and in none of the three Monkey runs
+(Table~\ref{tab:perbug}). Triggering it requires creating a checklist, adding an item,
+selecting it with a long press and choosing \emph{Delete}; the LLM goals reach this
+sequence naturally (``delete the item and check that it is gone''), while random events
+do not. No configuration triggered the Orgzly crash (OC), which needs a notebook
+renamed to a single character, an input no goal proposed. With 150 events per run,
+Monkey is a weak baseline here; the comparison shows that goal-directed exploration
+reaches a multi-step feature, not that the agent beats random testing in general.
+
+\textbf{RQ2: the verifier.} Table~\ref{tab:main} summarises the oracle results. On clean
+builds, where every report is false, the verifier reduced false reports from 9.7 per 100
+actions (C2) to 2.3 (C3) and 0.3 (C4). The effect held in both apps: on Notes from 18.0
+to 4.7 and 0.0, on Orgzly from 1.3 to 0.0 and 0.7. Across all builds the executor in C2
+made 77 reports, the small verifier 22 and the large verifier 10. The small verifier said
+\emph{bug} in 22 of 281 judgements (7.8\%), the large one in 10 of 297 (3.4\%); both used
+about one checking action per three judgements.
+
+Fewer reports, however, came with fewer bugs. Mean recall fell from 0.20 (C2) to 0.10
+(C3, C4), and C2 found three distinct bugs (N3, N5, O3) against one (N3) for C3 and C4
+(Table~\ref{tab:perbug}). Precision on buggy builds did not improve with the small
+verifier (0.27 to 0.20) and improved sharply with the large one (0.78). F1 is low for all
+configurations and its differences are within one standard deviation (Fig.~\ref{fig:f1}).
+Hypothesis H2 of the proposal (higher recall at no loss of precision) is therefore not
+supported; the verifier traded recall for fewer false reports.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\columnwidth]{figs/fig_f1.pdf}
+\caption{F1 on non-crash bugs per configuration (mean and standard deviation over 6 runs:
+3 per app).}
+\label{fig:f1}
+\end{figure}
+
+\textbf{RQ3: cost.} The 30 runs cost \$2.73 in total. A small-model run cost \$0.05--0.06;
+C4 cost \$0.24, of which the verifier accounted for about 85\% although it made a fifth
+of the calls (Fig.~\ref{fig:cost}). The large verifier is the only configuration whose
+reports are mostly correct (7 of 9) and the only one with almost no false reports on
+clean builds, at four times the cost per run. Its recall is no higher than the small
+verifier's: extra model capacity bought precision, not detection. Runs took 13--16
+minutes, about six seconds per action, dominated by model latency and by waiting for
+stable screens.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\columnwidth]{figs/fig_cost_f1.pdf}
+\caption{Mean F1 against mean cost per run.}
+\label{fig:cost}
+\end{figure}
+
+% ---------------------------------------------------------------------------
+\section{Discussion}
+
+\textbf{Why the verifier rejected real bugs.} N5 (choosing ``Text note'' creates a
+checklist) shows the mechanism. The small and large verifiers saw its effect eight times
+and rejected it every time, with reasons such as ``the checklist type was the tester's
+own choice, not an app fault'' and ``an empty checklist placeholder is expected for a
+newly created checklist note''. Two factors combine. First, the verifier sees only the
+screens before and after a goal, not the dialog in which ``Text note'' was selected, so
+it cannot tell whether the executor chose the wrong type or the app ignored the choice.
+Second, its instructions say that the tester's mistakes are not bugs, and the executor
+does make mistakes, so ambiguity is resolved against the app. In C2 the executor itself
+had selected ``Text note'' and therefore recognised the fault. A third pattern was
+goal-anchoring: when the stated check passed (``the note is listed''), the verifier
+accepted the goal although the screen showed an unexpected note type.
+
+O3 was missed for a different reason. C3 and C4 changed note states through the note's
+state dialog, which works; only C2 used the selection toolbar's toggle button, where
+the bug lives. The verifier correctly judged what it saw. This is an exploration effect,
+and with three runs per setting it may be chance.
+
+\textbf{Where false reports come from.} Of 86 false reports, 46 claimed that a search
+did not filter a list; 20 claimed that the Notes counter did not match the number of
+notes; 7 concerned fold or expand controls. These are misreadings of app behaviour: the
+Notes search highlights matches inside the current note rather than filtering, and Orgzly
+filters only after a query is submitted. The verifier removed nearly all counter and
+fold reports but fewer search reports (16 remained in C3), plausibly because its own
+instructions list ``a filter or search returns wrong results'' as a bug type.
+
+\textbf{Exploration is the bottleneck.} Seven of the ten functional bugs were never
+reached by any configuration. Detecting them needs a specific multi-step check: restart
+the app after editing an item (N1), use a menu entry on checked items (N2), sort by
+title in a checklist's own menu (N4), or submit a saved search (O2, O5). Goals were
+plausible but generic, and judgement cannot help with bugs that are never exercised.
+
+\textbf{Implications.} A separate verifier is effective at what the literature names
+as the main weakness of LLM oracles, false positives, and a larger verifier model
+helps most there. To keep recall, the verifier should receive the intermediate screens
+of the trace, and on a suspected tester mistake it should reproduce the step itself
+(for example, create a text note) instead of discarding the observation.
+
+\textbf{Threats to validity.} \emph{Internal:} the author injected the bugs and labelled
+the reports; the bug list was committed before any run, all raw reports and labels are
+published, and the labelling rule is written down. LLM outputs vary between runs; with
+three runs per configuration the differences in F1 are not statistically significant,
+and we report them as tendencies. \emph{External:} injected bugs may be easier or harder
+than real bugs; two apps and ten functional bugs are a small sample; the agent reads
+text only, so purely visual bugs are out of scope. \emph{Construct:} Monkey with 150
+events is a weak baseline, and the crash comparison rests on a single reachable bug.
+
+% ---------------------------------------------------------------------------
+\section{Conclusion}
+
+We built a planner--executor--verifier agent for Android GUI testing and isolated the
+verifier in a controlled ablation with a ground truth fixed in advance. A separate
+verifier reduced false reports on bug-free builds by a factor of four (small model)
+to thirty (large model), and the large verifier made most of its reports correct, for
+\$0.24 per run. The price was recall: the verifier rejected real bugs that it could not
+distinguish from tester mistakes. Future work should give the verifier the full visual
+trace and let it reproduce suspected tester errors, and should direct exploration toward
+persistence and state checks, where most functional bugs went unreached.
+
+% ---------------------------------------------------------------------------
+\begin{thebibliography}{99}
+\bibitem{themis} T.~Su, J.~Wang, and Z.~Su, ``Benchmarking automated GUI testing for
+Android against real-world bugs,'' in \emph{Proc. ESEC/FSE}, 2021, pp.~119--130.
+\bibitem{droidbot} Y.~Li, Z.~Yang, Y.~Guo, and X.~Chen, ``DroidBot: A lightweight
+UI-guided test input generator for Android,'' in \emph{Proc. ICSE-C}, 2017, pp.~23--26.
+\bibitem{gptdroid} Z.~Liu \emph{et al.}, ``Make LLM a testing expert: Bringing
+human-like interaction to mobile GUI testing via functionality-aware decisions,'' in
+\emph{Proc. ICSE}, 2024.
+\bibitem{droidagent} J.~Yoon, R.~Feldt, and S.~Yoo, ``Intent-driven mobile GUI testing
+with autonomous large language model agents,'' in \emph{Proc. ICST}, 2024, pp.~129--139.
+\bibitem{llmdroid} C.~Wang, T.~Liu, Y.~Zhao, M.~Yang, and H.~Wang, ``LLMDroid:
+Enhancing automated mobile app GUI testing coverage with large language model
+guidance,'' \emph{Proc. ACM Softw. Eng.}, vol.~2, no.~FSE, pp.~1001--1022, 2025.
+\bibitem{trident} Z.~Liu \emph{et al.}, ``Seeing is believing: Vision-driven non-crash
+functional bug detection for mobile apps,'' \emph{IEEE Trans. Softw. Eng.}, vol.~51,
+no.~12, pp.~3452--3466, 2025.
+\bibitem{ollm} B.~Ju \emph{et al.}, ``A study of using multimodal LLMs for non-crash
+functional bug detection in Android apps,'' in \emph{Proc. APSEC}, 2024, pp.~61--70.
+\bibitem{xiong2023} Y.~Xiong \emph{et al.}, ``An empirical study of functional bugs in
+Android apps,'' in \emph{Proc. ISSTA}, 2023, pp.~1319--1331.
+\bibitem{react} S.~Yao \emph{et al.}, ``ReAct: Synergizing reasoning and acting in
+language models,'' in \emph{Proc. ICLR}, 2023.
+\bibitem{scengen} S.~Yu \emph{et al.}, ``Scenario-guided LLM-based mobile app GUI
+testing,'' \emph{ACM Trans. Softw. Eng. Methodol.}, 2026, doi: 10.1145/3816025.
+\bibitem{xiong2024pbt} Y.~Xiong, T.~Su, J.~Wang, J.~Sun, G.~Pu, and Z.~Su, ``General
+and practical property-based testing for Android apps,'' in \emph{Proc. ASE}, 2024,
+pp.~53--64.
+\bibitem{xiong2026prop} Y.~Xiong \emph{et al.}, ``From exploration to specification:
+LLM-based property generation for mobile app testing,'' arXiv:2604.13463, 2026.
+\bibitem{monkey} Android Developers, ``UI/Application Exerciser Monkey.'' [Online].
+Available: \url{https://developer.android.com/studio/test/other-testing-tools/monkey}
+\bibitem{displaybugs} H.~Huang, W.~Liu, J.~Gu, and R.~Wu, ``Spotting setting-related
+UI display bugs in Android apps,'' arXiv:2607.04120, 2026.
+\bibitem{u2} openatx, ``uiautomator2: Android UI automation framework for Python.''
+[Online]. Available: \url{https://github.com/openatx/uiautomator2}
+\end{thebibliography}
+
+\end{document}
