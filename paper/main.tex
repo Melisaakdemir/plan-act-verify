@@ -32,9 +32,12 @@ same small model cut false reports on clean builds from 9.7 to 2.3 per 100 actio
 and a larger verifier model cut them to 0.3 and raised report precision from 0.27 to
 0.78, at four times the cost per run. Both verifiers, however, halved bug-level recall
 (0.20 to 0.10): the verifier attributed a real wrong-note-type bug to the tester's own
-mistakes because it could not see the intermediate screens. All LLM configurations
-triggered the reachable crash bug in 8 of 9 runs, Monkey in none. Exploration, not
-judgement, limited detection: 7 of the 10 functional bugs were never reached.
+mistakes. A follow-up configuration that also showed the verifier the screen after every
+action raised the small verifier's precision from 0.20 to 0.40, found two bugs that no earlier verifier had
+reported, and still rejected the same bug, now with the selection dialog in view, which
+points to the verifier's instructions rather than its inputs. The LLM agent triggered
+the reachable crash bug in 10 of 12 runs, Monkey in none. Exploration, not judgement,
+limited detection: 6 of the 10 functional bugs were never reported.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -75,9 +78,10 @@ model add, against its extra cost?
 The contributions of this paper are (i) a planner--executor--verifier agent with a tool layer and two
 feedback loops for Android GUI testing, (ii) a controlled ablation that removes the
 verifier or swaps only its model, evaluated against an injected-bug list fixed before
-any run and against clean builds, and (iii) an analysis of why the verifier rejected
-real bugs, traced to its inputs and instructions. Code, bug patches, all 30 run logs and
-the labelled reports are public.\footnote{\url{https://github.com/Melisaakdemir/plan-act-verify}}
+any run and against clean builds, (iii) an analysis of why the verifier rejected
+real bugs, and (iv) a follow-up configuration that tests this analysis by giving the
+verifier the intermediate screens. Code, bug patches, all 38 run logs and the labelled
+reports are public.\footnote{\url{https://github.com/Melisaakdemir/plan-act-verify}}
 
 % ---------------------------------------------------------------------------
 \section{Related Work}
@@ -202,6 +206,7 @@ C0 & Monkey~\cite{monkey}, 150 events & random baseline \\
 C2 & planner + executor; executor flags bugs & ablation: no verifier \\
 C3 & full agent, all roles on Claude Haiku 5.5 & main system \\
 C4 & as C3, verifier on Claude Sonnet 5.5 & cost--accuracy \\
+C5 & as C3, verifier also sees each step's screen & follow-up \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -213,6 +218,16 @@ low reasoning effort; the system prompt is cached. Each configuration ran 3 time
 the buggy build of each app (run index used as the sampling seed for Monkey and as
 part of the LLM response-cache key) and once on each clean build. Monkey cannot report
 non-crash bugs, so it ran only on buggy builds. That gives 30 runs.
+
+\textbf{Follow-up configuration (C5).} C5 was designed \emph{after} the 30 main runs
+had been analysed, to test the explanation given in Section~\ref{sec:disc} for the
+rejected bugs. It is identical to C3 except that the verifier's input also contains
+the screen after each of the executor's actions; prompts, model and budget are
+unchanged. Because planner and executor prompts are unchanged, each C5 run reuses the
+cached model responses of the C3 run with the same index and follows the same path
+until a verifier checking action makes the two runs diverge. C5 ran with the same
+schedule as C3 (8 runs), giving 38 runs in total. Its results are reported separately
+from the main comparison.
 
 \textbf{Apps.} Two open-source apps were selected from F-Droid~\cite{fdroid}, a note
 app and a to-do app, as planned in the proposal: Fossify Notes~\cite{fossify} (text and
@@ -291,29 +306,33 @@ C0 Monkey & -- & 0.00 & 0.00 & -- & 0.00 \\
 C2 no verifier & 0.27 {\scriptsize(13/48)} & 0.20 & 0.22 & 9.7 & 0.05 \\
 C3 small verifier & 0.20 {\scriptsize(3/15)} & 0.10 & 0.14 & 2.3 & 0.06 \\
 C4 large verifier & \textbf{0.78} {\scriptsize(7/9)} & 0.10 & 0.16 & \textbf{0.3} & 0.24 \\
+\midrule
+C5 small + steps & 0.40 {\scriptsize(10/25)} & 0.13 & 0.18 & 1.3 & 0.06 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{table}[t]
 \caption{Runs (of 3) in which each bug was detected. Bugs found by no configuration
-are omitted: N1, N2, N4, O1, O2, O4, O5, OC.}
+are omitted: N1, N4, O1, O2, O4, O5, OC.}
 \label{tab:perbug}
 \centering\footnotesize
-\begin{tabular}{@{}llcccc@{}}
+\begin{tabular}{@{}llccccc@{}}
 \toprule
-Bug & Type & C0 & C2 & C3 & C4 \\
+Bug & Type & C0 & C2 & C3 & C4 & C5 \\
 \midrule
-N3 & wrong display & 0 & 2 & 3 & 3 \\
-N5 & wrong navigation & 0 & 2 & 0 & 0 \\
-O3 & wrong logic & 0 & 2 & 0 & 0 \\
-NC & crash & 0 & 3 & 3 & 2 \\
+N2 & wrong logic & 0 & 0 & 0 & 0 & 1 \\
+N3 & wrong display & 0 & 2 & 3 & 3 & 2 \\
+N5 & wrong navigation & 0 & 2 & 0 & 0 & 0 \\
+O3 & wrong logic & 0 & 2 & 0 & 0 & 1 \\
+NC & crash & 0 & 3 & 3 & 2 & 2 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \textbf{RQ1: crash bugs.} The Notes crash (NC) was triggered in 8 of the 9 LLM-agent
-runs, on average after about 35 actions, and in none of the three Monkey runs
+runs of the main comparison (10 of 12 with C5), on average after about 35 actions in the
+main runs, and in none of the three Monkey runs
 (Table~\ref{tab:perbug}). Triggering it requires creating a checklist, adding an item,
 selecting it with a long press and choosing \emph{Delete}; the LLM goals reach this
 sequence naturally (``delete the item and check that it is gone''), while random events
@@ -338,6 +357,15 @@ configurations and its differences are within one standard deviation (Fig.~\ref{
 Hypothesis H2 of the proposal (higher recall at no loss of precision) is therefore not
 supported; the verifier traded recall for fewer false reports.
 
+\textbf{Follow-up: intermediate screens (C5).} With the screen after every action, the
+small verifier reported more often (29 \emph{bug} decisions in 309 judgements, 9.4\%)
+and more accurately: precision on buggy builds rose from 0.20 to 0.40 and false reports
+on clean builds fell from 2.3 to 1.3 per 100 actions. It found N2, which no other
+configuration reported, and O3, which only C2 had reported; both reports refer to an
+intermediate screen (the open menu after action 3; the note state after action 7).
+Mean recall rose from 0.10 to 0.13, still below C2. The cost per run rose by about
+7\%. With three runs per app these differences are indicative only.
+
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.85\columnwidth]{fig_f1}
@@ -346,7 +374,8 @@ supported; the verifier traded recall for fewer false reports.
 \label{fig:f1}
 \end{figure}
 
-\textbf{RQ3: cost.} The 30 runs cost \$2.73 in total. A small-model run cost \$0.05--0.06;
+\textbf{RQ3: cost.} The 30 main runs cost \$2.73 in total (\$3.24 with the eight C5
+runs). A small-model run cost \$0.05--0.06;
 C4 cost \$0.24, of which the verifier accounted for about 85\% although it made a fifth
 of the calls (Fig.~\ref{fig:cost}). The large verifier is the only configuration whose
 reports are mostly correct (7 of 9) and the only one with almost no false reports on
@@ -364,6 +393,7 @@ stable screens.
 
 % ---------------------------------------------------------------------------
 \section{Discussion}
+\label{sec:disc}
 
 \textbf{Why the verifier rejected real bugs.} N5 (choosing ``Text note'' creates a
 checklist) shows the mechanism. The small and large verifiers saw its effect eight times
@@ -378,6 +408,15 @@ had selected ``Text note'' and therefore recognised the fault. A third pattern w
 goal-anchoring: when the stated check passed (``the note is listed''), the verifier
 accepted the goal although the screen showed an unexpected note type.
 
+C5 separates the two factors. With the intermediate screens, the verifier saw the
+new-note dialog with \emph{Text note} selected in two C5 goals and still rejected N5,
+now reasoning that the tester had typed the text into the dialog's title field instead
+of the note body, which is a valid way to name a note; the screen after the goal showed
+an empty checklist. The missing information was
+therefore not the decisive factor for N5: the rule that tester mistakes are not bugs,
+applied whenever the tester's steps look imperfect, was. The extra screens helped
+where the evidence was unambiguous (N2, O3).
+
 O3 was missed for a different reason. C3 and C4 changed note states through the note's
 state dialog, which works; only C2 used the selection toolbar's toggle button, where
 the bug lives. The verifier correctly judged what it saw. This is an exploration effect,
@@ -391,17 +430,19 @@ filters only after a query is submitted. The verifier removed nearly all counter
 fold reports but fewer search reports (16 remained in C3), plausibly because its own
 instructions list ``a filter or search returns wrong results'' as a bug type.
 
-\textbf{Exploration is the bottleneck.} Seven of the ten functional bugs were never
-reached by any configuration. Detecting them needs a specific multi-step check: restart
-the app after editing an item (N1), use a menu entry on checked items (N2), sort by
-title in a checklist's own menu (N4), or submit a saved search (O2, O5). Goals were
+\textbf{Exploration is the bottleneck.} Six of the ten functional bugs were never
+reported by any configuration, and N2 only once. Detecting them needs a specific
+multi-step check: restart the app after editing an item (N1), use a menu entry on
+checked items (N2), sort by title in a checklist's own menu (N4), or submit a saved
+search (O2, O5). Goals were
 plausible but generic, and judgement cannot help with bugs that are never exercised.
 
 \textbf{Implications.} A separate verifier is effective at what the literature names
 as the main weakness of LLM oracles, false positives, and a larger verifier model
-helps most there. To keep recall, the verifier should receive the intermediate screens
-of the trace, and on a suspected tester mistake it should reproduce the step itself
-(for example, create a text note) instead of discarding the observation.
+helps most there. Giving the verifier the intermediate screens is cheap and raised its
+precision, but did not recover N5. To keep recall, the verifier should, on a suspected
+tester mistake, reproduce the step itself (for example, create a text note) instead of
+discarding the observation.
 
 \textbf{Threats to validity.} \emph{Internal:} the author injected the bugs and labelled
 the reports; the bug list was committed before any run, all raw reports and labels are
@@ -411,6 +452,8 @@ and they are reported as tendencies. \emph{External:} injected bugs may be easie
 than real bugs; two apps and ten functional bugs are a small sample; the agent reads
 text only, so purely visual bugs are out of scope. \emph{Construct:} Monkey with 150
 events is a weak baseline, and the crash comparison rests on a single reachable bug.
+C5 was designed after seeing the main results; it tests one explanation and is
+reported apart from the main comparison.
 
 % ---------------------------------------------------------------------------
 \section{Conclusion}
@@ -420,9 +463,11 @@ verifier was isolated in a controlled ablation with a ground truth fixed in adva
 verifier reduced false reports on bug-free builds by a factor of four (small model)
 to thirty (large model), and the large verifier made most of its reports correct, for
 \$0.24 per run. The price was recall: the verifier rejected real bugs that it could not
-distinguish from tester mistakes. Future work should give the verifier the full visual
-trace and let it reproduce suspected tester errors, and should direct exploration toward
-persistence and state checks, where most functional bugs went unreached.
+distinguish from tester mistakes. Giving the verifier the intermediate screens raised
+precision and exposed two further bugs at little extra cost, but did not change that
+attribution. Future work should let the verifier reproduce suspected tester errors, and
+should direct exploration toward persistence and state checks, where most functional
+bugs went unreached.
 
 % ---------------------------------------------------------------------------
 \begin{thebibliography}{99}

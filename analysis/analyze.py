@@ -30,6 +30,11 @@ CONFIG_NAMES = {"C0": "Monkey", "C1": "DroidBot", "C2": "No verifier",
                 "C5": "Full (small) + steps"}
 
 
+# label placement in the cost-F1 scatter (points of C2, C3, C5 lie close together)
+LABEL_OFFSETS = {"C2": (6, 12, "left"), "C3": (6, -9, "left"), "C4": (0, -11, "center"),
+                 "C5": (8, 2, "left")}
+
+
 def load_runs(root: Path | None = None) -> list[dict]:
     runs = []
     for p in sorted((root or RUNS).glob("*/summary.json")):
@@ -150,8 +155,8 @@ def _figures(df: pd.DataFrame) -> None:
     agents = buggy[buggy.config.isin(["C2", "C3", "C4", "C5"])]
     if len(agents):
         g = agents.groupby("config").f1.agg(["mean", "std"]).reindex(["C2", "C3", "C4", "C5"]).dropna(how="all")
-        fig, ax = plt.subplots(figsize=(3.4, 2.2))
-        ax.bar([CONFIG_NAMES[c] for c in g.index], g["mean"], yerr=g["std"].fillna(0),
+        fig, ax = plt.subplots(figsize=(3.4, 2.4))
+        ax.bar([f"{c}\n{CONFIG_NAMES[c]}".replace(" + ", "\n+ ") for c in g.index], g["mean"], yerr=g["std"].fillna(0),
                color=[CONFIG_COLORS[c] for c in g.index], width=0.55, capsize=3,
                edgecolor="white", linewidth=2, error_kw={"elinewidth": 1, "ecolor": "#191919"})
         for i, (v, sd) in enumerate(zip(g["mean"], g["std"].fillna(0))):
@@ -171,11 +176,12 @@ def _figures(df: pd.DataFrame) -> None:
         for cfg, r in c.iterrows():
             ax.scatter(r.cost, r.f1, s=60, color=CONFIG_COLORS[cfg], edgecolor="white",
                        linewidth=1.5, zorder=3)
-            ax.annotate(f"{cfg} {CONFIG_NAMES[cfg]}", (r.cost, r.f1), xytext=(6, 4),
-                        textcoords="offset points", color="#191919")
+            dx, dy, ha = LABEL_OFFSETS.get(cfg, (6, 4, "left"))
+            ax.annotate(f"{cfg} {CONFIG_NAMES[cfg]}", (r.cost, r.f1), xytext=(dx, dy),
+                        textcoords="offset points", color="#191919", ha=ha, va="center")
         ax.set_xlabel("Mean cost per run (USD)")
         ax.set_ylabel("Mean F1")
-        ax.set_ylim(0, 1.05)
+        ax.set_ylim(0, 0.5)
         ax.set_xlim(0, max(c.cost.max() * 1.5, 0.01))
         ax.grid(color="#e6e6e6", linewidth=0.6)
         ax.set_axisbelow(True)

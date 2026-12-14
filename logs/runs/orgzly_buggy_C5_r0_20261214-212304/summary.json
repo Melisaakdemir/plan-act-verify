@@ -1,0 +1,597 @@
+{
+  "run_id": "orgzly_buggy_C5_r0_20261214-212304",
+  "config": "C5",
+  "app": "orgzly",
+  "build": "buggy",
+  "run": 0,
+  "budget": 150,
+  "date": "20261214-212304",
+  "exp": {
+    "kind": "agent",
+    "verifier": true,
+    "verifier_model": "small",
+    "verifier_sees_steps": true
+  },
+  "llm_mode": "real",
+  "small_model": "claude-haiku-5-5",
+  "verifier_model": "claude-haiku-5-5",
+  "actions": 150,
+  "activities": [
+    ".android.ui.main.MainActivity"
+  ],
+  "crashes": [],
+  "first_crash_at": null,
+  "goals": [
+    {
+      "goal": "Tap the floating action button to create a new notebook named 'Groceries', save it, and check that a notebook titled 'Groceries' appears in the Notebooks list",
+      "start_action": 0,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "After tapping Create, the Notebooks list shows a CardView titled 'Groceries | Notebook modification time | Not modified' alongside the existing notebook, so the goal outcome is supported by the screen. The tester's extra fab click in action 2 was a repeated tap but did not cause a visible failure.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the Search button in the Notebooks screen, type 'Groceries' into the search field, and check that the results list shows the 'Groceries' notebook and no longer shows 'Getting Started with Orgzly'",
+      "start_action": 4,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "bug",
+        "bug_type": "wrong_logic",
+        "confidence": 0.7,
+        "reason": "After typing 'Groceries' into the search field, the results list still shows the 'Getting Started with Orgzly' notebook card alongside 'Groceries'. The test goal expected that 'Getting Started with Orgzly' would no longer appear in results, so the search filter did not exclude it. This is a wrong_logic bug. Some ambiguity remains because the search may not have been applied yet, but the query is visible in the field and the list is unchanged, so I'm reporting it with moderate confidence.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "Tap the 'Groceries' notebook card in the Notebooks list, open it, and check that the notebook screen opens with the title 'Groceries' shown in the toolbar",
+      "start_action": 7,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "After tapping the Groceries notebook card, the screen shows a toolbar titled 'Groceries' with an empty notebook message, which matches the goal's expected outcome of the notebook screen opening with the title shown in the toolbar.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the floating action button to create a new note titled 'Shopping list' in the 'Groceries' notebook, save it, go back, and check that the 'Shopping list' note is listed in the Groceries notebook instead of the 'Notebook has no notes' message",
+      "start_action": 8,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.85,
+        "reason": "After saving and going back, the Groceries notebook lists a 'Shopping list' item and the 'Notebook has no notes' message is gone, with a 'Note created' snackbar. The goal outcome is met; no data loss or wrong display is visible.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "In the Groceries notebook, tap the 'Shopping list' note's bullet to toggle its state (or open it and set a state such as DONE), go back, and check that the 'Shopping list' note now shows the changed state indicator",
+      "start_action": 11,
+      "n_actions": 10,
+      "end": "replan_interval",
+      "verdict": {
+        "decision": "bug",
+        "bug_type": "wrong_logic",
+        "confidence": 0.55,
+        "reason": "Before the goal, the 'Shopping list' note had no state. The tester tapped the 'Done' button (id=toggle_state) in the state menu, and the note then showed 'TODO Shopping list' instead of DONE. It stayed 'TODO' after going back and restarting the app. The state was set to something other than what the user selected, which is suspicious but could be an intended cycling behaviour, so confidence is moderate.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "In the Groceries notebook, tap the 'Fold/Unfold All' button in the toolbar and check that the 'Shopping list' note's content lines are hidden or shown accordingly, then tap it again and check the visibility toggles back.",
+      "start_action": 21,
+      "n_actions": 3,
+      "end": "stalled",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.3,
+        "reason": "The Fold/Unfold All taps left the notebook screen unchanged, and the Shopping list note showed only its head line both before and after. The evidence does not show content lines that should have appeared or disappeared, so there is no clear misbehaviour. The note's content was also never visible on screen, so the test is inconclusive rather than failing.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "In the open 'Shopping list' note, tap the 'TODO' state button, choose DONE, go back to the Groceries notebook, and check that the 'Shopping list' note now shows the DONE state indicator.",
+      "start_action": 25,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "The state was changed from TODO to DONE in the note dialog, the note was saved through the 'Save changes?' prompt, and the Groceries notebook now shows 'DONE Shopping list | Mon, Dec 14 9:23 PM', so the DONE indicator persisted as the goal required.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the Search button in the Groceries notebook, type 'Shopping' into the search field, and check that the results list shows the 'Shopping list' note under the Groceries notebook.",
+      "start_action": 29,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.7,
+        "reason": "After typing 'Shopping' into the search field, the results list shows the 'DONE Shopping list' note, which matches the goal's expectation. The search field holds the typed text and no mismatch is visible on screen.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "From the search results for 'Shopping' in the Groceries notebook, tap the 'DONE Shopping list' note to open it, and check that the note screen opens showing the title 'Shopping list'.",
+      "start_action": 31,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "After tapping the search result 'DONE Shopping list', the note screen opened and shows title_view 'Shopping list' with breadcrumbs 'Groceries'. This matches the test goal's expected outcome, so no bug is evident.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "In the open 'Shopping list' note, type 'urgent' into the Tags field, confirm it, go back to the Groceries notebook, and check that the 'Shopping list' note now displays the 'urgent' tag.",
+      "start_action": 32,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.85,
+        "reason": "After confirming the tag 'urgent' and returning to the Groceries notebook, the 'Shopping list' item row shows 'DONE Shopping list urgent | Mon, Dec 14 9:23 PM', so the note displays the urgent tag as the goal requires. No bug is evident.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the floating action button to create a new note titled 'Milk' in the open 'Groceries' notebook, save it, go back, and check that both the 'Milk' and the 'DONE Shopping list' notes are listed in the Groceries notebook",
+      "start_action": 34,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "After saving, the Groceries notebook list shows both 'Milk' and 'DONE Shopping list urgent | Mon, Dec 14 9:23 PM', and a 'Note created' snackbar is visible. The new note's title persisted through the save and back navigation, so the goal's expected outcome appears to be met.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "In the open 'Groceries' notebook, tap the 'Fold/Unfold All' button in the toolbar and check that the content lines under the 'DONE Shopping list' and 'Milk' notes are hidden or shown accordingly, then tap it again and check the visibility toggles back.",
+      "start_action": 37,
+      "n_actions": 5,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.3,
+        "reason": "The Fold/Unfold All button was tapped twice with no visible change, but the list shows only note heads (DONE Shopping list and Milk) in both states. The note view for 'Shopping list' showed no body text under its content header, so there is no content line that should have been hidden or shown. The evidence does not show a fold/unfold failure.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the 'Milk' note in the open Groceries notebook, open it, and check that the note screen opens showing the title 'Milk'",
+      "start_action": 42,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "The goal was to tap the 'Milk' note in the Groceries notebook and open it, verifying the note screen shows title 'Milk'. The after-screen shows breadcrumbs 'Groceries' and title_view 'Milk' with the note metadata, so the note screen opened as expected. No bug evidence.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "In the open 'Milk' note, tap the priority button, choose priority 'A', go back to the Groceries notebook, and check that the 'Milk' note now shows the '[#A]' priority indicator.",
+      "start_action": 43,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "The tester set priority A on the Milk note, saved the changes when prompted, and returned to Groceries. The Milk row now reads '#A Milk', which is the app's priority indicator. No data was lost and the wrong screen did not open.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "In the open 'Groceries' notebook, open the More options menu, choose the sort option to sort notes by name, and check that the 'DONE Shopping list' and 'Milk' notes are listed in alphabetical order with 'Milk' first.",
+      "start_action": 47,
+      "n_actions": 5,
+      "end": "give_up",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.4,
+        "reason": "The tester never reached the sort option. Tapping 'More options' showed a menu with only 'Edit preface', 'Sync' and 'Settings', and each attempt was followed by back. The goal is unfinished, and the screen contents do not clearly show a wrong screen or wrong data, so this is not a confirmed app bug.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "In the open 'Groceries' notebook, long-press the 'Milk' note, choose the delete option from the action menu, confirm if asked, and check that the 'Milk' note no longer appears in the Groceries notebook list while the 'DONE Shopping list' note remains.",
+      "start_action": 53,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.85,
+        "reason": "After deleting, the Groceries notebook list shows only 'DONE Shopping list urgent' and no 'Milk' note, matching the goal. The delete confirmation was accepted and the Milk note is gone while the DONE note remains. No data loss or wrong display is visible.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the Search button in the open 'Groceries' notebook, type 'urgent' into the search field, and check that the results list shows the 'DONE Shopping list' note and no other notes.",
+      "start_action": 57,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "After typing 'urgent' into the search field, the results list shows only one note, 'DONE Shopping list urgent | Mon, Dec 14 9:23 PM', which matches the goal's expectation. No other notes appear in the results.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "In the open 'Groceries' notebook, tap the 'DONE Shopping list' note to open it, add the text 'buy oat milk' at the end of its body, save or go back, and check that the notebook list now shows 'buy oat milk' in the 'DONE Shopping list' note's content.",
+      "start_action": 60,
+      "n_actions": 5,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "The tester's actions never added the text 'buy oat milk'; the note editor screen after the goal shows no body text and no 'buy oat milk' content. The tester got stuck in the note view (content_header not expanded) and never typed text, so the goal was unfinished rather than an app bug. Evidence does not show data loss or wrong display.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "In the open 'Shopping list' note, tap the 'Scheduled' field, set the date to tomorrow, confirm, go back to the Groceries notebook, and check that the 'Shopping list' note now shows a scheduled indicator.",
+      "start_action": 65,
+      "n_actions": 5,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.85,
+        "reason": "The tester set the Scheduled date to Tue, Dec 15 (tomorrow relative to Mon, Dec 14), the note showed 'Tue, Dec 15' in the scheduled field, and the tester saved the changes on the 'Save changes?' prompt. The Groceries notebook now lists 'Shopping list' with 'Tue, Dec 15' in its header, so the scheduled indicator is present and the goal was met without any sign of wrong behaviour.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "In the open 'Groceries' notebook, long-press the 'DONE Shopping list' note, choose the option to copy or duplicate it if offered, and check that a second 'DONE Shopping list' note appears in the notebook list; if no such option exists, instead tap the Fold/Unfold All button once and check the notebook list still shows both the 'DONE Shopping list' and its tag 'urgent'.",
+      "start_action": 70,
+      "n_actions": 9,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.75,
+        "reason": "The Copy option was offered and tapped, and the app showed the snackbar 'Note copied'. In Orgzly, Copy places the note on the clipboard and does not create a second note in the list until a Paste is performed. The single 'DONE Shopping list urgent' note remaining is therefore expected behaviour, not a bug. The goal's expectation of an immediate second note was a mistaken assumption by the tester.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the Search button in the open 'Groceries' notebook, type 'Milk' into the search field, and check that the results list shows the 'Milk' note and does not show the 'DONE Shopping list' note.",
+      "start_action": 79,
+      "n_actions": 4,
+      "end": "give_up",
+      "verdict": {
+        "decision": "bug",
+        "bug_type": "wrong_logic",
+        "confidence": 0.6,
+        "reason": "After searching 'Milk' the results list still shows the 'DONE Shopping list urgent' note and no 'Milk' note appears. Scrolling did not change the list. The filter may not have been applied yet, so confidence is moderate.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "In the open search field of the Groceries notebook, clear the current query, type 'zzzqqq' and check that the results list shows no notes and an empty-results state is displayed, then tap the clear query button and check that the notebook list of notes returns.",
+      "start_action": 84,
+      "n_actions": 5,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "bug",
+        "bug_type": "wrong_logic",
+        "confidence": 0.6,
+        "reason": "After typing 'zzzqqq' into the search field, the results list still shows the note 'DONE Shopping list urgent' and no empty-results state appears. This persisted across several subsequent actions, so the search does not appear to filter the notes for the query.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the 'More options' button (desc='More options') in the open Groceries notebook, check that a menu opens with options listed, then press back to close the menu and check that the Groceries notebook list with the 'DONE Shopping list' note is shown again.",
+      "start_action": 89,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "After tapping More options the menu opened (screen 1 shows Edit preface, Paste note, Sync, Settings options). Pressing back closed the menu and the notebook screen with the 'DONE Shopping list' note is shown again, matching the test goal. No data loss or wrong behaviour is visible.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the 'Collapse' button at the top-left of the search toolbar in the open Groceries notebook, and check that the screen returns to the list of notebooks showing a 'Groceries' notebook entry.",
+      "start_action": 91,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "The goal was to collapse the search toolbar and return to the notebook list showing a 'Groceries' entry. After the tester's click on Collapse, the screen showed the Groceries notebook view (toolbar 'Groceries'), and after back the screen is the Notebooks list containing a 'Groceries' CardView entry. The goal's expected outcome is met; the tester's back action was an extra step but the final screen matches the expected state.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the floating action button on the Notebooks screen to create a new notebook named 'Snacks', save it, go back to the notebooks list, and check that a 'Snacks' notebook entry is listed alongside 'Groceries'",
+      "start_action": 93,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "After creating the notebook 'Snacks', the notebooks list shows a 'Snacks' CardView alongside 'Groceries' and 'Getting Started with Orgzly', so the goal outcome is met and no incorrect behaviour is visible.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the 'Getting Started with Orgzly' notebook entry on the Notebooks screen to open it, and check that the notebook screen opens showing the 'Getting Started with Orgzly' title and at least one note listed under it.",
+      "start_action": 96,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.95,
+        "reason": "After tapping the 'Getting Started with Orgzly' notebook, the screen shows the toolbar title 'Getting Started with Orgzly' and multiple notes listed (e.g., 'Notes | –', 'Click on the note to open it'). The goal's expected outcome is met.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "In the open 'Getting Started with Orgzly' notebook, tap the Search button, type 'tag1' into the search field, and check that the results list shows the 'Note can have tags tag1 tag2' note and no note unrelated to tag1.",
+      "start_action": 97,
+      "n_actions": 4,
+      "end": "give_up",
+      "verdict": {
+        "decision": "bug",
+        "bug_type": "wrong_logic",
+        "confidence": 0.6,
+        "reason": "The search field shows 'tag1', but the results list still shows the whole notebook, including notes with no tag1 such as 'DONE This is a note with done type of state' and 'Notes | –'. The search does not appear to filter the list.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "In the open search results for 'tag1' in the Getting Started with Orgzly notebook, tap the 'Note can have tags tag1 tag2' note, and check that the note screen opens showing the title 'Note can have tags tag1 tag2'.",
+      "start_action": 102,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.85,
+        "reason": "The note screen opened from the tapped search result. The title_view shows 'Note can have tags' and the tags field shows 'tag1 tag2'. Orgzly displays tags separately from the title, so the title is correct and the goal is met.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "In the open 'Note can have tags' note in the Getting Started with Orgzly notebook, tap the 'tag1 tag2' Tags field, replace the text with 'tag3', go back to the notebook, and check that the 'Note can have tags' note now shows the tag 'tag3'.",
+      "start_action": 103,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "After the goal, the notebook shows 'Note can have tags tag3' in the note head, confirming the tag change persisted after going back. The tester's extra Save step was from a dialog and the notebook list reflects tag3, so the expected behaviour occurred.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "In the open 'Getting Started with Orgzly' notebook, tap the 'Fold/Unfold All' button once and check whether the sub-notes under the notes are hidden, then tap it again and check that the sub-notes reappear in the notebook list.",
+      "start_action": 107,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "After the first tap, the notebook collapsed to the top-level notes only (Notes, Search, Syncing, each marked '+'), hiding the sub-notes. After the second tap, the full list reappeared with the notes marked '–', matching the initial expanded state. Both steps behaved as the goal describes.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "In the open 'Getting Started with Orgzly' notebook, tap the floating action button to create a new note, enter the title 'Test note from planner', save or go back, and check that the notebook list now shows a note titled 'Test note from planner'.",
+      "start_action": 109,
+      "n_actions": 10,
+      "end": "replan_interval",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.3,
+        "reason": "The tester created a note and the app showed 'Note created' with the title field containing 'Test note from planner'. However, the tester then tapped Done (which returned to the notebook) and later searched and scrolled; the note titled 'Test note from planner' was never seen in the notebook list. The search results show only the notebook name, and scrolling through the visible list did not reveal the new note. Since the note may simply be further down the list (scroll was not exhausted to the end) and no checks remain, the evidence is ambiguous. Reporting a bug without seeing the note is not supported by the evidence.",
+        "checks_used": 2
+      }
+    },
+    {
+      "goal": "In the open 'Getting Started with Orgzly' notebook, tap the 'More options' button, look at the menu entries, choose the first option that changes the notebook's sort or display order if offered, and check that the note list order visibly changes; if no such option exists, close the menu and check that the notebook list still shows the 'You can also set a deadline time' note at the top.",
+      "start_action": 121,
+      "n_actions": 6,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.85,
+        "reason": "The More options menu offered only Edit preface, Paste note, Sync and Settings, none of which changes the notebook's sort or display order. The tester closed the menu with back, and the notebook list still shows 'You can also set a deadline time | Fri, Feb 20, 2015' as the first note at [7], as the goal requires. No incorrect behaviour is visible.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "In the open 'Getting Started with Orgzly' notebook, tap the fold button (item_head_fold_button) of the 'Reminders for notes with scheduled, deadline, or event times are supported' note once, and check that its body content is hidden or collapsed while the note title stays listed; then tap the same fold button again and check that the body content reappears.",
+      "start_action": 127,
+      "n_actions": 6,
+      "end": "give_up",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.6,
+        "reason": "After the first tap on the Reminders note's fold button (action 1), the row changed from showing its body preview ('...supported | Ma...') to a folded summary ('...supported 1 | +') while the title stayed listed, which matches the expected collapse. The later repeated taps on [13] were the tester's own messy actions, and the app has since been restarted to the notebook list, so the unfold step was never cleanly observed. That is an unfinished goal, not a demonstrated app bug.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "Tap the 'Snacks' notebook entry to open it, tap the floating action button to create a new note titled 'Snack ideas', save or go back, and check that the Snacks notebook list now shows a note titled 'Snack ideas'.",
+      "start_action": 134,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "After clicking Done, the app returned to the Snacks notebook, which now lists a note titled 'Snack ideas' (item_head_container). The snackbar 'Note created' confirms the save. The goal was achieved with no data loss or wrong display evident.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "In the open 'Snacks' notebook, tap the 'Snack ideas' note to open it, replace its title with 'Snack ideas v2', go back to the notebook, and check that the notebook list shows a note titled 'Snack ideas v2' and no note titled 'Snack ideas'.",
+      "start_action": 138,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "After the goal, the notebook list shows a note titled 'Snack ideas v2' and no note titled 'Snack ideas'. The app behaved as the goal expected; the title change was saved and reflected in the list.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "In the open 'Snacks' notebook, tap the floating action button (fab), create a new note titled 'Snack shopping', save or go back, and check that the notebook list shows both 'Snack shopping' and 'Snack ideas v2' notes.",
+      "start_action": 142,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "After the goal, the notebook list shows both 'Snack ideas v2' and 'Snack shopping' item headers, and a 'Note created' snackbar appears. The tester's final click on 'Done' navigated back to the notebook list as the goal required. The list displays both notes as expected, so no bug is evident.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "In the open 'Snacks' notebook, long-press the 'Snack shopping' note to select it, delete it using the delete action (confirm if asked), and check that the notebook list no longer shows a 'Snack shopping' note while 'Snack ideas v2' is still listed.",
+      "start_action": 145,
+      "n_actions": 4,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.85,
+        "reason": "After the delete, the Snacks notebook list shows only 'Snack ideas v2' and no 'Snack shopping' note. The pre-delete selection screen showed 'Snack shopping' selected (toolbar count 1) before the Delete dialog was confirmed, so the correct note was removed and the goal's expected outcome holds. No data loss, wrong display, or navigation error is visible.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "In the open 'Snacks' notebook, tap the 'Fold/Unfold All' button (desc='Fold/Unfold All') once and check whether the notebook's note list changes visibly (such as sub-notes or content being hidden), then tap it again and check the list returns to its previous state showing the 'Snack ideas v2' note.",
+      "start_action": 149,
+      "n_actions": 1,
+      "end": "budget",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.3,
+        "reason": "The Fold/Unfold All tap left the screen unchanged, but the visible list shows only the 'Snack ideas v2' head and the RecyclerView is scrollable, so there may be more notes below. Scrolling down will show whether the list really didn't change.",
+        "checks_used": 0
+      }
+    }
+  ],
+  "reports": [
+    {
+      "bug_type": "wrong_logic",
+      "description": "After typing 'Groceries' into the search field, the results list still shows the 'Getting Started with Orgzly' notebook card alongside 'Groceries'. The test goal expected that 'Getting Started with Orgzly' would no longer appear in results, so the search filter did not exclude it. This is a wrong_logic bug. Some ambiguity remains because the search may not have been applied yet, but the query is visible in the field and the list is unchanged, so I'm reporting it with moderate confidence.",
+      "evidence": "[2] AutoCompleteTextView \"Groceries\" hint=\"Search notes\" ... [5] CardView \"Getting Started with Orgzly | Notebook modification time | Not modified\" id=item_book_card_view",
+      "confidence": 0.7,
+      "goal": "Tap the Search button in the Notebooks screen, type 'Groceries' into the search field, and check that the results list shows the 'Groceries' notebook and no longer shows 'Getting Started with Orgzly'",
+      "action_index": 7,
+      "reporter": "verifier",
+      "extra": {
+        "activity": ".android.ui.main.MainActivity",
+        "checks_used": 1
+      }
+    },
+    {
+      "bug_type": "wrong_logic",
+      "description": "Before the goal, the 'Shopping list' note had no state. The tester tapped the 'Done' button (id=toggle_state) in the state menu, and the note then showed 'TODO Shopping list' instead of DONE. It stayed 'TODO' after going back and restarting the app. The state was set to something other than what the user selected, which is suspicious but could be an intended cycling behaviour, so confidence is moderate.",
+      "evidence": "Screen after action 6 shows ViewGroup \"Shopping list\" with Button desc=\"Done\" id=toggle_state; after action 7 the note shows ViewGroup \"TODO Shopping list\"; after the goal it still shows \"TODO Shopping list\"",
+      "confidence": 0.55,
+      "goal": "In the Groceries notebook, tap the 'Shopping list' note's bullet to toggle its state (or open it and set a state such as DONE), go back, and check that the 'Shopping list' note now shows the changed state indicator",
+      "action_index": 21,
+      "reporter": "verifier",
+      "extra": {
+        "activity": ".android.ui.main.MainActivity",
+        "checks_used": 0
+      }
+    },
+    {
+      "bug_type": "wrong_logic",
+      "description": "After searching 'Milk' the results list still shows the 'DONE Shopping list urgent' note and no 'Milk' note appears. Scrolling did not change the list. The filter may not have been applied yet, so confidence is moderate.",
+      "evidence": "[2] AutoCompleteTextView \"Milk\" hint=\"Search notes\" id=search_src_text; [7] ViewGroup \"DONE Shopping list urgent | Tue, Dec 15 | Mon, Dec 14 9:23 PM\" id=item_head_container",
+      "confidence": 0.6,
+      "goal": "Tap the Search button in the open 'Groceries' notebook, type 'Milk' into the search field, and check that the results list shows the 'Milk' note and does not show the 'DONE Shopping list' note.",
+      "action_index": 84,
+      "reporter": "verifier",
+      "extra": {
+        "activity": ".android.ui.main.MainActivity",
+        "checks_used": 1
+      }
+    },
+    {
+      "bug_type": "wrong_logic",
+      "description": "After typing 'zzzqqq' into the search field, the results list still shows the note 'DONE Shopping list urgent' and no empty-results state appears. This persisted across several subsequent actions, so the search does not appear to filter the notes for the query.",
+      "evidence": "[2] AutoCompleteTextView \"zzzqqq\" hint=\"Search notes\" followed by [6] ViewGroup \"DONE Shopping list urgent | Tue, Dec 15 | Mon, Dec 14 9:23 PM\" id=item_head_container",
+      "confidence": 0.6,
+      "goal": "In the open search field of the Groceries notebook, clear the current query, type 'zzzqqq' and check that the results list shows no notes and an empty-results state is displayed, then tap the clear query button and check that the notebook list of notes returns.",
+      "action_index": 89,
+      "reporter": "verifier",
+      "extra": {
+        "activity": ".android.ui.main.MainActivity",
+        "checks_used": 0
+      }
+    },
+    {
+      "bug_type": "wrong_logic",
+      "description": "The search field shows 'tag1', but the results list still shows the whole notebook, including notes with no tag1 such as 'DONE This is a note with done type of state' and 'Notes | –'. The search does not appear to filter the list.",
+      "evidence": "[2] AutoCompleteTextView \"tag1\" hint=\"Search notes\" followed by unfiltered notes such as [40] ViewGroup \"DONE This is a note with done type of state | Wed, Jan 24, 2018 5:00 PM\" and [8] ViewGroup \"Notes | –\"",
+      "confidence": 0.6,
+      "goal": "In the open 'Getting Started with Orgzly' notebook, tap the Search button, type 'tag1' into the search field, and check that the results list shows the 'Note can have tags tag1 tag2' note and no note unrelated to tag1.",
+      "action_index": 102,
+      "reporter": "verifier",
+      "extra": {
+        "activity": ".android.ui.main.MainActivity",
+        "checks_used": 1
+      }
+    }
+  ],
+  "llm": {
+    "calls": 256,
+    "api_calls": 222,
+    "input_tokens": 300799,
+    "output_tokens": 69351,
+    "cache_read": 229548,
+    "cache_write": 912,
+    "cost_usd": 0.06716488000000004
+  },
+  "seconds": 830.1
+}

@@ -1,0 +1,610 @@
+{
+  "run_id": "orgzly_buggy_C5_r2_20261214-214734",
+  "config": "C5",
+  "app": "orgzly",
+  "build": "buggy",
+  "run": 2,
+  "budget": 150,
+  "date": "20261214-214734",
+  "exp": {
+    "kind": "agent",
+    "verifier": true,
+    "verifier_model": "small",
+    "verifier_sees_steps": true
+  },
+  "llm_mode": "real",
+  "small_model": "claude-haiku-5-5",
+  "verifier_model": "claude-haiku-5-5",
+  "actions": 150,
+  "activities": [
+    ".android.ui.main.MainActivity"
+  ],
+  "crashes": [],
+  "first_crash_at": null,
+  "goals": [
+    {
+      "goal": "Open the 'Getting Started with Orgzly' notebook from the Notebooks list and check that the notebook screen shows its title and a list of notes",
+      "start_action": 0,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "bug",
+        "bug_type": "wrong_navigation",
+        "confidence": 0.6,
+        "reason": "The tester tapped the 'Getting Started with Orgzly' notebook card, but the resulting screen has a toolbar reading 'Search | s.today .it.done' rather than the notebook's title. It lists notes from several notebooks' content, so the card opened a search-style view instead of the notebook screen.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the Search button, type 'Getting Started' into the search field, submit the search, and check that the results list shows notes whose titles contain 'Getting Started'.",
+      "start_action": 1,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.6,
+        "reason": "The tester typed 'Getting Started' into the search field but never submitted the search. The visible list still shows the same two notes, both titled with 'Getting Started', so nothing on screen contradicts the goal. The unfinished submit step is the tester's gap, not an app bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "From the current search results for 'Getting Started', tap the note 'Note can have a scheduled time' and check that the note detail screen opens and shows its title 'Note can have a scheduled time'.",
+      "start_action": 3,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "The tester tapped the note 'Note can have a scheduled time' from the search results. The after-screen is the note detail view with title_view showing 'Note can have a scheduled time' and breadcrumb 'Getting Started with Orgzly', so the goal's expected outcome is met and no data or display bug is evident.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the note 'Note can have a scheduled time', tap the scheduled remove button (x next to 'Fri, Feb 20, 2015 3:15 PM') and check that the scheduled time is cleared and no longer shows the date 'Fri, Feb 20, 2015 3:15 PM'.",
+      "start_action": 4,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.85,
+        "reason": "After tapping the scheduled remove button, the scheduled_button TextView no longer shows 'Fri, Feb 20, 2015 3:15 PM' and the scheduled_remove button is gone, so the scheduled time was cleared as the goal expects.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the note 'Note can have a scheduled time', tap the state button, choose a TODO state such as 'TODO', and check that the state button now shows 'TODO' instead of being empty",
+      "start_action": 5,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "The state button now shows 'TODO' after choosing TODO from the state dialog, matching the test goal's expectation. No data loss or wrong display is evident.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the note 'Note can have a scheduled time', tap the priority button, choose priority 'A', and check that the priority button now shows 'A' instead of being empty",
+      "start_action": 7,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "After choosing priority A, the priority button now shows 'A' and a priority_remove button appeared, matching the test goal expectation.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the note 'Note can have a scheduled time', tap the deadline button (the empty field next to the scheduled time), pick any date in the date picker and confirm, then check that the deadline button now shows a date instead of being empty",
+      "start_action": 9,
+      "n_actions": 5,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.85,
+        "reason": "The goal was to set a deadline via the date picker and confirm; after the goal the deadline_button shows 'Tue, Dec 15' and a deadline_remove button appeared, so the deadline button now shows a date as the goal required. The tester's last action was a Set click on the picker, which the screen reflects. No bug evidence of stale or wrong value; the date chosen (Dec 15) matches the picker's final selection.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the note 'Note can have a scheduled time', tap the deadline remove button (x next to 'Tue, Dec 15'), and check that the deadline is cleared and the deadline button no longer shows the date 'Tue, Dec 15'.",
+      "start_action": 14,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "After tapping the deadline remove button, the after-screen shows deadline_button with no text and the deadline_remove button is gone. The deadline is cleared and 'Tue, Dec 15' no longer appears, matching the goal.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the note 'Note can have a scheduled time', tap the tags field, type 'testtag', confirm it, and check that the tags field or tag display now shows 'testtag' instead of being empty",
+      "start_action": 15,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "After typing 'testtag' into the tags field, the tags field now shows 'testtag' and a tags_remove button appeared, matching the goal's expectation that the field shows the tag instead of being empty. The tester did not confirm the tag (no confirm action was taken visibly), but the goal's success condition is that the field shows 'testtag', which is met on screen. No evidence of a bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the note 'Note can have a scheduled time', type 'owner' into the Property name field and 'alice' into the Property value field, confirm or leave the editor, and check that the note now shows a property entry with name 'owner' and value 'alice'.",
+      "start_action": 17,
+      "n_actions": 10,
+      "end": "replan_interval",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.3,
+        "reason": "The goal was never completed. The tester entered owner and alice, pressed Done, then searched and opened a different note ('Times can have a repeater'). The target note was never reopened, so the saved property entry was not observed. The final screen does not show the owner/alice property, and the evidence does not show data loss.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Clear the current search query by tapping the 'Clear query' button, then check that the search field is empty and the results list shows notes other than only 'Times can have a repeater'.",
+      "start_action": 27,
+      "n_actions": 1,
+      "end": "give_up",
+      "verdict": {
+        "decision": "bug",
+        "bug_type": "wrong_display",
+        "confidence": 0.6,
+        "reason": "After tapping 'Clear query' the search field is empty, but the results list still shows only the single item 'Times can have a repeater | Getting Started with Orgzly | Mon, Feb 16, 2015 .+2d', the same item shown under the previous filter. An empty query should show notes beyond that one, so the list looks stale. A scroll check did not change the screen, and the evidence is not conclusive.",
+        "checks_used": 1
+      }
+    },
+    {
+      "goal": "Type 'Orgzly' into the search field, submit the search, and check that the results list shows only notes whose titles or content contain 'Orgzly', such as 'Getting Started with Orgzly'.",
+      "start_action": 29,
+      "n_actions": 5,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.5,
+        "reason": "The tester typed 'Orgzly' and the search field shows 'Orgzly' with the results list showing the note 'Getting Started with Orgzly' whose title contains Orgzly, consistent with the goal. The later confusion (search field showing 's.today .it.done') came from the tester's own mistaken typing in action 5 which was not part of the verified state; the final screen shows the correct query and matching result. No evidence of a wrong result list is visible, and the screen shows only one note which matches. Evidence is insufficient to assert a bug; the goal was not fully verified since the submitted search results for 'Orgzly' were not clearly shown as submitted, so a check is reasonable but checks are not needed to rule out a bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "From the current search results for 'Orgzly', tap the note 'Times can have a repeater' and check that the note detail screen opens and shows its title 'Times can have a repeater', then press Back and check that the search results list is shown again with 'Times can have a repeater' still listed.",
+      "start_action": 34,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.85,
+        "reason": "After tapping the note, the detail screen showed title_view 'Times can have a repeater'. After Back, the search results screen is shown again and still lists item_head_container 'Times can have a repeater | Getting Started with Orgzly | Mon, Feb 16, 2015 .+2d'. The goal's expected behaviour is met. The search box now appears collapsed, which is normal and not a bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "From the current list, tap the note 'Times can have a repeater', check that the note detail screen opens showing the title 'Times can have a repeater' and a repeater entry '.+2d', then press Back and check that the list is shown again.",
+      "start_action": 36,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "The note detail screen opened showing title 'Times can have a repeater' and scheduled entry 'Mon, Feb 16, 2015 .+2d', matching the goal. The goal's final step (pressing Back and verifying the list) was not performed by the tester's action log, so the back navigation check is unfinished rather than a bug; the detail-screen checks passed with no visible defect.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the note 'Times can have a repeater', tap the Done button in the top toolbar, and check that the note detail screen closes and the list screen is shown again with 'Times can have a repeater' still listed.",
+      "start_action": 37,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "After tapping Done, the note detail screen closed and the list screen shows the note 'Times can have a repeater' in item_head_container with its breadcrumb and scheduled info. The top toolbar now shows the search bar, which is normal for the list view. The goal's expected outcome is met, so no bug is evident.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the 'More options' button on the main list screen, open the sort or view options if available, choose a different sort order, and check that the list reorders so the notes appear in the new order.",
+      "start_action": 38,
+      "n_actions": 5,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "The tester tapped 'More options' which opened a menu showing Sync and Settings, but the goal required sort/view options and a reorder check. The menu did not show sort options, and the tester never reached a sort change, so no app misbehaviour is evidenced. The goal was unfinished, which is not a bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the 'More options' button or the 'Search' toolbar area is not needed; instead open the 'Today' agenda view from the main screen toolbar and check that the screen shows the agenda heading and the notes listed under it, or shows an empty-state message if none are scheduled for today.",
+      "start_action": 43,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.4,
+        "reason": "The tester opened the Agenda view from the drawer. The screen shows the Agenda toolbar title and agenda date dividers (Mon, Dec 14; Tue, Dec 15; Wed, Dec 16) with no notes listed under them. The goal allowed either notes under the heading or an empty-state message. Here the dividers appear with no items and no empty-state text, which is ambiguous, and no checks remain to resolve it. The date headings are the agenda's date range, and the view does not show stale or wrong data clearly, so I do not report a bug.",
+        "checks_used": 2
+      }
+    },
+    {
+      "goal": "From the agenda screen, tap the first note listed under the 'Mon, Dec 14' divider, check that the note detail screen opens showing that note's title, then press Back and check that the agenda screen is shown again with the 'Mon, Dec 14' divider still visible.",
+      "start_action": 47,
+      "n_actions": 3,
+      "end": "give_up",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "The tester never tapped a note under the 'Mon, Dec 14' divider; the goal's core steps (opening a note, checking its detail screen, pressing Back) did not occur. The screen after the goal is the agenda screen with no notes listed, so there is no evidence of wrong behaviour by the app.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "From the agenda screen, tap the first note listed under the 'Tue, Dec 15' divider, check that the note detail screen opens showing that note's title, then press Back and check that the agenda screen is shown again with the 'Tue, Dec 15' divider still visible.",
+      "start_action": 50,
+      "n_actions": 5,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.3,
+        "reason": "The tester never tapped a note under 'Tue, Dec 15'; the agenda screen shows only dividers with no note items listed, and the tester's clicks on the divider and restart did not open any note detail. The goal was not exercised, and the final screen is the agenda with the divider visible, which is consistent with no defect. Nothing on screen shows a wrong title, lost data, or wrong navigation.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "From the agenda screen, tap the first note listed under the 'Wed, Dec 16' divider, check that the note detail screen opens showing that note's title, then press Back and check that the agenda screen is shown again with the 'Wed, Dec 16' divider still visible.",
+      "start_action": 55,
+      "n_actions": 3,
+      "end": "stalled",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.3,
+        "reason": "The tester's click on the 'Wed, Dec 16' divider left the agenda screen unchanged; no note was opened and no note detail screen appeared. The goal was not completed, but this is the tester's own mistake (clicking a divider rather than a note), and the screens show no app misbehaviour. The agenda list shows no note items under the divider in the visible elements, so the evidence does not support a bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "From the agenda screen, tap the 'Search' button in the toolbar, type 'Orgzly' into the search field, submit the search, and check that a search results list appears showing notes whose titles or content contain 'Orgzly'.",
+      "start_action": 58,
+      "n_actions": 7,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.3,
+        "reason": "The goal was to submit the search and see a results list of notes containing 'Orgzly'. After the goal, the search field shows 'Orgzly' but the screen still displays a notebook card ('Getting Started with Orgzly') rather than a notes search results list, and the search was apparently never submitted successfully (the tester's Enter attempt left the screen unchanged). The tester's actions were partly ineffective, so this is an unfinished goal rather than a demonstrated app bug. Checking would be needed to confirm whether submission works, but with ambiguity and the tester's own mistakes, no bug can be reported.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "From the current search results for 'Orgzly', tap the note 'Getting Started with Orgzly' and check that the note detail screen opens showing the title 'Getting Started with Orgzly', then press Back and check that the search results list with 'Getting Started with Orgzly' is shown again.",
+      "start_action": 65,
+      "n_actions": 2,
+      "end": "give_up",
+      "verdict": {
+        "decision": "bug",
+        "bug_type": "wrong_navigation",
+        "confidence": 0.5,
+        "reason": "After tapping the search result note, the app opened the notebook 'Getting Started with Orgzly' (toolbar title) instead of the note detail screen titled 'Getting Started with Orgzly'. The note detail screen was not shown. Pressing Back then led to the Notebooks list, which does show the 'Getting Started with Orgzly' card, but not the search results list (search box absent). The first step opened the wrong screen, which is a navigation issue, but the evidence is ambiguous about whether the tap hit the notebook card versus the note, and the app's search-result tap behavior could be normal. Confidence moderate, so I report a bug with caution.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the notebook card 'Getting Started with Orgzly', check that the notebook's note list opens showing notes such as 'Getting Started with Orgzly' or other notes in that notebook, then press Back and check that the Notebooks list is shown again with the 'Getting Started with Orgzly' card still listed.",
+      "start_action": 67,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "After tapping the 'Getting Started with Orgzly' notebook card, the notebook's note list opened (toolbar titled 'Getting Started with Orgzly' with notes such as 'Welcome to Orgzly!' and 'Notes'). After pressing Back, the Notebooks list is shown again with the 'Getting Started with Orgzly' card still listed. All goal checks are satisfied; no incorrect behaviour is visible.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the floating action button on the Notebooks screen to create a new notebook named 'Holiday Plans', save it, and check that a notebook card titled 'Holiday Plans' now appears in the Notebooks list.",
+      "start_action": 69,
+      "n_actions": 3,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "The notebook 'Holiday Plans' was created via the dialog and a CardView titled 'Holiday Plans | Notebook modification time | Not modified' now appears in the Notebooks list after the Create action, matching the test goal's expectation. No data loss or wrong display is evident.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Long-press the notebook card 'Holiday Plans' on the Notebooks screen, choose the option to rename it, change the name to 'Vacation Plans', confirm, and check that the Notebooks list now shows a card titled 'Vacation Plans' and no card titled 'Holiday Plans'.",
+      "start_action": 72,
+      "n_actions": 6,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "The tester's long-presses did not open a context menu showing a rename option; the rename goal was never performed. Tapping the card opened the Holiday Plans notebook, which is normal behaviour, and going back returned to the Notebooks list still showing 'Holiday Plans'. The goal was unfinished, which is not an app bug, and nothing on screen shows data loss, stale display, wrong logic, or wrong navigation.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Long-press the notebook card 'Holiday Plans' on the Notebooks screen, choose the option to delete it, confirm the deletion, and check that no card titled 'Holiday Plans' remains in the Notebooks list while the 'Getting Started with Orgzly' card is still listed.",
+      "start_action": 78,
+      "n_actions": 6,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.8,
+        "reason": "The tester never reached the delete option: long-presses on 'Holiday Plans' showed no context menu, and the 'More options' click opened a menu with Import/Sync/Settings, then back returned to the list. The Holiday Plans card still appears, but the failure is the tester's inability to trigger the delete flow, not evidence of an app bug. The app's behaviour on the deletion path is unobserved, so this is an unfinished goal rather than a bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the notebook card 'Holiday Plans' on the Notebooks screen, check that its notebook screen opens showing the title 'Holiday Plans', then press Back and check that the Notebooks list is shown again with both 'Getting Started with Orgzly' and 'Holiday Plans' cards still listed.",
+      "start_action": 84,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "After tapping 'Holiday Plans', the notebook screen showed toolbar title 'Holiday Plans'. After Back, the Notebooks list shows both 'Getting Started with Orgzly' and 'Holiday Plans' cards. The goal's expectations are all met, so no bug is evident.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the Notebooks screen, tap the 'More options' button in the top toolbar, check that an options menu appears with at least one menu item listed, then press Back and check that the Notebooks list is shown again with both 'Getting Started with Orgzly' and 'Holiday Plans' cards still listed.",
+      "start_action": 86,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "After tapping More options, the menu showed three items (Import Org file, Sync, Settings). After Back, the Notebooks list is shown again with both 'Getting Started with Orgzly' and 'Holiday Plans' cards still listed, matching the goal's expectations. No bug is evident.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the 'Search' button in the top toolbar of the Notebooks screen, type 'Holiday Plans' into the search field, submit the search, and check that search results appear listing the 'Holiday Plans' notebook or its notes, then press Back and check that the Notebooks list is shown again with both 'Getting Started with Orgzly' and 'Holiday Plans' cards still listed.",
+      "start_action": 88,
+      "n_actions": 7,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.3,
+        "reason": "The tester never clearly submitted a search, and the screen stayed in search mode with both notebook cards listed. The app shows no evidence of wrong results, lost data, or wrong navigation. The Back action left Orgzly for another app and then returned to the search state, which is not an app defect. The goal was not completed, but that is not a bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the current search screen showing 'Holiday Plans', tap the 'Clear query' button, and check that the search text field is empty and the Notebooks list shows both 'Getting Started with Orgzly' and 'Holiday Plans' cards again.",
+      "start_action": 95,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "After tapping 'Clear query', the search field is empty (shows hint 'Search notes' with empty text) and both notebook cards 'Getting Started with Orgzly' and 'Holiday Plans' are displayed, matching the test goal. No bug evidenced.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Type 'Getting Started' into the 'Search notes' field, submit the search, and check that the results list shows notes whose titles or content contain 'Getting Started', including the note 'Getting Started with Orgzly'.",
+      "start_action": 96,
+      "n_actions": 7,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.7,
+        "reason": "The search was never actually submitted. The tester's Enter attempt only left text in the field, and the screen still shows the unfiltered notebook view with 'Holiday Plans', so no search results screen was produced. The goal is unfinished, which is not an app bug, and the evidence does not show a wrong filter result.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the current search screen with 'Getting Started' typed in the 'Search notes' field, tap the 'Collapse' button in the top toolbar, and check that the search field is closed and the Notebooks list shows both 'Getting Started with Orgzly' and 'Holiday Plans' cards.",
+      "start_action": 103,
+      "n_actions": 1,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "After tapping Collapse, the search field is closed: the toolbar shows title 'Notebooks' with a Search button, and the Notebooks list shows both 'Getting Started with Orgzly' and 'Holiday Plans' cards. The goal's expected outcome is met, and no data loss or incorrect display is evident.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the Notebooks screen, tap the 'More options' button in the top toolbar, open the sort option and choose sorting by name, then check that the notebook cards are listed in alphabetical order with 'Getting Started with Orgzly' before 'Holiday Plans'.",
+      "start_action": 104,
+      "n_actions": 5,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.3,
+        "reason": "The tester opened the More options menu (which showed Import Org file, Sync, Settings) but never reached a sort option. The menu lacks a sort entry on screen, and the tester's clicks on More options led to a menu without sort, then back returned to the Notebooks screen. The goal was not completed, so this is an unfinished goal, not an app bug. The notebook order shown (Getting Started before Holiday Plans) is consistent with alphabetical order, but sorting was never applied so this is not evidence either way of a bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Long-press the notebook card 'Getting Started with Orgzly' on the Notebooks screen, check that a context action menu appears with at least one option listed, then dismiss it with Back and check that the Notebooks list is shown again with both 'Getting Started with Orgzly' and 'Holiday Plans' cards still listed.",
+      "start_action": 109,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "Long-pressing 'Getting Started with Orgzly' opened a context action menu with options 'Force Load' and 'Force Save', and the toolbar showed the selection count '1'. Back dismissed the menu, and the Notebooks list again shows both 'Getting Started with Orgzly' and 'Holiday Plans' cards. The goal's expected behaviour was met and nothing looks wrong.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the navigation button at the top-left of the Notebooks screen, check that the navigation drawer opens showing entries such as 'Notebooks' or 'Agenda', then press Back and check that the Notebooks list is shown again with both 'Getting Started with Orgzly' and 'Holiday Plans' cards still listed.",
+      "start_action": 111,
+      "n_actions": 2,
+      "end": "goal_done",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "After tapping the navigation button the drawer opened showing Searches, Agenda, Notebooks, Settings entries. After Back, the Notebooks list is shown again with both 'Getting Started with Orgzly' and 'Holiday Plans' cards still listed, matching the goal's expectations. No bug evidenced.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the notebook card 'Getting Started with Orgzly' on the Notebooks screen, tap the floating action button to add a new note, type the title 'Shopping List' into the title field, save the note, press Back, and check that the notebook's note list now shows a note titled 'Shopping List'.",
+      "start_action": 113,
+      "n_actions": 10,
+      "end": "replan_interval",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.3,
+        "reason": "The note was created (snackbar 'Note created' appeared) and the title 'Shopping List' was typed before Done. The tester then scrolled the notebook list, and the visible portions never showed a 'Shopping List' entry. Those views did not cover the whole list, so its absence is not conclusive. No checks remain, so I cannot confirm a missing note.",
+        "checks_used": 2
+      }
+    },
+    {
+      "goal": "On the 'Getting Started with Orgzly' note list, tap the 'Fold/Unfold All' button in the top toolbar, and check that the sub-notes under the top-level notes are hidden (for example, the note 'Sub-note inherits the tags tag3' is no longer shown), then tap the 'Fold/Unfold All' button again and check that the hidden notes reappear in the list.",
+      "start_action": 125,
+      "n_actions": 7,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.7,
+        "reason": "Each Fold/Unfold All press produced a consistent result: presses that folded all notes hid the sub-notes (for example 'Sub-note inherits the tags tag3' disappeared), and presses that unfolded showed them again. The final screen is a full fold, which is what the last press should produce from the mixed state left by the tester's fold/unfold of a single note. I see no evidence of a defect.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the 'Getting Started with Orgzly' note list, long-press the note 'Shopping List', check that a context action menu appears with at least one option listed, then dismiss it with Back and check that the note list still shows the 'Shopping List' note.",
+      "start_action": 132,
+      "n_actions": 5,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "Long-pressing 'Shopping List' opened a selection/context action bar with options (Cut, Copy, Paste, Move, Refile, Schedule, Deadline, State, Done, New note). Back returned to the normal list, which still shows 'Shopping List'. The goal's expectations were met.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the 'Getting Started with Orgzly' note list, tap the fold button (the arrow at the right of the 'Notes | +' note header) to collapse that single note, and check that its child notes are hidden from the list, then tap the same fold button again and check that the child notes reappear.",
+      "start_action": 137,
+      "n_actions": 6,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.85,
+        "reason": "The fold button on the 'Notes | +' header behaved correctly. Action 1 expanded it: the header changed to 'Notes | –' and the child notes (e.g. 'Click on the note to open it', 'Search | +') appeared. Action 2 collapsed it back to 'Notes | +' with children hidden. Actions 3 and 4 repeated the expand and collapse with the same result. The after-goal screen shows the collapsed state consistent with the final toggle.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "Tap the 'Shopping List' note in the 'Getting Started with Orgzly' note list, check that the note view opens showing the title 'Shopping List', then press Back and check that the note list is shown again with the 'Shopping List' note still listed.",
+      "start_action": 143,
+      "n_actions": 6,
+      "end": "looping",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.9,
+        "reason": "The note view opened showing title 'Shopping List' (title_view) and Back returned to the note list with 'Shopping List' still listed. The goal steps were completed as described, and no data loss or wrong display is visible. The tester's repeated clicks were its own choice, not an app bug.",
+        "checks_used": 0
+      }
+    },
+    {
+      "goal": "On the 'Getting Started with Orgzly' note list, tap the 'Search' button in the top toolbar, type 'Shopping List' into the search field, submit the search, and check that the results list shows the 'Shopping List' note, then press Back and check that the 'Getting Started with Orgzly' note list is shown again with the 'Shopping List' note still listed.",
+      "start_action": 149,
+      "n_actions": 1,
+      "end": "budget",
+      "verdict": {
+        "decision": "no_bug",
+        "bug_type": "none",
+        "confidence": 0.6,
+        "reason": "The tester only performed the click on Search. The text 'Shopping List' was never typed and no submit happened, so the goal was not carried out. The search field shows the notebook name 'Getting Started with Orgzly' as its query, which does not show a data or logic fault. The evidence does not support a bug.",
+        "checks_used": 0
+      }
+    }
+  ],
+  "reports": [
+    {
+      "bug_type": "wrong_navigation",
+      "description": "The tester tapped the 'Getting Started with Orgzly' notebook card, but the resulting screen has a toolbar reading 'Search | s.today .it.done' rather than the notebook's title. It lists notes from several notebooks' content, so the card opened a search-style view instead of the notebook screen.",
+      "evidence": "[0] ViewGroup \"Search | s.today .it.done\" id=top_toolbar",
+      "confidence": 0.6,
+      "goal": "Open the 'Getting Started with Orgzly' notebook from the Notebooks list and check that the notebook screen shows its title and a list of notes",
+      "action_index": 1,
+      "reporter": "verifier",
+      "extra": {
+        "activity": ".android.ui.main.MainActivity",
+        "checks_used": 0
+      }
+    },
+    {
+      "bug_type": "wrong_display",
+      "description": "After tapping 'Clear query' the search field is empty, but the results list still shows only the single item 'Times can have a repeater | Getting Started with Orgzly | Mon, Feb 16, 2015 .+2d', the same item shown under the previous filter. An empty query should show notes beyond that one, so the list looks stale. A scroll check did not change the screen, and the evidence is not conclusive.",
+      "evidence": "[2] AutoCompleteTextView \"\" hint=\"Search notes\" and [4] ViewGroup \"Times can have a repeater | Getting Started with Orgzly | Mon, Feb 16, 2015 .+2d\" (only result shown after clearing the query)",
+      "confidence": 0.6,
+      "goal": "Clear the current search query by tapping the 'Clear query' button, then check that the search field is empty and the results list shows notes other than only 'Times can have a repeater'.",
+      "action_index": 29,
+      "reporter": "verifier",
+      "extra": {
+        "activity": ".android.ui.main.MainActivity",
+        "checks_used": 1
+      }
+    },
+    {
+      "bug_type": "wrong_navigation",
+      "description": "After tapping the search result note, the app opened the notebook 'Getting Started with Orgzly' (toolbar title) instead of the note detail screen titled 'Getting Started with Orgzly'. The note detail screen was not shown. Pressing Back then led to the Notebooks list, which does show the 'Getting Started with Orgzly' card, but not the search results list (search box absent). The first step opened the wrong screen, which is a navigation issue, but the evidence is ambiguous about whether the tap hit the notebook card versus the note, and the app's search-result tap behavior could be normal. Confidence moderate, so I report a bug with caution.",
+      "evidence": "Screen after action 1 shows toolbar \"Getting Started with Orgzly\" with book contents (\"Notes | –\", \"Welcome to Orgzly!\") rather than a note detail screen; screen after goal shows toolbar \"Notebooks\" with CardView \"Getting Started with Orgzly | Notebook modification time | Not modified\" and no search field",
+      "confidence": 0.5,
+      "goal": "From the current search results for 'Orgzly', tap the note 'Getting Started with Orgzly' and check that the note detail screen opens showing the title 'Getting Started with Orgzly', then press Back and check that the search results list with 'Getting Started with Orgzly' is shown again.",
+      "action_index": 67,
+      "reporter": "verifier",
+      "extra": {
+        "activity": ".android.ui.main.MainActivity",
+        "checks_used": 0
+      }
+    }
+  ],
+  "llm": {
+    "calls": 258,
+    "api_calls": 232,
+    "input_tokens": 266388,
+    "output_tokens": 73650,
+    "cache_read": 229194,
+    "cache_write": 2046,
+    "cost_usd": 0.06601149000000002
+  },
+  "seconds": 864.9
+}
