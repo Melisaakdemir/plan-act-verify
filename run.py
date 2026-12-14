@@ -25,7 +25,7 @@ from pav.tools import ToolLayer  # noqa: E402
 
 def main(argv=None) -> dict:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--config", required=True, help="C0 | C2 | C3 | C4")
+    ap.add_argument("--config", required=True, help="C0 | C2 | C3 | C4 | C5")
     ap.add_argument("--app", default="fake")
     ap.add_argument("--build", default="buggy", choices=["buggy", "clean"])
     ap.add_argument("--run", type=int, default=0, help="run index (0, 1, 2)")
@@ -90,7 +90,8 @@ def main(argv=None) -> dict:
                            use_verifier=exp["verifier"], budget=budget,
                            planner_every=b["planner_every"], planner_stall=b["planner_stall"],
                            max_goal_actions=b["max_goal_actions"],
-                           verifier_checks=b["verifier_checks"], sample=a.run)
+                           verifier_checks=b["verifier_checks"], sample=a.run,
+                           verifier_sees_steps=exp.get("verifier_sees_steps", False))
         tools = ToolLayer(device, log)
         agent = PlanActVerifyAgent(acfg, tools, monitor, llm, log)
         try:

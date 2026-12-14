@@ -25,6 +25,8 @@ configs:
   C2: {kind: agent, verifier: false}
   C3: {kind: agent, verifier: true, verifier_model: small}
   C4: {kind: agent, verifier: true, verifier_model: large}
+  # Added after the main experiments: C3 + intermediate screens for the verifier.
+  C5: {kind: agent, verifier: true, verifier_model: small, verifier_sees_steps: true}
 
 # Apps under test (built from source, see apps/README.md).
 # setup_clicks / grant: first-run dialogs and permissions handled before every run.

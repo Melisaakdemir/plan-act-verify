@@ -94,3 +94,31 @@ def test_row_label_from_checkable_child():
            'resource-id="" bounds="[10,10][800,90]" clickable="false" checkable="true" /></node></hierarchy>')
     els = parse_hierarchy(xml).elements
     assert len(els) == 1 and els[0].text == "Agenda"
+
+
+def test_verifier_sees_steps_only_in_c5():
+    from pav.agent import TraceStep
+    trace = [TraceStep("click", i, "", "r", "ok", True, f"SCREEN{i}") for i in range(1, 4)]
+    text = PlanActVerifyAgent._fmt_step_screens(trace)
+    # intermediate screens 1 and 2 are shown; the last one is the AFTER screen
+    assert "SCREEN1" in text and "SCREEN2" in text and "SCREEN3" not in text
+    assert PlanActVerifyAgent._fmt_step_screens(trace[:1]) == ""
+
+    prompts = {}
+    for steps in (False, True):
+        app = FakeNotesApp({"data_loss"})
+        app.reset_app()
+        log = RunLog(Path("/tmp") / "pav_test_c5", f"s{steps}")
+        llm = LLM("mock", "/tmp/pav_test_c5/cache", {}, logger=log)
+        seen = []
+        orig = llm.call
+        def spy(role, model, system, user, *a, **k):
+            if role == "verifier":
+                seen.append(user)
+            return orig(role, model, system, user, *a, **k)
+        llm.call = spy
+        cfg = AgentConfig("m", "m", use_verifier=True, budget=40, verifier_sees_steps=steps)
+        PlanActVerifyAgent(cfg, ToolLayer(app, log), FakeMonitor(app), llm, log).run()
+        prompts[steps] = seen
+    assert not any("Intermediate screens" in u for u in prompts[False])
+    assert any("Intermediate screens" in u for u in prompts[True])

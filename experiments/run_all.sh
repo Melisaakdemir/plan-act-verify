@@ -4,7 +4,8 @@
 # Cheap configurations (C0 Monkey, C2, C3 on the small model) run first for every
 # app; C4 (large-model verifier) runs last, so that a credit limit hit late in the
 # schedule only affects the most expensive runs. A run whose summary already exists
-# in logs/runs is skipped, so the script can be restarted after an interruption.
+# in logs/runs is skipped, so the script can be restarted after an interruption
+# (and so adding C5 later did not re-run anything).
 set -u
 cd "$(dirname "$0")/.."
 PY=.venv/bin/python
@@ -34,4 +35,6 @@ phase() {  # configs...
 APPS="$*"
 phase C0 C2 C3
 phase C4
+# C5 was added after the main experiments (verifier also sees intermediate screens).
+phase C5
 echo "=== $(date +%H:%M) all done"

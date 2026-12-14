@@ -12,6 +12,8 @@ Outer structure of one run (budget = number of UI actions):
         verdict = verifier(goal, before, after, trace) [+ checks]    # outer loop
 
 Config C2 has no verifier; its executor may flag bugs itself.
+Config C5 is C3 plus the screen after every tester action in the verifier's input
+(added after the main experiments, to test the missed-bug analysis).
 """
 from __future__ import annotations
 
@@ -33,6 +35,7 @@ class AgentConfig:
     loop_stop: int = 4       # ... and end the goal at this many
     max_goal_actions: int = 15
     verifier_checks: int = 2
+    verifier_sees_steps: bool = False  # C5: verifier also gets intermediate screens
     sample: int = 0          # run index: makes LLM cache keys differ between runs
 
 
@@ -44,6 +47,7 @@ class TraceStep:
     reason: str
     result: str
     screen_changed: bool
+    screen_after: str = ""   # rendered screen after this action
 
 
 @dataclass
@@ -137,7 +141,8 @@ class PlanActVerifyAgent:
                                           step["direction"])
             changed = new_screen.signature() != screen.signature()
             trace.append(TraceStep(step["action"], step["element"], step["text"],
-                                   step["reason"], result.message, changed))
+                                   step["reason"], result.message, changed,
+                                   new_screen.render()))
             self.log.event("action", by="executor", n=self.state.actions, goal=goal,
                            action=step["action"], element=step["element"], text=step["text"],
                            reason=step["reason"], ok=result.ok, result=result.message,
@@ -182,6 +187,8 @@ class PlanActVerifyAgent:
         while True:
             user = (f"Test goal: {goal}\n\nScreen BEFORE the goal:\n{before.render()}\n\n"
                     f"Actions taken by the tester:\n{self._fmt_trace(trace)}\n\n"
+                    + (self._fmt_step_screens(trace) if self.cfg.verifier_sees_steps else "")
+                    + 
                     f"Screen AFTER the goal:\n{after.render()}\n\n"
                     + (f"Your checking actions so far:\n" + "\n".join(check_log) +
                        f"\n\nCurrent screen after your checks:\n{screen.render()}\n\n"
@@ -256,6 +263,18 @@ class PlanActVerifyAgent:
 
     def _sample(self) -> int:
         return self.cfg.sample
+
+    @staticmethod
+    def _fmt_step_screens(trace: list[TraceStep]) -> str:
+        """C5: the screen after each tester action except the last (that is AFTER)."""
+        steps = list(enumerate(trace, 1))[-12:][:-1]
+        if not steps:
+            return ""
+        first = len(trace) - min(len(trace), 12)  # numbering matches _fmt_trace
+        parts = [f"Screen after action {i - first}:\n{s.screen_after}"
+                 for i, s in steps if s.screen_after]
+        return ("Intermediate screens (after each tester action):\n\n"
+                + "\n\n".join(parts) + "\n\n") if parts else ""
 
     @staticmethod
     def _fmt_trace(trace: list[TraceStep]) -> str:

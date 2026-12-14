@@ -24,9 +24,10 @@ OUT = ROOT / "analysis" / "out"
 
 # fixed categorical order: color follows the configuration, never its rank
 CONFIG_COLORS = {"C0": "#257de0", "C1": "#f47230", "C2": "#00b894", "C3": "#f2a600",
-                 "C4": "#ee7fac"}
+                 "C4": "#ee7fac", "C5": "#7b61ff"}
 CONFIG_NAMES = {"C0": "Monkey", "C1": "DroidBot", "C2": "No verifier",
-                "C3": "Full (small)", "C4": "Full (large)"}
+                "C3": "Full (small)", "C4": "Full (large)",
+                "C5": "Full (small) + steps"}
 
 
 def load_runs(root: Path | None = None) -> list[dict]:
@@ -146,9 +147,9 @@ def _figures(df: pd.DataFrame) -> None:
     buggy = df[df.build == "buggy"]
 
     # Fig: F1 per configuration (mean, error bar = SD over runs)
-    agents = buggy[buggy.config.isin(["C2", "C3", "C4"])]
+    agents = buggy[buggy.config.isin(["C2", "C3", "C4", "C5"])]
     if len(agents):
-        g = agents.groupby("config").f1.agg(["mean", "std"]).reindex(["C2", "C3", "C4"]).dropna(how="all")
+        g = agents.groupby("config").f1.agg(["mean", "std"]).reindex(["C2", "C3", "C4", "C5"]).dropna(how="all")
         fig, ax = plt.subplots(figsize=(3.4, 2.2))
         ax.bar([CONFIG_NAMES[c] for c in g.index], g["mean"], yerr=g["std"].fillna(0),
                color=[CONFIG_COLORS[c] for c in g.index], width=0.55, capsize=3,
