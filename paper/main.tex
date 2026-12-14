@@ -2,6 +2,7 @@
 \usepackage{cite}
 \usepackage{amsmath}
 \usepackage{graphicx}
+\graphicspath{{./}{figs/}{./figs/}}
 \usepackage{booktabs}
 \usepackage{multirow}
 \usepackage{xcolor}
@@ -340,7 +341,7 @@ supported; the verifier traded recall for fewer false reports.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.85\columnwidth]{figs/fig_f1.pdf}
+\includegraphics[width=0.85\columnwidth]{fig_f1}
 \caption{F1 on non-crash bugs per configuration (mean and standard deviation over 6 runs:
 3 per app).}
 \label{fig:f1}
@@ -357,7 +358,7 @@ stable screens.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.85\columnwidth]{figs/fig_cost_f1.pdf}
+\includegraphics[width=0.85\columnwidth]{fig_cost_f1}
 \caption{Mean F1 against mean cost per run.}
 \label{fig:cost}
 \end{figure}
