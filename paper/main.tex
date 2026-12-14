@@ -213,12 +213,21 @@ the buggy build of each app (run index used as the sampling seed for Monkey and 
 part of the LLM response-cache key) and once on each clean build. Monkey cannot report
 non-crash bugs, so it ran only on buggy builds. That gives 30 runs.
 
-\textbf{Apps.} Fossify Notes (text and checklist notes) and Orgzly (an outliner for Org
-files with notebooks, TODO states and saved searches) are open-source F-Droid apps with
-data-saving features and native widgets that expose text in the accessibility tree.
-Both were built from source at fixed commits. Every run starts from cleared app data.
-For Orgzly, the notification permission is pre-granted and a ``What's new'' dialog is
-dismissed after each reset, identically for every configuration.
+\textbf{Apps.} We selected two open-source apps from F-Droid~\cite{fdroid}, a note app
+and a to-do app, as planned in the proposal: Fossify Notes~\cite{fossify} (text and
+checklist notes) and Orgzly~\cite{orgzly} (an outliner for Org files with notebooks,
+TODO states and saved searches). The selection criteria were fixed before any bug was
+injected: (i) source code is available and builds with a current toolchain, so that bugs
+can be injected; (ii) the app has data-saving features (create, edit, list, count, sort),
+where all four bug types of Xiong et al.~\cite{xiong2023} can occur; (iii) it uses native
+Android widgets that expose meaningful text in the accessibility tree, since the agent
+reads the screen as text; (iv) it needs no login or network, so every run starts from the
+same state after its data is cleared; and (v) it offers enough independent features to
+host five functional bugs in separate features, so that bugs do not mask each other. The
+two apps also differ in complexity: Notes has few screens, while Orgzly has nested notes,
+states and queries. Both were built from source at fixed commits. Every run starts from
+cleared app data. For Orgzly, the notification permission is pre-granted and a ``What's
+new'' dialog is dismissed after each reset, identically for every configuration.
 
 \begin{table}[t]
 \caption{Injected bugs. Each is a minimal source change in a separate feature.}
@@ -449,6 +458,12 @@ LLM-based property generation for mobile app testing,'' arXiv:2604.13463, 2026.
 Available: \url{https://developer.android.com/studio/test/other-testing-tools/monkey}
 \bibitem{displaybugs} H.~Huang, W.~Liu, J.~Gu, and R.~Wu, ``Spotting setting-related
 UI display bugs in Android apps,'' arXiv:2607.04120, 2026.
+\bibitem{fdroid} F-Droid, ``Free and open source Android app repository.'' [Online].
+Available: \url{https://f-droid.org}
+\bibitem{fossify} Fossify, ``Fossify Notes.'' [Online]. Available:
+\url{https://github.com/FossifyOrg/Notes}
+\bibitem{orgzly} Orgzly, ``Orgzly for Android.'' [Online]. Available:
+\url{https://github.com/orgzly/orgzly-android}
 \bibitem{u2} openatx, ``uiautomator2: Android UI automation framework for Python.''
 [Online]. Available: \url{https://github.com/openatx/uiautomator2}
 \end{thebibliography}

@@ -2,6 +2,27 @@
 
 Both apps are built from source so that bugs can be injected. APKs are not committed.
 
+## Why these apps
+
+The proposal called for a note app and a to-do app from F-Droid. Fossify Notes and
+Orgzly were chosen by criteria fixed before any bug was injected:
+
+1. **Open source and buildable** with a current toolchain, so bugs can be injected.
+2. **Data-saving features** (create, edit, list, count, sort), where all four bug types
+   (data loss, wrong display, wrong logic, wrong navigation) can occur.
+3. **Readable as text**: native Android widgets that expose meaningful text in the
+   accessibility tree, because the agent reads the screen as text, not pixels.
+4. **No login or network**: every run starts from the same state after clearing app data.
+5. **Enough independent features** to place five functional bugs in separate features,
+   so that bugs do not mask each other.
+
+The two apps also differ in complexity: Notes has few screens (notes, checklists, tabs),
+while Orgzly has notebooks, nested notes, TODO states and saved searches. Two apps and
+injected bugs limit how far the results generalise; the paper lists this as a threat to
+validity.
+
+## Sources
+
 | Name | Source | Commit | Package | Variant |
 |------|--------|--------|---------|---------|
 | notes | https://github.com/FossifyOrg/Notes | 737eb3d | org.fossify.notes.debug | fossDebug |
