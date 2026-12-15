@@ -8,7 +8,7 @@ Demo runs write to `logs/demo/`, so they never mix with the experiment logs in
 
 ```bash
 cd ~/"Desktop/Second Semester Courses/Agentic AI /plan-act-verify"
-.venv/bin/python -m pytest -q tests          # expect: 7 passed
+.venv/bin/python -m pytest -q tests          # expect: 8 passed
 ```
 
 Check that the API key file exists (`~/.config/pav/anthropic_api_key`) and that the
